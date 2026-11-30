@@ -1164,9 +1164,9 @@ ar, bg, ca, cs, da, de, el, en, eo, es, et, fa, fr, he, hr, hu, id, it, ja, ko, 
 
 ## 其他
 
-### preset-address-book-name & preset-address-book-tag & preset-address-book-alias & preset-address-book-password & preset-address-book-note
+### preset-address-book-name & preset-address-book-tag & preset-address-book-alias & preset-address-book-note
 
-預設通訊錄名稱、設備標籤、設備別名、設備密碼、設備備註，https://github.com/rustdesk/rustdesk-server-pro/issues/257。
+預設通訊錄名稱、設備標籤、設備別名、設備備註，https://github.com/rustdesk/rustdesk-server-pro/issues/257。
 如果不想設定標籤，可以僅設定preset-address-book-name。
 請在Web控制台的通訊錄頁面上使用有效的通訊錄名稱和標籤。
 
@@ -1175,10 +1175,9 @@ ar, bg, ca, cs, da, de, el, en, eo, es, et, fa, fr, he, hr, hu, id, it, ja, ko, 
 | preset-address-book-name | 否 | | | `preset-address-book-name=<通訊錄名稱>` |
 | preset-address-book-tag | 否 | | | `preset-address-book-tag=<通訊錄標籤名稱>` |
 | preset-address-book-alias | 否 | | | `preset-address-book-alias=<設備別名>` |
-| preset-address-book-password | 否 | | | `preset-address-book-password=<設備密碼>` |
 | preset-address-book-note | 否 | | | `preset-address-book-note=<設備備註>` |
 
-preset-address-book-alias、preset-address-book-password、preset-address-book-note在RustDesk用戶端>=1.4.3、pro >= 1.6.6中可用。
+preset-address-book-alias、preset-address-book-note在RustDesk用戶端>=1.4.3、pro >= 1.6.6中可用。
 
 ### disable-group-panel
 
@@ -1338,6 +1337,8 @@ https://github.com/rustdesk/rustdesk-server-pro/issues/276
 ### hide-account-password-login
 
 設為 `Y` 可隱藏用戶端帳號登入視窗中的使用者名稱和密碼表單。使用者仍可透過任何已設定的 OpenID Connect（OIDC）提供者登入。如果沒有可用的提供者，視窗會顯示提示，使用者無法從此視窗登入。
+
+此選項僅控制使用 Flutter 介面的自訂用戶端登入視窗。是否允許密碼登入或強制使用 OIDC，由伺服器設定決定。 [PR #17092](https://github.com/rustdesk/rustdesk/pull/17092)
 
 自 RustDesk 1.5.4 起可用
 
@@ -1554,7 +1555,7 @@ D3D渲染可以獲得高幀率並減少CPU使用率，但在某些設備上遠�
 如果`register-device=N`，以下功能對此設備不起作用。
 - 登入
 - `--assign`命令
-- `preset-address-book-name`, `preset-address-book-tag`, `preset-address-book-alias`, `preset-address-book-password`, `preset-address-book-note` `preset-user-name`, `preset-strategy-name`, `preset-device-group-name`, `preset-device-username`, `preset-device-name`, `preset-note`
+- `preset-address-book-name`, `preset-address-book-tag`, `preset-address-book-alias`, `preset-address-book-note` `preset-user-name`, `preset-strategy-name`, `preset-device-group-name`, `preset-device-username`, `preset-device-name`, `preset-note`
 - 稽核日誌
 - 策略
 

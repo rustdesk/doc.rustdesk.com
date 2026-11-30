@@ -1152,9 +1152,9 @@ Die Option „trackpad-speed“ in den Einstellungen jedes Peers steuert dann di
 
 ## Sonstiges
 
-### preset-address-book-name & preset-address-book-tag & preset-address-book-alias & preset-address-book-password & preset-address-book-note
+### preset-address-book-name & preset-address-book-tag & preset-address-book-alias & preset-address-book-note
 
-Voreingestellter Adressbuchname, Geräte-Tag, Geräte-Alias, Geräte-Passwort, Geräte-Notiz, https://github.com/rustdesk/rustdesk-server-pro/issues/257.
+Voreingestellter Adressbuchname, Geräte-Tag, Geräte-Alias, Geräte-Notiz, https://github.com/rustdesk/rustdesk-server-pro/issues/257.
 Sie können nur preset-address-book-name setzen, wenn Sie keinen Tag setzen möchten.
 Bitte verwenden Sie gültige Adressbuchnamen und -tags auf Ihrer Adressbuchseite der Web-Konsole.
 
@@ -1163,10 +1163,9 @@ Bitte verwenden Sie gültige Adressbuchnamen und -tags auf Ihrer Adressbuchseite
 | preset-address-book-name | N | | | `preset-address-book-name=<Adressbuchname>` |
 | preset-address-book-tag | N | | | `preset-address-book-tag=<Adressbuch-Tag-Name>` |
 | preset-address-book-alias | N | | | `preset-address-book-alias=<Geräte-Alias>` |
-| preset-address-book-password | N | | | `preset-address-book-password=<Geräte-Passwort>` |
 | preset-address-book-note | N | | | `preset-address-book-note=<Geräte-Notiz>` |
 
-preset-address-book-alias, preset-address-book-password, preset-address-book-note sind verfügbar in RustDesk-Client >=1.4.3, Pro >= 1.6.6.
+preset-address-book-alias, preset-address-book-note sind verfügbar in RustDesk-Client >=1.4.3, Pro >= 1.6.6.
 
 ### disable-group-panel
 
@@ -1326,6 +1325,8 @@ https://github.com/rustdesk/rustdesk-server-pro/issues/276
 ### hide-account-password-login
 
 Mit `Y` blenden Sie das Formular für Benutzername und Passwort im Anmeldedialog des Clients aus. Benutzer können sich über jeden konfigurierten OpenID-Connect-Anbieter (OIDC) anmelden. Ist kein Anbieter verfügbar, zeigt der Dialog einen Hinweis an. Eine Anmeldung über diesen Dialog ist dann nicht möglich.
+
+Diese Option steuert nur die Anmeldung in der Flutter-Oberfläche des benutzerdefinierten Clients. Die Serverkonfiguration bestimmt, ob Benutzer sich mit einem Passwort anmelden können oder OIDC verwenden müssen. [PR #17092](https://github.com/rustdesk/rustdesk/pull/17092)
 
 Verfügbar seit RustDesk 1.5.4
 
@@ -1541,7 +1542,7 @@ Das Gerät nicht registrieren, Sie werden es nicht auf der Geräteseite in der W
 Wenn `register-device=N`, funktioniert das Folgende nicht für dieses Gerät.
 - Anmelden
 - `--assign`-Befehl
-- `preset-address-book-name`, `preset-address-book-tag`, `preset-address-book-alias`, `preset-address-book-password`, `preset-address-book-note` `preset-user-name`, `preset-strategy-name`, `preset-device-group-name`, `preset-device-username`, `preset-device-name`, `preset-note`
+- `preset-address-book-name`, `preset-address-book-tag`, `preset-address-book-alias`, `preset-address-book-note` `preset-user-name`, `preset-strategy-name`, `preset-device-group-name`, `preset-device-username`, `preset-device-name`, `preset-note`
 - Audit-Logs
 - Strategie
 

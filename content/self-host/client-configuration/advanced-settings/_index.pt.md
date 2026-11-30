@@ -1154,9 +1154,9 @@ A opção "trackpad-speed" nas definições de cada par irá então controlar os
 
 ## Outros
 
-### preset-address-book-name & preset-address-book-tag & preset-address-book-alias & preset-address-book-password & preset-address-book-note
+### preset-address-book-name & preset-address-book-tag & preset-address-book-alias & preset-address-book-note
 
-Nome do catálogo de endereços, tag do dispositivo, alias do dispositivo, senha do dispositivo, nota do dispositivo predefinidos, https://github.com/rustdesk/rustdesk-server-pro/issues/257.
+Nome do catálogo de endereços, tag do dispositivo, alias do dispositivo, nota do dispositivo predefinidos, https://github.com/rustdesk/rustdesk-server-pro/issues/257.
 Você pode definir preset-address-book-name apenas se não quiser definir tag.
 Por favor, use nome e tag de catálogo de endereços válidos na sua página de catálogo de endereços do console web.
 
@@ -1165,10 +1165,9 @@ Por favor, use nome e tag de catálogo de endereços válidos na sua página de 
 | preset-address-book-name | N | | | `preset-address-book-name=<nome do catálogo de endereços>` |
 | preset-address-book-tag | N | | | `preset-address-book-tag=<nome da tag do catálogo de endereços>` |
 | preset-address-book-alias | N | | | `preset-address-book-alias=<alias do dispositivo>` |
-| preset-address-book-password | N | | | `preset-address-book-password=<senha do dispositivo>` |
 | preset-address-book-note | N | | | `preset-address-book-note=<nota do dispositivo>` |
 
-preset-address-book-alias, preset-address-book-password, preset-address-book-note estão disponíveis no cliente RustDesk >=1.4.3, pro >= 1.6.6.
+preset-address-book-alias, preset-address-book-note estão disponíveis no cliente RustDesk >=1.4.3, pro >= 1.6.6.
 
 ### disable-group-panel
 
@@ -1328,6 +1327,8 @@ https://github.com/rustdesk/rustdesk-server-pro/issues/276
 ### hide-account-password-login
 
 Defina a opção como `Y` para ocultar o formulário de nome de usuário e senha na janela de login do cliente. Os usuários podem entrar na conta por meio de qualquer provedor OpenID Connect (OIDC) configurado. Se nenhum provedor estiver disponível, a janela exibe um aviso e não permite o login.
+
+Esta opção controla apenas a janela de login dos clientes personalizados que usam Flutter. As configurações do servidor determinam se os usuários podem entrar com uma senha ou se precisam usar OIDC. [PR #17092](https://github.com/rustdesk/rustdesk/pull/17092)
 
 Disponível a partir do RustDesk 1.5.4
 
@@ -1543,7 +1544,7 @@ Não registrar o dispositivo, você não o verá na página de dispositivos no c
 Se `register-device=N`, o seguinte não funcionará para este dispositivo.
 - Login
 - Comando `--assign`
-- `preset-address-book-name`, `preset-address-book-tag`, `preset-address-book-alias`, `preset-address-book-password`, `preset-address-book-note` `preset-user-name`, `preset-strategy-name`, `preset-device-group-name`, `preset-device-username`, `preset-device-name`, `preset-note`
+- `preset-address-book-name`, `preset-address-book-tag`, `preset-address-book-alias`, `preset-address-book-note` `preset-user-name`, `preset-strategy-name`, `preset-device-group-name`, `preset-device-username`, `preset-device-name`, `preset-note`
 - Logs de Auditoria
 - Estratégia
 

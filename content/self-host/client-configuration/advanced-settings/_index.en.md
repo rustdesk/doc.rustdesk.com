@@ -1173,9 +1173,9 @@ The "trackpad-speed" option in each peer's settings will then control the fps if
 
 ## Others
 
-### preset-address-book-name & preset-address-book-tag & preset-address-book-alias & preset-address-book-password & preset-address-book-note
+### preset-address-book-name & preset-address-book-tag & preset-address-book-alias & preset-address-book-note
 
-Preset address book name, device tag, device alias, device password, device note, https://github.com/rustdesk/rustdesk-server-pro/issues/257.
+Preset address book name, device tag, device alias, device note, https://github.com/rustdesk/rustdesk-server-pro/issues/257.
 You can set preset-address-book-name only if you do not want to set tag.
 Please use valid address book name and tag on your address book page of web console.
 
@@ -1184,10 +1184,9 @@ Please use valid address book name and tag on your address book page of web cons
 | preset-address-book-name | N | | | `preset-address-book-name=<address book name>` |
 | preset-address-book-tag | N | | | `preset-address-book-tag=<address book tag name>` |
 | preset-address-book-alias | N | | | `preset-address-book-alias=<device alias>` |
-| preset-address-book-password | N | | | `preset-address-book-password=<device password>` |
 | preset-address-book-note | N | | | `preset-address-book-note=<device note>` |
 
-preset-address-book-alias, preset-address-book-password, preset-address-book-note are available in RustDesk client >=1.4.3, pro >= 1.6.6.
+preset-address-book-alias, preset-address-book-note are available in RustDesk client >=1.4.3, pro >= 1.6.6.
 
 ### disable-group-panel
 
@@ -1347,6 +1346,8 @@ https://github.com/rustdesk/rustdesk-server-pro/issues/276
 ### hide-account-password-login
 
 Set this option to `Y` to hide the username and password form in the client's account sign-in dialog. Users can sign in through any configured OpenID Connect (OIDC) provider. If no providers are available, the dialog shows a message and users cannot sign in from it.
+
+This option only controls the sign-in dialog in custom clients that use Flutter. Server settings determine whether users can sign in with a password or must use OIDC. [PR #17092](https://github.com/rustdesk/rustdesk/pull/17092)
 
 Available since RustDesk 1.5.4
 
@@ -1563,7 +1564,7 @@ Do not register the device, you will not see it in the devices page on web conso
 If `register-device=N`, below will not work for this device.
 - Log in
 - `--assign` command
-- `preset-address-book-name`, `preset-address-book-tag`, `preset-address-book-alias`, `preset-address-book-password`, `preset-address-book-note` `preset-user-name`, `preset-strategy-name`, `preset-device-group-name`, `preset-device-username`, `preset-device-name`, `preset-note`
+- `preset-address-book-name`, `preset-address-book-tag`, `preset-address-book-alias`, `preset-address-book-note` `preset-user-name`, `preset-strategy-name`, `preset-device-group-name`, `preset-device-username`, `preset-device-name`, `preset-note`
 - Audit Logs
 - Strategy
 
