@@ -721,6 +721,16 @@ Disponible desde RustDesk 1.5.0
 | :------: | :------: | :------: |
 | Número positivo de segundos, o vacío | 2.5 | `relay-fallback-delay=2.5` |
 
+### api-idle-heartbeat-interval-seconds
+
+Define con qué frecuencia el cliente envía una señal de actividad al servidor API cuando no hay sesiones activas. Un intervalo mayor reduce el tráfico en conexiones de uso medido. Durante una sesión activa, el cliente envía la señal cada 3 segundos. Esta opción se aplica a los clientes de escritorio y Android.
+
+Disponible desde RustDesk 1.5.4
+
+| Valores | Predeterminado | Ejemplo |
+| :------: | :------: | :------: |
+| De 15 a 300 segundos enteros | 15 | `api-idle-heartbeat-interval-seconds=60` |
+
 ## Ajustes de pantalla
 
 ### view-only
@@ -996,6 +1006,18 @@ La opción "use-all-my-displays-for-the-remote-session" en la configuración de 
 | Instalación requerida | Valores | Predeterminado | Ejemplo |
 | :------: | :------: | :------: | :------: |
 | N | Y, N | N | `use-all-my-displays-for-the-remote-session=Y` |
+
+### keyboard-mode
+
+Define el modo de teclado predeterminado para los equipos remotos que aún no tienen un modo guardado.
+
+**Escritorio y web** Ajustes → Pantalla → Modo de teclado
+
+Disponible desde RustDesk 1.5.4
+
+| Instalación requerida | Valores | Predeterminado | Ejemplo |
+| :------: | :------: | :------: | :------: |
+| N | `map`, `translate`, `legacy` | `map` | `keyboard-mode=translate` |
 
 ### view-style
 
@@ -1300,6 +1322,37 @@ https://github.com/rustdesk/rustdesk-server-pro/issues/276
 | Valores | Predeterminado | Ejemplo |
 | :------: | :------: | :------: |
 | Y, N | N | `hide-security-settings=Y` |
+
+### hide-account-password-login
+
+Con `Y` se oculta el formulario de usuario y contraseña en el diálogo de inicio de sesión del cliente. Los usuarios pueden acceder a su cuenta con cualquiera de los proveedores de OpenID Connect (OIDC) configurados. Si no hay ninguno disponible, el diálogo muestra un aviso y no permite iniciar sesión.
+
+Disponible desde RustDesk 1.5.4
+
+| Valores | Predeterminado | Ejemplo |
+| :------: | :------: | :------: |
+| Y, N | N | `hide-account-password-login=Y` |
+
+### Visibilidad de la barra de herramientas de la sesión
+
+Establezca una opción en `Y` en el cliente que controla la sesión para ocultar la entrada correspondiente en la barra de herramientas. El valor predeterminado es `N`, que muestra la entrada si la plataforma y el equipo remoto la admiten. Por ejemplo, `hide-toolbar-terminal=Y` oculta la entrada Terminal. Los usuarios pueden seguir iniciando sesiones desde la pantalla de inicio o la tarjeta del equipo remoto.
+
+Disponible desde RustDesk 1.5.4
+
+| Opción | Entrada que se oculta con `Y` |
+| --- | --- |
+| `hide-toolbar-os-password` | Contraseña del sistema operativo. Los clientes nativos también omiten la introducción automática de la contraseña del sistema operativo guardada. |
+| `hide-toolbar-send-clipboard-keystrokes` | Enviar pulsaciones de teclas (escribe el texto del portapapeles local en el dispositivo remoto). |
+| `hide-toolbar-view-camera` | Ver cámara |
+| `hide-toolbar-terminal` | Terminal |
+| `hide-toolbar-tcp-tunneling` | Túnel TCP |
+| `hide-toolbar-switch-sides` | Intercambiar lados |
+| `hide-toolbar-screenshot` | Tomar captura de pantalla |
+| `hide-toolbar-voice-call` | Llamada de voz. El chat de texto sigue disponible. |
+| `hide-toolbar-display-settings` | Configuración de pantalla, incluidos los controles de teclado de ese menú en dispositivos móviles. |
+| `hide-toolbar-keyboard-settings` | Ajustes de teclado |
+
+Al ocultar una acción, su atajo de teclado tampoco permite iniciarla durante la sesión. Si se oculta el menú de pantalla o el de teclado, se desactivan los atajos del grupo correspondiente.
 
 ### hide-username-on-card
 

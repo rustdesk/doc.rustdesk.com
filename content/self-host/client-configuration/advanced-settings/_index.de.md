@@ -721,6 +721,16 @@ Verfügbar seit RustDesk 1.5.0
 | :------: | :------: | :------: |
 | Positive Anzahl von Sekunden oder leer | 2.5 | `relay-fallback-delay=2.5` |
 
+### api-idle-heartbeat-interval-seconds
+
+Legt fest, wie oft der Client einen Heartbeat an den API-Server sendet, wenn keine Sitzung aktiv ist. Ein längeres Intervall spart Datenvolumen. Während einer aktiven Sitzung sendet der Client alle 3 Sekunden einen Heartbeat. Diese Einstellung gilt für Desktop- und Android-Clients.
+
+Verfügbar seit RustDesk 1.5.4
+
+| Werte | Standard | Beispiel |
+| :------: | :------: | :------: |
+| 15 bis 300 Sekunden (ganzzahlig) | 15 | `api-idle-heartbeat-interval-seconds=60` |
+
 ## Anzeigeeinstellungen
 
 ### view-only
@@ -996,6 +1006,18 @@ Die Option „use-all-my-displays-for-the-remote-session“ in den Einstellungen
 | Installation erforderlich | Werte | Standard | Beispiel |
 | :------: | :------: | :------: | :------: |
 | N | Y, N | N | `use-all-my-displays-for-the-remote-session=Y` |
+
+### keyboard-mode
+
+Legt den Standard-Tastaturmodus für Gegenstellen fest, für die noch kein Modus gespeichert ist.
+
+**Desktop und Web** Einstellungen → Bildschirm → Tastaturmodus
+
+Verfügbar seit RustDesk 1.5.4
+
+| Installation erforderlich | Werte | Standard | Beispiel |
+| :------: | :------: | :------: | :------: |
+| N | `map`, `translate`, `legacy` | `map` | `keyboard-mode=translate` |
 
 ### view-style
 
@@ -1300,6 +1322,37 @@ https://github.com/rustdesk/rustdesk-server-pro/issues/276
 | Werte | Standard | Beispiel |
 | :------: | :------: | :------: |
 | Y, N | N | `hide-security-settings=Y` |
+
+### hide-account-password-login
+
+Mit `Y` blenden Sie das Formular für Benutzername und Passwort im Anmeldedialog des Clients aus. Benutzer können sich über jeden konfigurierten OpenID-Connect-Anbieter (OIDC) anmelden. Ist kein Anbieter verfügbar, zeigt der Dialog einen Hinweis an. Eine Anmeldung über diesen Dialog ist dann nicht möglich.
+
+Verfügbar seit RustDesk 1.5.4
+
+| Werte | Standard | Beispiel |
+| :------: | :------: | :------: |
+| Y, N | N | `hide-account-password-login=Y` |
+
+### Einträge der Sitzungssymbolleiste ausblenden
+
+Setzen Sie eine Option auf dem steuernden Client auf `Y`, um den zugehörigen Eintrag in der Sitzungssymbolleiste auszublenden. Mit dem Standardwert `N` wird der Eintrag angezeigt, wenn die Plattform und die Gegenstelle ihn unterstützen. So blendet `hide-toolbar-terminal=Y` das Terminal in der Symbolleiste aus. Sitzungen lassen sich weiterhin über die Startseite oder die Gerätekarte starten.
+
+Verfügbar seit RustDesk 1.5.4
+
+| Option | Bei `Y` ausgeblendeter Eintrag |
+| --- | --- |
+| `hide-toolbar-os-password` | Betriebssystem-Passwort. Native Clients geben auch ein gespeichertes Betriebssystem-Passwort nicht mehr automatisch ein. |
+| `hide-toolbar-send-clipboard-keystrokes` | Tastenanschläge aus der Zwischenablage senden (gibt den Text der lokalen Zwischenablage auf dem entfernten Gerät ein). |
+| `hide-toolbar-view-camera` | Kamera anzeigen |
+| `hide-toolbar-terminal` | Terminal |
+| `hide-toolbar-tcp-tunneling` | TCP-Tunnelung |
+| `hide-toolbar-switch-sides` | Seiten wechseln |
+| `hide-toolbar-screenshot` | Screenshot aufnehmen |
+| `hide-toolbar-voice-call` | Sprachanruf. Der Textchat bleibt verfügbar. |
+| `hide-toolbar-display-settings` | Anzeigeeinstellungen, auf Mobilgeräten einschließlich der Tastaturoptionen in diesem Menü. |
+| `hide-toolbar-keyboard-settings` | Tastatureinstellungen |
+
+Eine ausgeblendete Aktion lässt sich auch über ihr Sitzungstastenkürzel nicht auslösen. Wird das Menü für die Anzeige- oder Tastatureinstellungen ausgeblendet, sind die Tastenkürzel der jeweiligen Gruppe deaktiviert.
 
 ### hide-username-on-card
 

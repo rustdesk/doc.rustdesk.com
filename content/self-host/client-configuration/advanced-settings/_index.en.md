@@ -731,6 +731,16 @@ Available since RustDesk 1.5.0
 | :------: | :------: | :------: |
 | Positive number of seconds, or empty | 2.5 | `relay-fallback-delay=2.5` |
 
+### api-idle-heartbeat-interval-seconds
+
+Set how often a client sends a heartbeat to the API server while it has no active sessions. A longer interval reduces traffic on metered connections. During an active session, the client sends a heartbeat every 3 seconds. This setting applies to desktop and Android clients.
+
+Available since RustDesk 1.5.4
+
+| Values | Default | Example |
+| :------: | :------: | :------: |
+| Whole seconds from 15 to 300 | 15 | `api-idle-heartbeat-interval-seconds=60` |
+
 ## Display Settings
 
 ### view-only
@@ -1008,6 +1018,18 @@ The "use-all-my-displays-for-the-remote_session" option in each peer's settings 
 | Install required | Values | Default | Example |
 | :------: | :------: | :------: | :------: |
 | N | Y, N | N | `use-all-my-displays-for-the-remote-session=Y` |
+
+### keyboard-mode
+
+Set the default keyboard mode for peers without a saved preference.
+
+**Desktop and Web** Settings → Display → Keyboard mode
+
+Available since RustDesk 1.5.4
+
+| Install required | Values | Default | Example |
+| :------: | :------: | :------: | :------: |
+| N | `map`, `translate`, `legacy` | `map` | `keyboard-mode=translate` |
 
 ### view-style
 
@@ -1321,6 +1343,37 @@ https://github.com/rustdesk/rustdesk-server-pro/issues/276
 | Values | Default | Example |
 | :------: | :------: | :------: |
 | Y, N | N | `hide-security-settings=Y` |
+
+### hide-account-password-login
+
+Set this option to `Y` to hide the username and password form in the client's account sign-in dialog. Users can sign in through any configured OpenID Connect (OIDC) provider. If no providers are available, the dialog shows a message and users cannot sign in from it.
+
+Available since RustDesk 1.5.4
+
+| Values | Default | Example |
+| :------: | :------: | :------: |
+| Y, N | N | `hide-account-password-login=Y` |
+
+### Session toolbar visibility
+
+Set any of these options to `Y` on the controlling client to hide the corresponding session toolbar entry. Each option defaults to `N`, which shows the entry when the platform and peer support it. For example, `hide-toolbar-terminal=Y` hides Terminal in the session toolbar. Users can still launch sessions from the home screen or a peer card.
+
+Available since RustDesk 1.5.4
+
+| Option | Toolbar entry hidden by `Y` |
+| --- | --- |
+| `hide-toolbar-os-password` | OS Password. Native clients also skip automatic entry of a saved OS password. |
+| `hide-toolbar-send-clipboard-keystrokes` | Send clipboard keystrokes (type the local clipboard text on the remote device). |
+| `hide-toolbar-view-camera` | View camera |
+| `hide-toolbar-terminal` | Terminal |
+| `hide-toolbar-tcp-tunneling` | TCP tunneling |
+| `hide-toolbar-switch-sides` | Switch sides |
+| `hide-toolbar-screenshot` | Take screenshot |
+| `hide-toolbar-voice-call` | Voice call. Text chat stays available. |
+| `hide-toolbar-display-settings` | Display settings, including the keyboard controls inside that menu on mobile. |
+| `hide-toolbar-keyboard-settings` | Keyboard settings |
+
+Hiding an action also prevents its session shortcut from starting it. Hiding the Display or Keyboard settings menu disables the shortcuts in that group.
 
 ### hide-username-on-card
 

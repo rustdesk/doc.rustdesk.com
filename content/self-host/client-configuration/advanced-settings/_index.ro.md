@@ -722,6 +722,16 @@ Disponibil din RustDesk 1.5.0
 | :------: | :------: | :------: |
 | Număr pozitiv de secunde sau câmp gol | 2.5 | `relay-fallback-delay=2.5` |
 
+### api-idle-heartbeat-interval-seconds
+
+Stabilește cât de des trimite clientul un semnal de prezență către serverul API când nu există sesiuni active. Un interval mai lung reduce traficul pe conexiunile tarifate în funcție de consum. În timpul unei sesiuni active, clientul trimite semnalul la fiecare 3 secunde. Setarea se aplică versiunilor pentru desktop și Android.
+
+Disponibil din RustDesk 1.5.4
+
+| Valori | Implicit | Exemplu |
+| :------: | :------: | :------: |
+| Între 15 și 300 de secunde (număr întreg) | 15 | `api-idle-heartbeat-interval-seconds=60` |
+
 ## Setări de afișare
 
 ### view-only
@@ -999,6 +1009,18 @@ Setarea din fiecare peer va controla utilizarea tuturor display-urilor pentru se
 | Install required | Values | Default | Example |
 | :------: | :------: | :------: | :------: |
 | N | Y, N | N | `use-all-my-displays-for-the-remote-session=Y` |
+
+### keyboard-mode
+
+Stabilește modul implicit al tastaturii pentru dispozitivele la distanță care nu au o preferință salvată.
+
+**Desktop și web** Setări → Afișare → Mod tastatură
+
+Disponibil din RustDesk 1.5.4
+
+| Necesită instalare | Valori | Implicit | Exemplu |
+| :------: | :------: | :------: | :------: |
+| N | `map`, `translate`, `legacy` | `map` | `keyboard-mode=translate` |
 
 ### view-style
 
@@ -1312,6 +1334,37 @@ https://github.com/rustdesk/rustdesk-server-pro/issues/276
 | Valori | Implicit | Exemplu |
 | :------: | :------: | :------: |
 | Y, N | N | `hide-security-settings=Y` |
+
+### hide-account-password-login
+
+Setează opțiunea la `Y` pentru a ascunde câmpurile pentru nume de utilizator și parolă din fereastra de autentificare a clientului. Utilizatorii se pot autentifica prin oricare dintre furnizorii OpenID Connect (OIDC) configurați. Dacă nu este disponibil niciun furnizor, fereastra afișează un mesaj și nu permite autentificarea.
+
+Disponibil din RustDesk 1.5.4
+
+| Valori | Implicit | Exemplu |
+| :------: | :------: | :------: |
+| Y, N | N | `hide-account-password-login=Y` |
+
+### Vizibilitatea comenzilor din bara de instrumente a sesiunii
+
+Pe clientul de pe care controlezi sesiunea, setează o opțiune la `Y` pentru a ascunde comanda corespunzătoare din bara de instrumente. Valoarea implicită `N` afișează comanda dacă platforma și dispozitivul la distanță o acceptă. De exemplu, `hide-toolbar-terminal=Y` ascunde terminalul din bara de instrumente. Utilizatorii pot porni în continuare sesiuni din ecranul principal sau de pe cardul dispozitivului.
+
+Disponibil din RustDesk 1.5.4
+
+| Opțiune | Element ascuns la valoarea `Y` |
+| --- | --- |
+| `hide-toolbar-os-password` | Parolă sistem. Clienții nativi omit și introducerea automată a parolei de sistem salvate. |
+| `hide-toolbar-send-clipboard-keystrokes` | Trimite conținutul clipboard-ului ca apăsări de taste (tastează textul din clipboardul local pe dispozitivul la distanță). |
+| `hide-toolbar-view-camera` | Vezi camera |
+| `hide-toolbar-terminal` | Terminal |
+| `hide-toolbar-tcp-tunneling` | Tunel TCP |
+| `hide-toolbar-switch-sides` | Inversează controlul |
+| `hide-toolbar-screenshot` | Fă captură de ecran |
+| `hide-toolbar-voice-call` | Apel vocal. Chatul text rămâne disponibil. |
+| `hide-toolbar-display-settings` | Setări afișaj, inclusiv comenzile pentru tastatură din acest meniu pe dispozitivele mobile. |
+| `hide-toolbar-keyboard-settings` | Setări tastatură |
+
+O acțiune ascunsă nu mai poate fi declanșată nici prin scurtătura de tastatură a sesiunii. Ascunderea meniului de setări pentru afișaj sau tastatură dezactivează scurtăturile din grupul respectiv.
 
 ### hide-username-on-card
 

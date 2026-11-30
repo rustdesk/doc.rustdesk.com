@@ -722,6 +722,16 @@ Dostępne od wersji RustDesk 1.5.0
 | :------: | :------: | :------: |
 | Dodatnia liczba sekund lub puste pole | 2.5 | `relay-fallback-delay=2.5` |
 
+### api-idle-heartbeat-interval-seconds
+
+Określa, jak często klient wysyła sygnał aktywności do serwera API, gdy nie ma aktywnych sesji. Dłuższy odstęp zmniejsza zużycie danych na łączach taryfowych. Podczas aktywnej sesji klient wysyła sygnał co 3 sekundy. Ustawienie dotyczy wersji na komputery i Androida.
+
+Dostępne od wersji RustDesk 1.5.4
+
+| Wartości | Domyślnie | Przykład |
+| :------: | :------: | :------: |
+| Od 15 do 300 sekund (liczby całkowite) | 15 | `api-idle-heartbeat-interval-seconds=60` |
+
 ## Ustawienia wyświetlania
 
 ### view-only
@@ -999,6 +1009,18 @@ Opcja "use-all-my-displays-for-the-remote_session" w ustawieniach każdego z par
 | Wymagana instalacja | Wartości | Domyślne | Przykład |
 | :------: | :------: | :------: | :------: |
 | N | Y, N | N | `use-all-my-displays-for-the-remote-session=Y` |
+
+### keyboard-mode
+
+Ustawia domyślny tryb klawiatury dla urządzeń zdalnych bez zapisanego trybu.
+
+**Komputer i przeglądarka** Ustawienia → Wyświetlanie → Tryb klawiatury
+
+Dostępne od wersji RustDesk 1.5.4
+
+| Wymagana instalacja | Wartości | Domyślnie | Przykład |
+| :------: | :------: | :------: | :------: |
+| N | `map`, `translate`, `legacy` | `map` | `keyboard-mode=translate` |
 
 ### view-style
 
@@ -1312,6 +1334,37 @@ https://github.com/rustdesk/rustdesk-server-pro/issues/276
 | Wartości | Domyślnie | Przykład |
 | :------: | :------: | :------: |
 | Y, N | N | `hide-security-settings=Y` |
+
+### hide-account-password-login
+
+Wartość `Y` ukrywa pola nazwy użytkownika i hasła w oknie logowania do konta. Użytkownicy mogą się logować za pośrednictwem dowolnego skonfigurowanego dostawcy OpenID Connect (OIDC). Jeśli żaden dostawca nie jest dostępny, w oknie pojawi się komunikat i zalogowanie się z tego miejsca nie będzie możliwe.
+
+Dostępne od wersji RustDesk 1.5.4
+
+| Wartości | Domyślnie | Przykład |
+| :------: | :------: | :------: |
+| Y, N | N | `hide-account-password-login=Y` |
+
+### Widoczność elementów paska narzędzi sesji
+
+Ustaw wartość `Y` po stronie sterującej, aby ukryć odpowiedni element paska narzędzi sesji. Domyślna wartość `N` powoduje wyświetlenie elementu, jeśli platforma i urządzenie zdalne go obsługują. Na przykład `hide-toolbar-terminal=Y` ukrywa terminal na pasku narzędzi. Użytkownicy nadal mogą uruchamiać sesje z ekranu głównego lub z karty urządzenia.
+
+Dostępne od wersji RustDesk 1.5.4
+
+| Opcja | Element ukrywany przy wartości `Y` |
+| --- | --- |
+| `hide-toolbar-os-password` | Hasło systemu operacyjnego. Klient natywny pomija również automatyczne wpisywanie zapisanego hasła do systemu. |
+| `hide-toolbar-send-clipboard-keystrokes` | Wysyła naciśnięcia klawiszy ze schowka (wpisuje tekst z lokalnego schowka na urządzeniu zdalnym). |
+| `hide-toolbar-view-camera` | Podgląd kamery |
+| `hide-toolbar-terminal` | Terminal |
+| `hide-toolbar-tcp-tunneling` | Tunelowanie TCP |
+| `hide-toolbar-switch-sides` | Zamień Strony |
+| `hide-toolbar-screenshot` | Zrób zrzut ekranu |
+| `hide-toolbar-voice-call` | Rozmowa głosowa. Czat tekstowy pozostaje dostępny. |
+| `hide-toolbar-display-settings` | Ustawienia wyświetlania, w tym opcje klawiatury znajdujące się w tym menu na urządzeniach mobilnych. |
+| `hide-toolbar-keyboard-settings` | Ustawienia klawiatury |
+
+Ukrytej akcji nie można też uruchomić skrótem klawiszowym sesji. Ukrycie menu ustawień wyświetlania lub klawiatury wyłącza skróty z odpowiedniej grupy.
 
 ### hide-username-on-card
 

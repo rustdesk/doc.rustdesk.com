@@ -637,6 +637,16 @@ ar, bg, ca, cs, da, de, el, en, eo, es, et, fa, fr, he, hr, hu, id, it, ja, ko, 
 | :------: | :------: | :------: | :------: |
 | N | Y, N | N | `filter-ab-by-intersection=N` |
 
+### api-idle-heartbeat-interval-seconds
+
+アクティブなセッションがないときに、クライアントが API サーバーにハートビートを送信する間隔を設定します。間隔を長くすると、従量制回線での通信量を減らせます。セッション中は 3 秒ごとに送信します。デスクトップ版と Android 版に適用されます。
+
+RustDesk 1.5.4 から利用可能
+
+| 値 | デフォルト | 例 |
+| :------: | :------: | :------: |
+| 15～300 秒（整数） | 15 | `api-idle-heartbeat-interval-seconds=60` |
+
 ## ディスプレイ設定
 
 ### view-only
@@ -914,6 +924,18 @@ ar, bg, ca, cs, da, de, el, en, eo, es, et, fa, fr, he, hr, hu, id, it, ja, ko, 
 | インストール必要 | 値 | デフォルト | 例 |
 | :------: | :------: | :------: | :------: |
 | N | Y, N | N | `use-all-my-displays-for-the-remote_session=Y` |
+
+### keyboard-mode
+
+キーボードモードが保存されていない接続先に適用するデフォルトのモードを設定します。
+
+**デスクトップ版・Web 版** 設定 → ディスプレイ → キーボードモード
+
+RustDesk 1.5.4 から利用可能
+
+| インストールの要否 | 値 | デフォルト | 例 |
+| :------: | :------: | :------: | :------: |
+| N | `map`, `translate`, `legacy` | `map` | `keyboard-mode=translate` |
 
 ### view-style
 
@@ -1311,6 +1333,37 @@ https://github.com/rustdesk/rustdesk-server-pro/issues/276
 | 値 | デフォルト | 例 |
 | :------: | :------: | :------: |
 | Y, N | N | `hide-security-settings=Y` |
+
+### hide-account-password-login
+
+`Y` に設定すると、クライアントのアカウントログイン画面でユーザー名とパスワードの入力欄が非表示になります。設定済みの OpenID Connect（OIDC）プロバイダーを使ってログインできます。利用可能なプロバイダーがない場合はメッセージが表示され、この画面からはログインできません。
+
+RustDesk 1.5.4 から利用可能
+
+| 値 | デフォルト | 例 |
+| :------: | :------: | :------: |
+| Y, N | N | `hide-account-password-login=Y` |
+
+### セッションツールバーの表示項目
+
+操作側のクライアントで各オプションを `Y` に設定すると、セッションツールバーの該当項目が非表示になります。デフォルトの `N` では、プラットフォームと接続先が対応している項目を表示します。たとえば、`hide-toolbar-terminal=Y` はツールバーのターミナルを非表示にします。ホーム画面や接続先のカードからは引き続きセッションを開始できます。
+
+RustDesk 1.5.4 から利用可能
+
+| オプション | `Y` で非表示になる項目 |
+| --- | --- |
+| `hide-toolbar-os-password` | OS のパスワード。ネイティブクライアントでは、保存済みの OS パスワードの自動入力も停止します。 |
+| `hide-toolbar-send-clipboard-keystrokes` | クリップボードの内容をキー入力として送信する（ローカルのクリップボードのテキストをリモート端末に入力します）。 |
+| `hide-toolbar-view-camera` | カメラを表示 |
+| `hide-toolbar-terminal` | ターミナル |
+| `hide-toolbar-tcp-tunneling` | TCP トンネリング |
+| `hide-toolbar-switch-sides` | 接続方向の切り替え |
+| `hide-toolbar-screenshot` | スクリーンショットを撮影 |
+| `hide-toolbar-voice-call` | 音声通話。テキストチャットは引き続き利用できます。 |
+| `hide-toolbar-display-settings` | ディスプレイの設定。モバイル版では、このメニュー内のキーボード関連の項目も非表示になります。 |
+| `hide-toolbar-keyboard-settings` | キーボードの設定 |
+
+非表示にした操作は、セッションのショートカットからも実行できません。ディスプレイまたはキーボードの設定メニューを非表示にすると、そのグループのショートカットが無効になります。
 
 ### hide-username-on-card
 

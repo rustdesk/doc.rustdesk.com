@@ -722,6 +722,16 @@ ar, bg, ca, cs, da, de, el, en, eo, es, et, fa, fr, he, hr, hu, id, it, ja, ko, 
 | :------: | :------: | :------: |
 | 正數（秒），或留空 | 2.5 | `relay-fallback-delay=2.5` |
 
+### api-idle-heartbeat-interval-seconds
+
+設定用戶端在沒有進行中的工作階段時，向 API 伺服器傳送心跳訊號的間隔。延長間隔可減少計量付費連線的流量。工作階段進行期間，用戶端每 3 秒傳送一次心跳訊號。此設定適用於桌面版和 Android 用戶端。
+
+自 RustDesk 1.5.4 起可用
+
+| 可選值 | 預設值 | 範例 |
+| :------: | :------: | :------: |
+| 15 至 300 秒（整數） | 15 | `api-idle-heartbeat-interval-seconds=60` |
+
 ## 顯示設定
 
 ### view-only
@@ -999,6 +1009,18 @@ ar, bg, ca, cs, da, de, el, en, eo, es, et, fa, fr, he, hr, hu, id, it, ja, ko, 
 | 是否需要安裝 | 可選值 | 預設值 | 範例 |
 | :------: | :------: | :------: | :------: |
 | 否 | Y, N | N | `use-all-my-displays-for-the-remote-session=Y` |
+
+### keyboard-mode
+
+為尚未儲存鍵盤模式的遠端裝置設定預設鍵盤模式。
+
+**桌面版和網頁版** 設定 → 顯示 → 鍵盤模式
+
+自 RustDesk 1.5.4 起可用
+
+| 需要安裝 | 可選值 | 預設值 | 範例 |
+| :------: | :------: | :------: | :------: |
+| 否 | `map`, `translate`, `legacy` | `map` | `keyboard-mode=translate` |
 
 ### view-style
 
@@ -1312,6 +1334,37 @@ https://github.com/rustdesk/rustdesk-server-pro/issues/276
 | 值 | 預設值 | 範例 |
 | :------: | :------: | :------: |
 | Y, N | N | `hide-security-settings=Y` |
+
+### hide-account-password-login
+
+設為 `Y` 可隱藏用戶端帳號登入視窗中的使用者名稱和密碼表單。使用者仍可透過任何已設定的 OpenID Connect（OIDC）提供者登入。如果沒有可用的提供者，視窗會顯示提示，使用者無法從此視窗登入。
+
+自 RustDesk 1.5.4 起可用
+
+| 可選值 | 預設值 | 範例 |
+| :------: | :------: | :------: |
+| Y, N | N | `hide-account-password-login=Y` |
+
+### 工作階段工具列的顯示選項
+
+在控制端將任一選項設為 `Y`，即可隱藏工作階段工具列的對應項目。各選項預設為 `N`，在平台與遠端裝置支援該功能時顯示對應項目。例如，`hide-toolbar-terminal=Y` 會隱藏工具列上的終端機。使用者仍可從主畫面或裝置卡片啟動工作階段。
+
+自 RustDesk 1.5.4 起可用
+
+| 選項 | 設為 `Y` 時隱藏的工具列項目 |
+| --- | --- |
+| `hide-toolbar-os-password` | 作業系統密碼。原生用戶端也會略過自動輸入已儲存的作業系統密碼。 |
+| `hide-toolbar-send-clipboard-keystrokes` | 傳送剪貼簿按鍵（將本機剪貼簿中的文字以按鍵方式輸入至遠端裝置）。 |
+| `hide-toolbar-view-camera` | 檢視相機 |
+| `hide-toolbar-terminal` | 終端機 |
+| `hide-toolbar-tcp-tunneling` | TCP 通道 |
+| `hide-toolbar-switch-sides` | 反轉存取方向 |
+| `hide-toolbar-screenshot` | 擷取畫面 |
+| `hide-toolbar-voice-call` | 語音通話。仍可使用文字聊天。 |
+| `hide-toolbar-display-settings` | 顯示設定。在行動裝置上，此選單中的鍵盤選項也會一併隱藏。 |
+| `hide-toolbar-keyboard-settings` | 鍵盤設定 |
+
+隱藏某項操作後，也無法透過工作階段的快速鍵執行該操作。隱藏顯示設定或鍵盤設定選單會停用對應群組的快速鍵。
 
 ### hide-username-on-card
 
