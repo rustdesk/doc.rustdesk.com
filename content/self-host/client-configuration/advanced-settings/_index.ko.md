@@ -730,6 +730,16 @@ RustDesk 1.5.0부터 사용 가능합니다.
 | :------: | :------: | :------: |
 | 양수로 지정한 초 단위 시간 또는 빈 값 | 2.5 | `relay-fallback-delay=2.5` |
 
+### 유휴 상태의 API 하트비트 간격
+
+활성 세션이 없을 때 클라이언트가 API 서버에 하트비트를 보내는 간격을 설정합니다. 간격을 늘리면 종량제 연결에서 데이터 사용량을 줄일 수 있습니다. 세션이 활성화되어 있으면 3초마다 전송합니다. 데스크톱 및 Android 클라이언트에 적용됩니다.
+
+RustDesk 1.5.4부터 사용 가능합니다.
+
+| 값 | 기본값 | 예시 |
+| :------: | :------: | :------: |
+| 15~300초 사이의 정수 | 15 | `api-idle-heartbeat-interval-seconds=60` |
+
 ## 디스플레이 설정
 
 ### 보기 전용
@@ -1008,6 +1018,18 @@ RustDesk 1.5.0부터 사용 가능합니다.
 | :------: | :------: | :------: | :------: |
 | N | Y, N | N | `use-all-my-displays-for-the-remote-session=Y` |
 
+### 키보드 모드
+
+키보드 모드가 저장되지 않은 원격 기기에 사용할 기본 모드를 설정합니다.
+
+**데스크톱 및 웹** 설정 → 디스플레이 → 키보드 모드
+
+RustDesk 1.5.4부터 사용 가능합니다.
+
+| 설치 필요 | 값 | 기본값 | 예시 |
+| :------: | :------: | :------: | :------: |
+| N | `map`, `translate`, `legacy` | `map` | `keyboard-mode=translate` |
+
 ### 보기 스타일
 
 이 옵션은 첫 번째 연결 이후 모든 피어에 대해 "보기 스타일" 옵션을 설정합니다.
@@ -1150,9 +1172,9 @@ RustDesk 1.5.0부터 사용 가능합니다.
 
 ## 기타
 
-### 사전 설정 주소록 이름 & 사전 설정 주소록 태그 & 사전 설정 주소록 별명 & 사전 설정 주소록 비밀번호 & 사전 설정 주소록 노트
+### 사전 설정 주소록 이름 & 사전 설정 주소록 태그 & 사전 설정 주소록 별명 & 사전 설정 주소록 노트
 
-사전 설정 주소록 이름, 기기 태그, 기기 별명, 기기 비밀번호, 기기 노트, https://github.com/rustdesk/rustdesk-server-pro/issues/257.
+사전 설정 주소록 이름, 기기 태그, 기기 별명, 기기 노트, https://github.com/rustdesk/rustdesk-server-pro/issues/257.
 태그를 설정하고 싶지 않은 경우에만 사전 설정 주소록 이름을 설정할 수 있습니다.
 웹 콘솔의 주소록 페이지에서 유효한 주소록 이름과 태그를 사용하십시오.
 
@@ -1161,10 +1183,9 @@ RustDesk 1.5.0부터 사용 가능합니다.
 | preset-address-book-name | N | | | `preset-address-book-name=<address book name>` |
 | preset-address-book-tag | N | | | `preset-address-book-tag=<address book tag name>` |
 | preset-address-book-alias | N | | | `preset-address-book-alias=<device alias>` |
-| preset-address-book-password | N | | | `preset-address-book-password=<device password>` |
 | preset-address-book-note | N | | | `preset-address-book-note=<device note>` |
 
-preset-address-book-alias, preset-address-book-password, preset-address-book-note는 RustDesk 클라이언트 >=1.4.3, 프로 >= 1.6.6에서 사용할 수 있습니다.
+preset-address-book-alias, preset-address-book-note는 RustDesk 클라이언트 >=1.4.3, 프로 >= 1.6.6에서 사용할 수 있습니다.
 
 ### disable-group-panel
 
@@ -1320,6 +1341,39 @@ https://github.com/rustdesk/rustdesk-server-pro/issues/276
 | 값 | 기본값 | 예시 |
 | :------: | :------: | :------: |
 | Y, N | N | `hide-security-settings=Y` |
+
+### 계정 비밀번호 로그인 숨기기
+
+`Y`로 설정하면 클라이언트의 계정 로그인 창에서 사용자 이름과 비밀번호 입력란이 숨겨집니다. 사용자는 설정된 OpenID Connect(OIDC) 공급자를 통해 로그인할 수 있습니다. 사용 가능한 공급자가 없으면 안내 메시지가 표시되며 이 창에서 로그인할 수 없습니다.
+
+이 옵션은 Flutter를 사용하는 사용자 지정 클라이언트의 로그인 창에만 적용됩니다. 비밀번호 로그인을 허용할지 OIDC 로그인을 필수로 할지는 서버 설정에 따라 결정됩니다. [PR #17092](https://github.com/rustdesk/rustdesk/pull/17092)
+
+RustDesk 1.5.4부터 사용 가능합니다.
+
+| 값 | 기본값 | 예시 |
+| :------: | :------: | :------: |
+| Y, N | N | `hide-account-password-login=Y` |
+
+### 세션 도구 모음 항목 표시
+
+제어하는 쪽의 클라이언트에서 옵션을 `Y`로 설정하면 세션 도구 모음의 해당 항목이 숨겨집니다. 기본값은 `N`이며, 플랫폼과 원격 기기가 지원하는 항목을 표시합니다. 예를 들어 `hide-toolbar-terminal=Y`로 설정하면 도구 모음에서 터미널이 숨겨집니다. 홈 화면이나 원격 기기 카드에서는 계속 세션을 시작할 수 있습니다.
+
+RustDesk 1.5.4부터 사용 가능합니다.
+
+| 옵션 | `Y`로 설정하면 숨겨지는 항목 |
+| --- | --- |
+| `hide-toolbar-os-password` | OS 비밀번호. 네이티브 클라이언트에서는 저장된 OS 비밀번호의 자동 입력도 중지됩니다. |
+| `hide-toolbar-send-clipboard-keystrokes` | 클립보드 키 입력 보내기 (로컬 클립보드의 텍스트를 원격 기기에 입력합니다). |
+| `hide-toolbar-view-camera` | 카메라 보기 |
+| `hide-toolbar-terminal` | 터미널 |
+| `hide-toolbar-tcp-tunneling` | TCP 터널링 |
+| `hide-toolbar-switch-sides` | 역할 전환 |
+| `hide-toolbar-screenshot` | 스크린샷 찍기 |
+| `hide-toolbar-voice-call` | 음성 통화. 텍스트 채팅은 계속 사용할 수 있습니다. |
+| `hide-toolbar-display-settings` | 디스플레이 설정. 모바일에서는 이 메뉴의 키보드 관련 항목도 함께 숨겨집니다. |
+| `hide-toolbar-keyboard-settings` | 키보드 설정 |
+
+숨긴 작업은 세션 단축키로도 실행할 수 없습니다. 디스플레이 설정이나 키보드 설정 메뉴를 숨기면 해당 그룹의 단축키가 비활성화됩니다.
 
 ### 카드에서 사용자 이름 숨기기
 
@@ -1508,7 +1562,7 @@ RustDesk 클라이언트 1.4.1 이상 및 Pro 서버 1.5.9 이상에서만 사�
 `register-device=N`인 경우, 아래는 이 장치에서 작동하지 않습니다.
 - 로그인
 - `--assign` 명령
-- `preset-address-book-name`, `preset-address-book-tag`, `preset-address-book-alias`, `preset-address-book-password`, `preset-address-book-note`, `preset-user-name`, `preset-strategy-name`, `preset-device-group-name`, `preset-device-username`, `preset-device-name`, `preset-note`
+- `preset-address-book-name`, `preset-address-book-tag`, `preset-address-book-alias`, `preset-address-book-note`, `preset-user-name`, `preset-strategy-name`, `preset-device-group-name`, `preset-device-username`, `preset-device-name`, `preset-note`
 - 감사 로그
 - 전략
 

@@ -721,6 +721,16 @@ Disponível desde RustDesk 1.5.0
 | :------: | :------: | :------: |
 | Número positivo de segundos ou vazio | 2.5 | `relay-fallback-delay=2.5` |
 
+### api-idle-heartbeat-interval-seconds
+
+Define com que frequência o cliente envia um sinal de atividade ao servidor da API quando não há sessões ativas. Um intervalo maior reduz o tráfego em conexões com cobrança por volume de dados. Durante uma sessão ativa, o cliente envia o sinal a cada 3 segundos. A opção se aplica aos clientes de desktop e Android.
+
+Disponível a partir do RustDesk 1.5.4
+
+| Valores | Padrão | Exemplo |
+| :------: | :------: | :------: |
+| De 15 a 300 segundos inteiros | 15 | `api-idle-heartbeat-interval-seconds=60` |
+
 ## Definições de visualização
 
 ### view-only
@@ -999,6 +1009,18 @@ A opção "usar todos os meus displays para a sessão remota" nas configuraçõe
 | :------: | :------: | :------: | :------: |
 | N | Y, N | N | `use-all-my-displays-for-the-remote_session=Y` |
 
+### keyboard-mode
+
+Define o modo de teclado padrão para dispositivos remotos sem uma preferência salva.
+
+**Desktop e Web** Configurações → Exibição → Modo do teclado
+
+Disponível a partir do RustDesk 1.5.4
+
+| Instalação necessária | Valores | Padrão | Exemplo |
+| :------: | :------: | :------: | :------: |
+| N | `map`, `translate`, `legacy` | `map` | `keyboard-mode=translate` |
+
 ### view-style
 
 Esta opção definirá a opção "estilo de visualização" para cada par após a primeira conexão.
@@ -1132,9 +1154,9 @@ A opção "trackpad-speed" nas definições de cada par irá então controlar os
 
 ## Outros
 
-### preset-address-book-name & preset-address-book-tag & preset-address-book-alias & preset-address-book-password & preset-address-book-note
+### preset-address-book-name & preset-address-book-tag & preset-address-book-alias & preset-address-book-note
 
-Nome do catálogo de endereços, tag do dispositivo, alias do dispositivo, senha do dispositivo, nota do dispositivo predefinidos, https://github.com/rustdesk/rustdesk-server-pro/issues/257.
+Nome do catálogo de endereços, tag do dispositivo, alias do dispositivo, nota do dispositivo predefinidos, https://github.com/rustdesk/rustdesk-server-pro/issues/257.
 Você pode definir preset-address-book-name apenas se não quiser definir tag.
 Por favor, use nome e tag de catálogo de endereços válidos na sua página de catálogo de endereços do console web.
 
@@ -1143,10 +1165,9 @@ Por favor, use nome e tag de catálogo de endereços válidos na sua página de 
 | preset-address-book-name | N | | | `preset-address-book-name=<nome do catálogo de endereços>` |
 | preset-address-book-tag | N | | | `preset-address-book-tag=<nome da tag do catálogo de endereços>` |
 | preset-address-book-alias | N | | | `preset-address-book-alias=<alias do dispositivo>` |
-| preset-address-book-password | N | | | `preset-address-book-password=<senha do dispositivo>` |
 | preset-address-book-note | N | | | `preset-address-book-note=<nota do dispositivo>` |
 
-preset-address-book-alias, preset-address-book-password, preset-address-book-note estão disponíveis no cliente RustDesk >=1.4.3, pro >= 1.6.6.
+preset-address-book-alias, preset-address-book-note estão disponíveis no cliente RustDesk >=1.4.3, pro >= 1.6.6.
 
 ### disable-group-panel
 
@@ -1302,6 +1323,39 @@ https://github.com/rustdesk/rustdesk-server-pro/issues/276
 | Valores | Padrão | Exemplo |
 | :------: | :------: | :------: |
 | Y, N | N | `hide-security-settings=Y` |
+
+### hide-account-password-login
+
+Defina a opção como `Y` para ocultar o formulário de nome de usuário e senha na janela de login do cliente. Os usuários podem entrar na conta por meio de qualquer provedor OpenID Connect (OIDC) configurado. Se nenhum provedor estiver disponível, a janela exibe um aviso e não permite o login.
+
+Esta opção controla apenas a janela de login dos clientes personalizados que usam Flutter. As configurações do servidor determinam se os usuários podem entrar com uma senha ou se precisam usar OIDC. [PR #17092](https://github.com/rustdesk/rustdesk/pull/17092)
+
+Disponível a partir do RustDesk 1.5.4
+
+| Valores | Padrão | Exemplo |
+| :------: | :------: | :------: |
+| Y, N | N | `hide-account-password-login=Y` |
+
+### Visibilidade dos itens da barra de ferramentas da sessão
+
+No cliente que controla a sessão, defina uma opção como `Y` para ocultar o item correspondente na barra de ferramentas. O valor padrão é `N`, que exibe o item quando a plataforma e o dispositivo remoto oferecem suporte a ele. Por exemplo, `hide-toolbar-terminal=Y` oculta o terminal na barra de ferramentas. Os usuários ainda podem iniciar sessões pela tela inicial ou pelo cartão do dispositivo remoto.
+
+Disponível a partir do RustDesk 1.5.4
+
+| Opção | Item oculto com `Y` |
+| --- | --- |
+| `hide-toolbar-os-password` | Senha do Sistema. Os clientes nativos também deixam de preencher automaticamente a senha do sistema que foi salva. |
+| `hide-toolbar-send-clipboard-keystrokes` | Colar área de transferência (digita o texto da área de transferência local no dispositivo remoto). |
+| `hide-toolbar-view-camera` | Visualizar câmera |
+| `hide-toolbar-terminal` | Terminal |
+| `hide-toolbar-tcp-tunneling` | Tunelamento TCP |
+| `hide-toolbar-switch-sides` | Trocar de lado |
+| `hide-toolbar-screenshot` | Capturar tela |
+| `hide-toolbar-voice-call` | Chamada de voz. O chat de texto continua disponível. |
+| `hide-toolbar-display-settings` | Configurações de exibição, incluindo os controles de teclado desse menu em dispositivos móveis. |
+| `hide-toolbar-keyboard-settings` | Configurações de teclado |
+
+Ao ocultar uma ação, o atalho de teclado da sessão também deixa de iniciá-la. Ocultar o menu de configurações de exibição ou de teclado desativa os atalhos do respectivo grupo.
 
 ### hide-username-on-card
 
@@ -1490,7 +1544,7 @@ Não registrar o dispositivo, você não o verá na página de dispositivos no c
 Se `register-device=N`, o seguinte não funcionará para este dispositivo.
 - Login
 - Comando `--assign`
-- `preset-address-book-name`, `preset-address-book-tag`, `preset-address-book-alias`, `preset-address-book-password`, `preset-address-book-note` `preset-user-name`, `preset-strategy-name`, `preset-device-group-name`, `preset-device-username`, `preset-device-name`, `preset-note`
+- `preset-address-book-name`, `preset-address-book-tag`, `preset-address-book-alias`, `preset-address-book-note` `preset-user-name`, `preset-strategy-name`, `preset-device-group-name`, `preset-device-username`, `preset-device-name`, `preset-note`
 - Logs de Auditoria
 - Estratégia
 

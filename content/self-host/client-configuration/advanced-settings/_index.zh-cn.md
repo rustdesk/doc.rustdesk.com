@@ -722,6 +722,16 @@ ar, bg, ca, cs, da, de, el, en, eo, es, et, fa, fr, he, hr, hu, id, it, ja, ko, 
 | :------: | :------: | :------: |
 | 正数（秒），或留空 | 2.5 | `relay-fallback-delay=2.5` |
 
+### api-idle-heartbeat-interval-seconds
+
+设置客户端在没有活动会话时向 API 服务器发送心跳的间隔。使用按流量计费的网络时，延长间隔可以节省流量。会话期间，客户端每 3 秒发送一次心跳。此设置适用于桌面端和 Android 客户端。
+
+自 RustDesk 1.5.4 起可用
+
+| 可选值 | 默认值 | 示例 |
+| :------: | :------: | :------: |
+| 15 至 300 秒（整数） | 15 | `api-idle-heartbeat-interval-seconds=60` |
+
 ## 显示设置
 
 ### view-only
@@ -998,6 +1008,18 @@ ar, bg, ca, cs, da, de, el, en, eo, es, et, fa, fr, he, hr, hu, id, it, ja, ko, 
 | :------: | :------: | :------: | :------: |
 | 否 | Y, N | N | `use-all-my-displays-for-the-remote-session=Y` |
 
+### keyboard-mode
+
+为尚未保存键盘模式的远程设备设置默认键盘模式。
+
+**桌面端和网页端** 设置 → 显示 → 键盘模式
+
+自 RustDesk 1.5.4 起可用
+
+| 需要安装 | 可选值 | 默认值 | 示例 |
+| :------: | :------: | :------: | :------: |
+| 否 | `map`, `translate`, `legacy` | `map` | `keyboard-mode=translate` |
+
 ### view-style
 
 此选项将在首次连接后为每个设备设置“view-style”选项。
@@ -1131,9 +1153,9 @@ ar, bg, ca, cs, da, de, el, en, eo, es, et, fa, fr, he, hr, hu, id, it, ja, ko, 
 
 ## 其他
 
-### preset-address-book-name & preset-address-book-tag & preset-address-book-alias & preset-address-book-password & preset-address-book-note
+### preset-address-book-name & preset-address-book-tag & preset-address-book-alias & preset-address-book-note
 
-预设通讯录名称、设备标签、设备别名、设备密码、设备备注，https://github.com/rustdesk/rustdesk-server-pro/issues/257。
+预设通讯录名称、设备标签、设备别名、设备备注，https://github.com/rustdesk/rustdesk-server-pro/issues/257。
 如果不想设置标签，可以仅设置preset-address-book-name。
 请在Web控制台的通讯录页面上使用有效的通讯录名称和标签。
 
@@ -1142,10 +1164,9 @@ ar, bg, ca, cs, da, de, el, en, eo, es, et, fa, fr, he, hr, hu, id, it, ja, ko, 
 | preset-address-book-name | 否 | | | `preset-address-book-name=<通讯录名称>` |
 | preset-address-book-tag | 否 | | | `preset-address-book-tag=<通讯录标签名称>` |
 | preset-address-book-alias | 否 | | | `preset-address-book-alias=<设备别名>` |
-| preset-address-book-password | 否 | | | `preset-address-book-password=<设备密码>` |
 | preset-address-book-note | 否 | | | `preset-address-book-note=<设备备注>` |
 
-preset-address-book-alias、preset-address-book-password、preset-address-book-note在RustDesk客户端>=1.4.3、pro >= 1.6.6中可用。
+preset-address-book-alias、preset-address-book-note在RustDesk客户端>=1.4.3、pro >= 1.6.6中可用。
 
 ### disable-group-panel
 
@@ -1301,6 +1322,39 @@ https://github.com/rustdesk/rustdesk-server-pro/issues/276
 | 值 | 默认值 | 示例 |
 | :------: | :------: | :------: |
 | Y, N | N | `hide-security-settings=Y` |
+
+### hide-account-password-login
+
+设为 `Y` 可隐藏客户端账号登录窗口中的用户名和密码表单。用户可以通过任一已配置的 OpenID Connect（OIDC）提供商登录。如果没有可用的提供商，窗口会显示提示，用户无法从该窗口登录。
+
+此选项仅控制使用 Flutter 界面的自定义客户端的登录窗口。是否允许密码登录或强制使用 OIDC，由服务端设置决定。 [PR #17092](https://github.com/rustdesk/rustdesk/pull/17092)
+
+自 RustDesk 1.5.4 起可用
+
+| 可选值 | 默认值 | 示例 |
+| :------: | :------: | :------: |
+| Y, N | N | `hide-account-password-login=Y` |
+
+### 会话工具栏显示选项
+
+在控制端将任一选项设为 `Y`，即可隐藏会话工具栏中的对应项。各选项默认为 `N`，当平台和远程设备支持该功能时显示对应项。例如，`hide-toolbar-terminal=Y` 可隐藏工具栏中的终端入口。用户仍可从主界面或设备卡片发起会话。
+
+自 RustDesk 1.5.4 起可用
+
+| 选项 | 设为 `Y` 时隐藏的工具栏项 |
+| --- | --- |
+| `hide-toolbar-os-password` | 操作系统密码。原生客户端也会跳过自动输入已保存的操作系统密码。 |
+| `hide-toolbar-send-clipboard-keystrokes` | 发送剪贴板按键（将本地剪贴板中的文本以按键方式输入到远程设备）。 |
+| `hide-toolbar-view-camera` | 查看摄像头 |
+| `hide-toolbar-terminal` | 终端 |
+| `hide-toolbar-tcp-tunneling` | TCP 隧道 |
+| `hide-toolbar-switch-sides` | 反转访问方向 |
+| `hide-toolbar-screenshot` | 截屏 |
+| `hide-toolbar-voice-call` | 语音通话。文字聊天仍可使用。 |
+| `hide-toolbar-display-settings` | 显示设置。在移动端，此菜单中的键盘选项也会一并隐藏。 |
+| `hide-toolbar-keyboard-settings` | 键盘设置 |
+
+隐藏某项操作后，也无法通过会话快捷键启动该操作。隐藏显示设置或键盘设置菜单会禁用对应分组的快捷键。
 
 ### hide-username-on-card
 
@@ -1491,7 +1545,7 @@ D3D渲染可以获得高帧率并减少CPU使用率，但在某些设备上远�
 如果`register-device=N`，以下功能对此设备不起作用。
 - 登录
 - `--assign`命令
-- `preset-address-book-name`, `preset-address-book-tag`, `preset-address-book-alias`, `preset-address-book-password`, `preset-address-book-note` `preset-user-name`, `preset-strategy-name`, `preset-device-group-name`, `preset-device-username`, `preset-device-name`, `preset-note`
+- `preset-address-book-name`, `preset-address-book-tag`, `preset-address-book-alias`, `preset-address-book-note` `preset-user-name`, `preset-strategy-name`, `preset-device-group-name`, `preset-device-username`, `preset-device-name`, `preset-note`
 - 审计日志
 - 策略
 

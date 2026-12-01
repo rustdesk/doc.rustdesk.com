@@ -721,6 +721,16 @@ Disponibile da RustDesk 1.5.0
 | :------: | :------: | :------: |
 | Numero positivo di secondi, oppure vuoto | 2.5 | `relay-fallback-delay=2.5` |
 
+### api-idle-heartbeat-interval-seconds
+
+Imposta la frequenza con cui il client invia un segnale di presenza al server API quando non ci sono sessioni attive. Un intervallo più lungo riduce il traffico sulle connessioni a consumo. Durante una sessione attiva il client invia il segnale ogni 3 secondi. Questa impostazione si applica ai client desktop e Android.
+
+Disponibile da RustDesk 1.5.4
+
+| Valori | Predefinito | Esempio |
+| :------: | :------: | :------: |
+| Da 15 a 300 secondi interi | 15 | `api-idle-heartbeat-interval-seconds=60` |
+
 ## Impostazioni Display
 
 ### view-only
@@ -997,6 +1007,18 @@ L'opzione "use-all-my-displays-for-the-remote-session" nelle impostazioni di ogn
 | :------: | :------: | :------: | :------: |
 | N | Y, N | N | `use-all-my-displays-for-the-remote-session=Y` |
 
+### keyboard-mode
+
+Imposta la modalità di tastiera predefinita per i dispositivi remoti senza una preferenza salvata.
+
+**Desktop e Web** Impostazioni → Visualizzazione → Keyboard mode
+
+Disponibile da RustDesk 1.5.4
+
+| Installazione richiesta | Valori | Predefinito | Esempio |
+| :------: | :------: | :------: | :------: |
+| N | `map`, `translate`, `legacy` | `map` | `keyboard-mode=translate` |
+
 ### view-style
 
 Questa opzione imposterà l'opzione "view-style" per ogni peer dopo la prima connessione.
@@ -1130,9 +1152,9 @@ L'opzione "trackpad-speed" nelle impostazioni di ogni peer controllerà quindi g
 
 ## Altri
 
-### preset-address-book-name & preset-address-book-tag & preset-address-book-alias & preset-address-book-password & preset-address-book-note
+### preset-address-book-name & preset-address-book-tag & preset-address-book-alias & preset-address-book-note
 
-Nome rubrica, tag dispositivo, alias dispositivo, password dispositivo, nota dispositivo preimpostati, https://github.com/rustdesk/rustdesk-server-pro/issues/257.
+Nome rubrica, tag dispositivo, alias dispositivo, nota dispositivo preimpostati, https://github.com/rustdesk/rustdesk-server-pro/issues/257.
 Puoi impostare preset-address-book-name solo se non vuoi impostare il tag.
 Usa un nome e tag rubrica validi nella tua pagina rubrica della console web.
 
@@ -1141,10 +1163,9 @@ Usa un nome e tag rubrica validi nella tua pagina rubrica della console web.
 | preset-address-book-name | N | | | `preset-address-book-name=<nome rubrica>` |
 | preset-address-book-tag | N | | | `preset-address-book-tag=<nome tag rubrica>` |
 | preset-address-book-alias | N | | | `preset-address-book-alias=<alias dispositivo>` |
-| preset-address-book-password | N | | | `preset-address-book-password=<password dispositivo>` |
 | preset-address-book-note | N | | | `preset-address-book-note=<nota dispositivo>` |
 
-preset-address-book-alias, preset-address-book-password, preset-address-book-note sono disponibili nel client RustDesk >=1.4.3, pro >= 1.6.6.
+preset-address-book-alias, preset-address-book-note sono disponibili nel client RustDesk >=1.4.3, pro >= 1.6.6.
 
 ### disable-group-panel
 
@@ -1300,6 +1321,39 @@ https://github.com/rustdesk/rustdesk-server-pro/issues/276
 | Valori | Predefinito | Esempio |
 | :------: | :------: | :------: |
 | Y, N | N | `hide-security-settings=Y` |
+
+### hide-account-password-login
+
+Imposta l’opzione su `Y` per nascondere il modulo con nome utente e password nella finestra di accesso all’account. Gli utenti possono accedere tramite qualsiasi provider OpenID Connect (OIDC) configurato. Se nessun provider è disponibile, la finestra mostra un messaggio e non consente l’accesso.
+
+Questa opzione riguarda solo la finestra di accesso dei client personalizzati che usano Flutter. Le impostazioni del server determinano se gli utenti possono accedere con una password o devono usare OIDC. [PR #17092](https://github.com/rustdesk/rustdesk/pull/17092)
+
+Disponibile da RustDesk 1.5.4
+
+| Valori | Predefinito | Esempio |
+| :------: | :------: | :------: |
+| Y, N | N | `hide-account-password-login=Y` |
+
+### Visibilità delle voci della barra degli strumenti di sessione
+
+Sul client che controlla la sessione, imposta un’opzione su `Y` per nascondere la voce corrispondente nella barra degli strumenti. Il valore predefinito `N` mostra la voce se la piattaforma e il dispositivo remoto la supportano. Ad esempio, `hide-toolbar-terminal=Y` nasconde il terminale nella barra degli strumenti. Gli utenti possono comunque avviare sessioni dalla schermata iniziale o dalla scheda del dispositivo remoto.
+
+Disponibile da RustDesk 1.5.4
+
+| Opzione | Voce nascosta con `Y` |
+| --- | --- |
+| `hide-toolbar-os-password` | Password sistema operativo. I client nativi disattivano anche l’inserimento automatico della password di sistema salvata. |
+| `hide-toolbar-send-clipboard-keystrokes` | Invia sequenze tasti appunti (digita il testo degli appunti locali sul dispositivo remoto). |
+| `hide-toolbar-view-camera` | Visualizza telecamera |
+| `hide-toolbar-terminal` | Terminale |
+| `hide-toolbar-tcp-tunneling` | Tunnel TCP |
+| `hide-toolbar-switch-sides` | Cambia lato |
+| `hide-toolbar-screenshot` | Cattura schermata |
+| `hide-toolbar-voice-call` | Chiamata vocale. La chat di testo rimane disponibile. |
+| `hide-toolbar-display-settings` | Impostazioni visualizzazione, inclusi i controlli della tastiera presenti in questo menu sui dispositivi mobili. |
+| `hide-toolbar-keyboard-settings` | Impostazioni tastiera |
+
+Quando un’azione è nascosta, la relativa scorciatoia da tastiera non può avviarla durante la sessione. Nascondere il menu delle impostazioni di visualizzazione o della tastiera disattiva le scorciatoie del gruppo corrispondente.
 
 ### hide-username-on-card
 
@@ -1488,7 +1542,7 @@ Non registrare il dispositivo, non lo vedrai nella pagina dispositivi sulla cons
 Se `register-device=N`, quanto segue non funzionerà per questo dispositivo.
 - Login
 - Comando `--assign`
-- `preset-address-book-name`, `preset-address-book-tag`, `preset-address-book-alias`, `preset-address-book-password`, `preset-address-book-note` `preset-user-name`, `preset-strategy-name`, `preset-device-group-name`, `preset-device-username`, `preset-device-name`, `preset-note`
+- `preset-address-book-name`, `preset-address-book-tag`, `preset-address-book-alias`, `preset-address-book-note` `preset-user-name`, `preset-strategy-name`, `preset-device-group-name`, `preset-device-username`, `preset-device-name`, `preset-note`
 - Log di audit
 - Strategia
 

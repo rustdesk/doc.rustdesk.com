@@ -731,6 +731,16 @@ Available since RustDesk 1.5.0
 | :------: | :------: | :------: |
 | Positive number of seconds, or empty | 2.5 | `relay-fallback-delay=2.5` |
 
+### api-idle-heartbeat-interval-seconds
+
+Set how often a client sends a heartbeat to the API server while it has no active sessions. A longer interval reduces traffic on metered connections. During an active session, the client sends a heartbeat every 3 seconds. This setting applies to desktop and Android clients.
+
+Available since RustDesk 1.5.4
+
+| Values | Default | Example |
+| :------: | :------: | :------: |
+| Whole seconds from 15 to 300 | 15 | `api-idle-heartbeat-interval-seconds=60` |
+
 ## Display Settings
 
 ### view-only
@@ -1009,6 +1019,18 @@ The "use-all-my-displays-for-the-remote_session" option in each peer's settings 
 | :------: | :------: | :------: | :------: |
 | N | Y, N | N | `use-all-my-displays-for-the-remote-session=Y` |
 
+### keyboard-mode
+
+Set the default keyboard mode for peers without a saved preference.
+
+**Desktop and Web** Settings → Display → Keyboard mode
+
+Available since RustDesk 1.5.4
+
+| Install required | Values | Default | Example |
+| :------: | :------: | :------: | :------: |
+| N | `map`, `translate`, `legacy` | `map` | `keyboard-mode=translate` |
+
 ### view-style
 
 This option will set the "view-style" option for every peer after the first connection.
@@ -1151,9 +1173,9 @@ The "trackpad-speed" option in each peer's settings will then control the fps if
 
 ## Others
 
-### preset-address-book-name & preset-address-book-tag & preset-address-book-alias & preset-address-book-password & preset-address-book-note
+### preset-address-book-name & preset-address-book-tag & preset-address-book-alias & preset-address-book-note
 
-Preset address book name, device tag, device alias, device password, device note, https://github.com/rustdesk/rustdesk-server-pro/issues/257.
+Preset address book name, device tag, device alias, device note, https://github.com/rustdesk/rustdesk-server-pro/issues/257.
 You can set preset-address-book-name only if you do not want to set tag.
 Please use valid address book name and tag on your address book page of web console.
 
@@ -1162,10 +1184,9 @@ Please use valid address book name and tag on your address book page of web cons
 | preset-address-book-name | N | | | `preset-address-book-name=<address book name>` |
 | preset-address-book-tag | N | | | `preset-address-book-tag=<address book tag name>` |
 | preset-address-book-alias | N | | | `preset-address-book-alias=<device alias>` |
-| preset-address-book-password | N | | | `preset-address-book-password=<device password>` |
 | preset-address-book-note | N | | | `preset-address-book-note=<device note>` |
 
-preset-address-book-alias, preset-address-book-password, preset-address-book-note are available in RustDesk client >=1.4.3, pro >= 1.6.6.
+preset-address-book-alias, preset-address-book-note are available in RustDesk client >=1.4.3, pro >= 1.6.6.
 
 ### disable-group-panel
 
@@ -1321,6 +1342,39 @@ https://github.com/rustdesk/rustdesk-server-pro/issues/276
 | Values | Default | Example |
 | :------: | :------: | :------: |
 | Y, N | N | `hide-security-settings=Y` |
+
+### hide-account-password-login
+
+Set this option to `Y` to hide the username and password form in the client's account sign-in dialog. Users can sign in through any configured OpenID Connect (OIDC) provider. If no providers are available, the dialog shows a message and users cannot sign in from it.
+
+This option only controls the sign-in dialog in custom clients that use Flutter. Server settings determine whether users can sign in with a password or must use OIDC. [PR #17092](https://github.com/rustdesk/rustdesk/pull/17092)
+
+Available since RustDesk 1.5.4
+
+| Values | Default | Example |
+| :------: | :------: | :------: |
+| Y, N | N | `hide-account-password-login=Y` |
+
+### Session toolbar visibility
+
+Set any of these options to `Y` on the controlling client to hide the corresponding session toolbar entry. Each option defaults to `N`, which shows the entry when the platform and peer support it. For example, `hide-toolbar-terminal=Y` hides Terminal in the session toolbar. Users can still launch sessions from the home screen or a peer card.
+
+Available since RustDesk 1.5.4
+
+| Option | Toolbar entry hidden by `Y` |
+| --- | --- |
+| `hide-toolbar-os-password` | OS Password. Native clients also skip automatic entry of a saved OS password. |
+| `hide-toolbar-send-clipboard-keystrokes` | Send clipboard keystrokes (type the local clipboard text on the remote device). |
+| `hide-toolbar-view-camera` | View camera |
+| `hide-toolbar-terminal` | Terminal |
+| `hide-toolbar-tcp-tunneling` | TCP tunneling |
+| `hide-toolbar-switch-sides` | Switch sides |
+| `hide-toolbar-screenshot` | Take screenshot |
+| `hide-toolbar-voice-call` | Voice call. Text chat stays available. |
+| `hide-toolbar-display-settings` | Display settings, including the keyboard controls inside that menu on mobile. |
+| `hide-toolbar-keyboard-settings` | Keyboard settings |
+
+Hiding an action also prevents its session shortcut from starting it. Hiding the Display or Keyboard settings menu disables the shortcuts in that group.
 
 ### hide-username-on-card
 
@@ -1510,7 +1564,7 @@ Do not register the device, you will not see it in the devices page on web conso
 If `register-device=N`, below will not work for this device.
 - Log in
 - `--assign` command
-- `preset-address-book-name`, `preset-address-book-tag`, `preset-address-book-alias`, `preset-address-book-password`, `preset-address-book-note` `preset-user-name`, `preset-strategy-name`, `preset-device-group-name`, `preset-device-username`, `preset-device-name`, `preset-note`
+- `preset-address-book-name`, `preset-address-book-tag`, `preset-address-book-alias`, `preset-address-book-note` `preset-user-name`, `preset-strategy-name`, `preset-device-group-name`, `preset-device-username`, `preset-device-name`, `preset-note`
 - Audit Logs
 - Strategy
 

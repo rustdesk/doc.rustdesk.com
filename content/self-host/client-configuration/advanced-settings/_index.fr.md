@@ -721,6 +721,16 @@ Disponible depuis RustDesk 1.5.0
 | :------: | :------: | :------: |
 | Nombre positif de secondes, ou vide | 2.5 | `relay-fallback-delay=2.5` |
 
+### api-idle-heartbeat-interval-seconds
+
+Définit la fréquence à laquelle le client envoie un signal de présence au serveur API lorsqu’aucune session n’est active. Un intervalle plus long réduit le trafic sur les connexions facturées au volume. Pendant une session active, le client envoie ce signal toutes les 3 secondes. Ce réglage s’applique aux clients de bureau et Android.
+
+Disponible depuis RustDesk 1.5.4
+
+| Valeurs | Par défaut | Exemple |
+| :------: | :------: | :------: |
+| De 15 à 300 secondes entières | 15 | `api-idle-heartbeat-interval-seconds=60` |
+
 ## Paramètres d'Affichage
 
 ### view-only
@@ -997,6 +1007,18 @@ L'option "use-all-my-displays-for-the-remote-session" dans les paramètres de ch
 | :------: | :------: | :------: | :------: |
 | N | Y, N | N | `use-all-my-displays-for-the-remote-session=Y` |
 
+### keyboard-mode
+
+Définit le mode de clavier par défaut pour les appareils distants sans préférence enregistrée.
+
+**Bureau et Web** Paramètres → Affichage → Mode du clavier
+
+Disponible depuis RustDesk 1.5.4
+
+| Installation requise | Valeurs | Par défaut | Exemple |
+| :------: | :------: | :------: | :------: |
+| N | `map`, `translate`, `legacy` | `map` | `keyboard-mode=translate` |
+
 ### view-style
 
 Cette option définira l'option "view-style" pour chaque pair après la première connexion.
@@ -1130,9 +1152,9 @@ L'option "trackpad-speed" dans les paramètres de chaque pair contrôlera alors 
 
 ## Autres
 
-### preset-address-book-name & preset-address-book-tag & preset-address-book-alias & preset-address-book-password & preset-address-book-note
+### preset-address-book-name & preset-address-book-tag & preset-address-book-alias & preset-address-book-note
 
-Nom de carnet d'adresses, tag d'appareil, alias d'appareil, mot de passe d'appareil, note d'appareil prédéfinis, https://github.com/rustdesk/rustdesk-server-pro/issues/257.
+Nom de carnet d'adresses, tag d'appareil, alias d'appareil, note d'appareil prédéfinis, https://github.com/rustdesk/rustdesk-server-pro/issues/257.
 Vous pouvez définir preset-address-book-name uniquement si vous ne voulez pas définir de tag.
 Veuillez utiliser un nom et un tag de carnet d'adresses valides sur votre page de carnet d'adresses de la console web.
 
@@ -1141,10 +1163,9 @@ Veuillez utiliser un nom et un tag de carnet d'adresses valides sur votre page d
 | preset-address-book-name | N | | | `preset-address-book-name=<nom du carnet d'adresses>` |
 | preset-address-book-tag | N | | | `preset-address-book-tag=<nom du tag du carnet d'adresses>` |
 | preset-address-book-alias | N | | | `preset-address-book-alias=<alias d'appareil>` |
-| preset-address-book-password | N | | | `preset-address-book-password=<mot de passe d'appareil>` |
 | preset-address-book-note | N | | | `preset-address-book-note=<note d'appareil>` |
 
-preset-address-book-alias, preset-address-book-password, preset-address-book-note sont disponibles dans le client RustDesk >=1.4.3, pro >= 1.6.6.
+preset-address-book-alias, preset-address-book-note sont disponibles dans le client RustDesk >=1.4.3, pro >= 1.6.6.
 
 ### disable-group-panel
 
@@ -1300,6 +1321,39 @@ https://github.com/rustdesk/rustdesk-server-pro/issues/276
 | Valeurs | Défaut | Exemple |
 | :------: | :------: | :------: |
 | Y, N | N | `hide-security-settings=Y` |
+
+### hide-account-password-login
+
+La valeur `Y` masque le formulaire de saisie du nom d’utilisateur et du mot de passe dans la fenêtre de connexion au compte. Les utilisateurs peuvent se connecter via tout fournisseur OpenID Connect (OIDC) configuré. Si aucun fournisseur n’est disponible, la fenêtre affiche un message et ne permet pas de se connecter.
+
+Cette option concerne uniquement la fenêtre de connexion des clients personnalisés utilisant Flutter. Les paramètres du serveur déterminent si les utilisateurs peuvent se connecter par mot de passe ou doivent utiliser OIDC. [PR #17092](https://github.com/rustdesk/rustdesk/pull/17092)
+
+Disponible depuis RustDesk 1.5.4
+
+| Valeurs | Par défaut | Exemple |
+| :------: | :------: | :------: |
+| Y, N | N | `hide-account-password-login=Y` |
+
+### Visibilité des commandes de la barre d’outils de session
+
+Sur le client qui contrôle la session, réglez une option sur `Y` pour masquer la commande correspondante dans la barre d’outils. La valeur par défaut, `N`, affiche la commande si la plateforme et l’appareil distant la prennent en charge. Par exemple, `hide-toolbar-terminal=Y` masque le terminal dans la barre d’outils. Les utilisateurs peuvent toujours lancer une session depuis l’écran d’accueil ou la fiche d’un appareil.
+
+Disponible depuis RustDesk 1.5.4
+
+| Option | Entrée masquée avec `Y` |
+| --- | --- |
+| `hide-toolbar-os-password` | Mot de passe du système d’exploitation. Les clients natifs désactivent aussi la saisie automatique du mot de passe système enregistré. |
+| `hide-toolbar-send-clipboard-keystrokes` | Taper le contenu du presse-papier (saisit le texte du presse-papiers local sur l’appareil distant). |
+| `hide-toolbar-view-camera` | Afficher la caméra |
+| `hide-toolbar-terminal` | Terminal |
+| `hide-toolbar-tcp-tunneling` | Tunnel TCP |
+| `hide-toolbar-switch-sides` | Inverser la prise de contrôle |
+| `hide-toolbar-screenshot` | Prendre une capture d’écran |
+| `hide-toolbar-voice-call` | Appel vocal. La conversation textuelle reste disponible. |
+| `hide-toolbar-display-settings` | Paramètres d’affichage, y compris les commandes du clavier présentes dans ce menu sur mobile. |
+| `hide-toolbar-keyboard-settings` | Paramètres du clavier |
+
+Lorsqu’une commande est masquée, son raccourci ne permet plus de la lancer pendant la session. Masquer le menu des paramètres d’affichage ou du clavier désactive les raccourcis du groupe correspondant.
 
 ### hide-username-on-card
 
@@ -1488,7 +1542,7 @@ Ne pas enregistrer l'appareil, vous ne le verrez pas dans la page des appareils 
 Si `register-device=N`, les éléments suivants ne fonctionneront pas pour cet appareil.
 - Connexion
 - Commande `--assign`
-- `preset-address-book-name`, `preset-address-book-tag`, `preset-address-book-alias`, `preset-address-book-password`, `preset-address-book-note` `preset-user-name`, `preset-strategy-name`, `preset-device-group-name`, `preset-device-username`, `preset-device-name`, `preset-note`
+- `preset-address-book-name`, `preset-address-book-tag`, `preset-address-book-alias`, `preset-address-book-note` `preset-user-name`, `preset-strategy-name`, `preset-device-group-name`, `preset-device-username`, `preset-device-name`, `preset-note`
 - Journaux d'audit
 - Stratégie
 
