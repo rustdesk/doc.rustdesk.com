@@ -261,3 +261,13 @@ languages:
       disable_cookie: true
       description: "Documentație completă pentru RustDesk - software-ul open source pentru desktop remote. Aflați cum să găzduiți singur, să configurați clienți și să implementați RustDesk în infrastructura dvs."
       keywords: ["rustdesk", "desktop remote", "open source", "self-host", "documentație", "acces remote", "alternativă VNC", "alternativă TeamViewer"]
+
+  id:
+    title: "Dokumentasi RustDesk"
+    weight: 2
+    languageName: "Bahasa Indonesia"
+    params:
+      landingPageName: "🏠 Beranda"
+      disable_cookie: true
+      description: "Dokumentasi lengkap RustDesk - aplikasi remote desktop open source. Pelajari cara self-host, konfigurasi klien, dan deploy RustDesk di infrastruktur Anda."
+      keywords: ["rustdesk", "remote desktop", "open source", "self-host", "dokumentasi", "akses jarak jauh", "alternatif VNC", "alternatif teamviewer"]
