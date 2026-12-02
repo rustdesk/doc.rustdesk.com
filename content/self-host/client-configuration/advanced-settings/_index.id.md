@@ -731,6 +731,16 @@ Tersedia mulai RustDesk 1.5.0
 | :------: | :------: | :------: |
 | Positive number of seconds, or empty | 2.5 | `relay-fallback-delay=2.5` |
 
+### api-idle-heartbeat-interval-seconds
+
+Atur seberapa sering client mengirim heartbeat ke API server saat tidak ada sesi aktif. Interval lebih panjang mengurangi trafik pada koneksi meteran. Selama sesi aktif, client mengirim heartbeat setiap 3 detik. Pengaturan ini berlaku untuk client desktop dan Android.
+
+Tersedia mulai RustDesk 1.5.4
+
+| Nilai | Default | Contoh |
+| :------: | :------: | :------: |
+| Whole seconds from 15 to 300 | 15 | `api-idle-heartbeat-interval-seconds=60` |
+
 ## Pengaturan Tampilan
 
 ### view-only
@@ -1009,6 +1019,18 @@ Selanjutnya opsi di tiap perangkat akan mengatur pemanfaatan seluruh layar fisik
 | :------: | :------: | :------: | :------: |
 | N | Y, N | N | `use-all-my-displays-for-the-remote-session=Y` |
 
+### keyboard-mode
+
+Atur mode keyboard default untuk peer yang belum punya preferensi tersimpan.
+
+**Desktop dan Web** Pengaturan → Tampilan → Mode keyboard
+
+Tersedia mulai RustDesk 1.5.4
+
+| Perlu Instalasi | Nilai | Default | Contoh |
+| :------: | :------: | :------: | :------: |
+| N | `map`, `translate`, `legacy` | `map` | `keyboard-mode=translate` |
+
 ### view-style
 
 Mengatur gaya tampilan layar default (skala asli vs adaptif) untuk setiap peer.
@@ -1151,9 +1173,9 @@ Selanjutnya opsi di tiap perangkat akan mengatur sensitivitas geseran trackpad.
 
 ## Pengaturan Lainnya
 
-### preset-address-book-name & preset-address-book-tag & preset-address-book-alias & preset-address-book-password & preset-address-book-note
+### preset-address-book-name & preset-address-book-tag & preset-address-book-alias & preset-address-book-note
 
-Menetapkan nama buku alamat, tag, alias, password, dan catatan perangkat secara otomatis saat deployment.
+Menetapkan nama buku alamat, tag, alias, dan catatan perangkat secara otomatis saat deployment, https://github.com/rustdesk/rustdesk-server-pro/issues/257.
 Anda dapat mengisi `preset-address-book-name` saja jika tidak ingin menyertakan tag.
 Pastikan menggunakan nama buku alamat dan tag yang valid sesuai data di web console server Pro Anda.
 
@@ -1162,10 +1184,9 @@ Pastikan menggunakan nama buku alamat dan tag yang valid sesuai data di web cons
 | preset-address-book-name | N | | | `preset-address-book-name=<address book name>` |
 | preset-address-book-tag | N | | | `preset-address-book-tag=<address book tag name>` |
 | preset-address-book-alias | N | | | `preset-address-book-alias=<device alias>` |
-| preset-address-book-password | N | | | `preset-address-book-password=<device password>` |
 | preset-address-book-note | N | | | `preset-address-book-note=<device note>` |
 
-`preset-address-book-alias`, `preset-address-book-password`, dan `preset-address-book-note` tersedia mulai RustDesk client >= 1.4.3, Pro >= 1.6.6.
+`preset-address-book-alias` dan `preset-address-book-note` tersedia mulai RustDesk client >= 1.4.3, Pro >= 1.6.6.
 
 ### disable-group-panel
 
@@ -1321,6 +1342,39 @@ https://github.com/rustdesk/rustdesk-server-pro/issues/276
 | Nilai | Default | Contoh |
 | :------: | :------: | :------: |
 | Y, N | N | `hide-security-settings=Y` |
+
+### hide-account-password-login
+
+Atur opsi ini ke `Y` untuk menyembunyikan form username dan password pada dialog masuk akun client. Pengguna dapat masuk lewat penyedia OpenID Connect (OIDC) yang dikonfigurasi. Jika tidak ada penyedia tersedia, dialog menampilkan pesan dan pengguna tidak dapat masuk dari dialog tersebut.
+
+Opsi ini hanya mengatur dialog masuk pada custom client berbasis Flutter. Pengaturan server menentukan apakah pengguna dapat masuk dengan password atau wajib memakai OIDC. [PR #17092](https://github.com/rustdesk/rustdesk/pull/17092)
+
+Tersedia mulai RustDesk 1.5.4
+
+| Nilai | Default | Contoh |
+| :------: | :------: | :------: |
+| Y, N | N | `hide-account-password-login=Y` |
+
+### Visibilitas toolbar sesi
+
+Atur salah satu opsi ini ke `Y` pada client pengendali untuk menyembunyikan entri toolbar sesi terkait. Tiap opsi default `N`, yang menampilkan entri saat platform dan peer mendukungnya. Contohnya, `hide-toolbar-terminal=Y` menyembunyikan Terminal di toolbar sesi. Pengguna tetap dapat memulai sesi dari layar utama atau kartu peer.
+
+Tersedia mulai RustDesk 1.5.4
+
+| Opsi | Entri toolbar yang disembunyikan oleh `Y` |
+| --- | --- |
+| `hide-toolbar-os-password` | OS Password. Client native juga melewati pengisian otomatis OS password tersimpan. |
+| `hide-toolbar-send-clipboard-keystrokes` | Send clipboard keystrokes (mengetik teks clipboard lokal pada perangkat remote). |
+| `hide-toolbar-view-camera` | View camera |
+| `hide-toolbar-terminal` | Terminal |
+| `hide-toolbar-tcp-tunneling` | TCP tunneling |
+| `hide-toolbar-switch-sides` | Switch sides |
+| `hide-toolbar-screenshot` | Take screenshot |
+| `hide-toolbar-voice-call` | Voice call. Chat teks tetap tersedia. |
+| `hide-toolbar-display-settings` | Display settings, termasuk kontrol keyboard di dalam menu tersebut pada mobile. |
+| `hide-toolbar-keyboard-settings` | Keyboard settings |
+
+Menyembunyikan aksi juga mencegah shortcut sesi memulainya. Menyembunyikan menu Display atau Keyboard settings menonaktifkan shortcut dalam grup tersebut.
 
 ### hide-username-on-card
 
@@ -1510,7 +1564,7 @@ Jangan daftarkan perangkat ini ke web console server Pro.
 Jika `register-device=N`, fitur-fitur berikut tidak akan berfungsi pada perangkat ini:
 - Log in
 - `--assign` command
-- `preset-address-book-name`, `preset-address-book-tag`, `preset-address-book-alias`, `preset-address-book-password`, `preset-address-book-note` `preset-user-name`, `preset-strategy-name`, `preset-device-group-name`, `preset-device-username`, `preset-device-name`, `preset-note`
+- `preset-address-book-name`, `preset-address-book-tag`, `preset-address-book-alias`, `preset-address-book-note` `preset-user-name`, `preset-strategy-name`, `preset-device-group-name`, `preset-device-username`, `preset-device-name`, `preset-note`
 - Audit Logs
 - Strategy
 

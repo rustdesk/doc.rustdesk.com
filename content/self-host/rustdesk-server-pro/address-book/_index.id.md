@@ -95,12 +95,11 @@ Anda dapat mengonfigurasi perangkat agar langsung terdaftar ke buku alamat terte
 - `preset-address-book-name`
 - `preset-address-book-tag`
 - `preset-address-book-alias`
-- `preset-address-book-password`
 - `preset-address-book-note`
 
-`preset-address-book-alias`, `preset-address-book-password`, dan `preset-address-book-note` memerlukan RustDesk client 1.4.3 atau lebih baru dan RustDesk Server Pro 1.6.6 atau lebih baru.
+`preset-address-book-alias` dan `preset-address-book-note` memerlukan RustDesk client 1.4.3 atau lebih baru dan RustDesk Server Pro 1.6.6 atau lebih baru.
 
-Pelajari detail selengkapnya di panduan [Pengaturan Lanjutan Client](/docs/id/self-host/client-configuration/advanced-settings/#preset-address-book-name--preset-address-book-tag--preset-address-book-alias--preset-address-book-password--preset-address-book-note).
+Pelajari detail selengkapnya di panduan [Pengaturan Lanjutan Client](/docs/id/self-host/client-configuration/advanced-settings/#preset-address-book-name--preset-address-book-tag--preset-address-book-alias--preset-address-book-note).
 
 ## Pengaturan Terkait
 
