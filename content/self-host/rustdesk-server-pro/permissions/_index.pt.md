@@ -1,68 +1,79 @@
 ---
 title: Controle de acesso
 weight: 16
-description: "Documentação do RustDesk sobre Controle de acesso. Consulte guias de instalação, configuração, implantação e solução de problemas."
-keywords: ["rustdesk access control", "rustdesk device permissions", "rustdesk user group access", "rustdesk server pro permissions", "rustdesk device assignment"]
+description: "Configure quando o RustDesk Server Pro exige login e quem pode acessar dispositivos atribuídos ou não atribuídos por meio de regras de usuários e grupos."
+keywords: ["controle de acesso do RustDesk", "permissões de dispositivos", "acesso por grupos de usuários", "permissões do RustDesk Server Pro", "atribuição de dispositivos"]
 ---
 
-<!-- GEO-LOCALIZED-INTRO:START -->
+O controle de acesso determina quem pode se conectar a um dispositivo pelo RustDesk Server Pro. O servidor verifica a **conta conectada no cliente controlador** e as **atribuições do dispositivo remoto**. Atribuir o dispositivo controlador a um usuário no console web não inicia a sessão desse usuário no cliente. Para configurar ações durante a sessão, como a transferência de arquivos, consulte [Função de Controle](/docs/pt/self-host/rustdesk-server-pro/control-role/).
 
-## Resposta rápida
+## Acesso por atribuição de dispositivo
 
-O controle de acesso no RustDesk Server Pro define quais usuários ou grupos podem se conectar a quais dispositivos ou grupos de dispositivos. Comece com o menor conjunto prático de permissões e só amplie depois de testar.
+Um dispositivo habilitado pode estar **atribuído** ou **não atribuído**. Para acessar um dispositivo atribuído, o operador precisa fazer login no cliente controlador. Se o dispositivo estiver atribuído tanto a um usuário quanto a um grupo de dispositivos, basta que uma das atribuições conceda acesso.
 
-## Pontos principais
+![O acesso a um dispositivo atribuído pode vir do usuário atribuído, de uma regra dentro do grupo ou entre grupos de usuários, ou da permissão que o grupo de dispositivos concede ao operador ou ao grupo dele. Para dispositivos não atribuídos, valem as configurações de login.](/docs/en/self-host/rustdesk-server-pro/permissions/images/device-access-branches-pt.svg)
 
-- Organize primeiro os grupos de usuários e os grupos de dispositivos
-- Defina conscientemente as regras de acesso a dispositivos
-- Use privilégio mínimo como padrão
-- Valide o acesso baseado em grupos com contas reais de teste
+## Exigir login antes do acesso
 
-<!-- GEO-LOCALIZED-INTRO:END -->
+1. Entre no console web como administrador e abra **Configurações → Outros**.
+2. Ative **O controlador precisa fazer login antes de acessar** e clique em **Enviar**.
+3. No dispositivo **de onde você inicia a conexão**, entre na sua conta RustDesk pelo cliente. Se a sessão expirar, faça login novamente antes de iniciar outra conexão.
+
+![Login obrigatório no cliente controlador e, logo abaixo, a opção separada de acesso exclusivo para administradores](/docs/en/self-host/rustdesk-server-pro/permissions/images/require-login.png)
+
+O acesso a um dispositivo atribuído a um usuário ou grupo de dispositivos já exige login. A opção estende essa exigência aos **dispositivos não atribuídos**, que não têm usuário nem grupo de dispositivos. Licenças com limite de conexões simultâneas sempre exigem login e mantêm a opção ativada e bloqueada para edição.
+
+Escolha as configurações de acordo com quem precisa acessar os dispositivos não atribuídos.
+
+| Quem pode se conectar | Configurações |
+| --- | --- |
+| Qualquer pessoa, mesmo sem login | Deixe as duas opções desativadas. Essa escolha está disponível em licenças sem limite de conexões simultâneas. |
+| Qualquer usuário autenticado | Ative **O controlador precisa fazer login antes de acessar** e deixe **Apenas administrador pode acessar dispositivos não atribuídos** desativada. |
+| Somente administradores autenticados | Ative **Apenas administrador pode acessar dispositivos não atribuídos**. Essa restrição vale independentemente da opção de login. |
 
 ## Permissões de acesso a dispositivos
 
-O dispositivo pode ser atribuído a um único usuário, a um único grupo de dispositivos, ou a ambos.
+Em **Dispositivos**, clique em **Editar** ao lado do dispositivo remoto. Selecione um **Usuário**, um **Grupo** (grupo de dispositivos) ou ambos e clique em **OK**. No exemplo, *Office-PC-01* está atribuído ao usuário *morgan* e ao grupo de dispositivos *Office PCs*.
 
-Quando o dispositivo é atribuído a um usuário, ele pode ser acessado por esse usuário, um grupo de usuários, ou através de configurações apropriadas entre grupos de usuários.
+![Formulário de atribuição com morgan como usuário e Office PCs como grupo](/docs/en/self-host/rustdesk-server-pro/permissions/images/device-assignment.png)
 
-Quando o dispositivo é atribuído a um grupo de dispositivos, ele pode ser acessado através de configurações apropriadas entre usuários e grupos de dispositivos.
+Um dispositivo pode ter um usuário e um grupo de dispositivos atribuídos. O login no cliente remoto também pode atribuir esse dispositivo ao usuário. Para fazer a atribuição por script, use o comando `--assign` do cliente com `--user_name` ou `--device_group_name`. Consulte [Atribuição via Token pelo Linha de Comando](/docs/pt/self-host/rustdesk-server-pro/console/#atribuição-via-token-pelo-linha-de-comando).
 
-Existem três maneiras de atribuir um dispositivo a um usuário:
-- Através da página de dispositivos do console
-- Fazer login na conta de usuário especificada no lado do cliente
-- Linha de comando de atribuição
+| Atribuição do dispositivo remoto | Quem pode se conectar |
+| --- | --- |
+| Somente usuário | O usuário atribuído e as pessoas autorizadas pelas regras do grupo desse usuário. |
+| Somente grupo de dispositivos | Os usuários listados nas regras de acesso do grupo de dispositivos e os membros dos grupos de usuários listados nessas regras. |
+| Usuário e grupo de dispositivos | Qualquer pessoa autorizada por pelo menos uma das atribuições. |
+| Nenhuma | Aplicam-se as duas configurações acima para dispositivos não atribuídos. |
 
-Existem duas maneiras de atribuir um dispositivo a um grupo de dispositivos:
-- Através da página de dispositivos do console
-- Linha de comando de atribuição
+Um dispositivo desativado rejeita conexões. Um usuário desativado não pode iniciar uma conexão, e os dispositivos atribuídos a ele também rejeitam conexões, mesmo que uma regra de grupo permita o acesso.
 
-As duas situações a seguir impedirão que o dispositivo seja acessado:
-- Tornar o dispositivo `desabilitado` na página de dispositivos do console
-- Tornar o usuário `desabilitado` na página de usuários do console
+Essas regras se aplicam ao iniciar uma conexão. Durante uma sessão, **Configurações → Outros → Permitir que a troca de lados ignore o controle de acesso** permite inverter os papéis mesmo quando as regras de login ou de acesso bloqueariam a conexão no sentido inverso. A opção vem desativada por padrão. Um dispositivo desativado continua rejeitando a conexão.
 
-## Configurações de acesso a grupos de usuários
+## Acesso entre grupos de usuários
 
-Vá para a página de grupos no console web, clique em `Editar` para editar as configurações entre grupos conforme mostrado abaixo.
+Abra **Grupos → Grupos de usuários** e clique em **Editar** ao lado do grupo. As três opções se aplicam aos dispositivos atribuídos a usuários.
 
-Suas modificações em `Acesso com outros grupos` fazem efeito imediatamente sem exigir que você clique no botão `OK`.
+- **Permitir conexões dentro do grupo** permite que os membros se conectem a dispositivos atribuídos a outros membros do mesmo grupo. A opção vem ativada por padrão. Se você a desativar, os usuários continuam com acesso aos próprios dispositivos.
+- **Permitir conexões com outros grupos** define os grupos cujos dispositivos os membros deste grupo podem acessar.
+- **Permitir conexões de outros grupos** define quais outros grupos podem acessar os dispositivos atribuídos aos usuários deste grupo.
 
-Tanto `Pode acessar` quanto `Pode ser acessado de` servem quase a mesma função, fornecemos ambas as opções para sua conveniência. No entanto, isso pode causar alguma confusão.
+Para permitir que *Support* acesse os dispositivos dos usuários de *Finance*, edite *Support*, adicione *Finance* em **Permitir conexões com outros grupos** e salve com **OK**. Também é possível definir a mesma regra editando *Finance* e adicionando *Support* em **Permitir conexões de outros grupos**. Basta cadastrá-la uma vez. Para permitir o acesso no sentido inverso, adicione outra regra.
+
+![O grupo Support permite conexões de saída para Finance, sem grupos selecionados para conexões de entrada.](/docs/en/self-host/rustdesk-server-pro/permissions/images/user-group-access.png)
+
+## Acesso a grupos de dispositivos
+
+Use um grupo de dispositivos para conceder acesso a vários equipamentos de uma só vez. Neste exemplo, todos os membros do grupo *Support* e dois usuários individuais, *alex* e *sam*, precisam acessar todos os dispositivos de *Office PCs*.
+
+1. Abra **Grupos → Grupos de dispositivos** e clique em **Editar** ao lado de *Office PCs*.
+2. Em **Permitir conexões de grupos de usuários**, selecione *Support*. Em **Permitir conexões de usuários**, selecione *alex* e *sam* e clique em **OK**.
+3. Em **Dispositivos**, confirme que o campo **Grupo** dos dispositivos de destino contém *Office PCs*.
+
+![O grupo de dispositivos Office PCs concede acesso ao grupo de usuários Support e aos usuários alex e sam.](/docs/en/self-host/rustdesk-server-pro/permissions/images/device-group-access.png)
+
+Quando você adiciona um dispositivo a *Office PCs*, ele passa a ser atribuído mesmo que o campo **Usuário** esteja vazio. Se também houver um usuário atribuído, remover *Support* das regras do grupo de dispositivos mantém as permissões concedidas pelo grupo desse usuário.
 
 {{% notice note %}}
-O usuário e grupo atribuídos ao lado de controle são determinados pelo usuário que faz login, em vez do usuário atribuído pelo console web. Projetamos dessa forma porque certos lados de controle não têm um ID de dispositivo, como o cliente iOS e o cliente web.
-{{% /notice %}}
-
-![](/docs/en/self-host/rustdesk-server-pro/permissions/images/crossgrp.png)
-
-## Configurações de acesso a grupos de dispositivos
-
-Os grupos de dispositivos fornecem outra maneira de gerenciar permissões de acesso. Aqui estão as regras principais:
-
-1. Um dispositivo só pode ser adicionado a um grupo de dispositivos
-2. Você pode definir permissões de acesso para usuários ou grupos de usuários para grupos de dispositivos. Essas permissões são cumulativas com as permissões de acesso a grupos de usuários - o que significa que o acesso é concedido se as permissões do grupo de usuários ou as permissões do grupo de dispositivos permitirem
-3. Quando um dispositivo não atribuído é adicionado a um grupo de dispositivos, ele não é mais considerado "não atribuído"
-
-{{% notice note %}}
-O recurso de grupo de dispositivos requer RustDesk cliente >= 1.3.8 e RustDesk Server Pro >= 1.5.0
+Os grupos de dispositivos exigem o cliente RustDesk 1.3.8 ou posterior e o RustDesk Server Pro 1.5.0 ou posterior.
 {{% /notice %}}

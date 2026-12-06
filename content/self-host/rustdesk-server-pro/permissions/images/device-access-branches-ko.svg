@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="620" viewBox="0 0 650 620"
+     role="img" aria-labelledby="title desc">
+  <title id="title">장치 할당에 따른 접근 권한</title>
+  <desc id="desc">할당된 장치에는 해당 사용자, 같은 그룹 또는 다른 사용자 그룹의 규칙으로 허용된 사람, 장치 그룹이 허용한 사용자나 사용자 그룹 구성원이 연결할 수 있습니다. 할당되지 않은 장치에는 서버 로그인 설정이 적용됩니다.
+    할당된 사용자 자신에게 할당된 장치에 연결할 수 있습니다. 같은 사용자 그룹 그룹 내 연결을 허용하면 같은 그룹의 다른 구성원도 연결할 수 있습니다. 다른 사용자 그룹 제어 측 사용자의 그룹에서 장치를 할당받은 사용자의 그룹으로 연결을 허용하는 규칙이 있어야 합니다. 사용자 장치 그룹에서 개별적으로 접근을 허용한 사용자는 연결할 수 있습니다. 사용자 그룹 장치 그룹에서 접근을 허용한 사용자 그룹의 구성원은 연결할 수 있습니다. 관리자 로그인 필수 관리자 전용 접근이 켜져 있으면 로그인한 관리자만 연결할 수 있습니다. 로그인 필수 로그인이 필요하고 관리자 전용 접근이 꺼져 있으면 로그인한 사용자라면 누구나 연결할 수 있습니다. 로그인 불필요 두 스위치가 모두 꺼져 있으면 로그인하지 않아도 연결할 수 있습니다.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #172b40; }
+    .branch { font-size: 20px; font-weight: 600; }
+    .rule { font-size: 17px; font-weight: 600; }
+    .detail { font-size: 16px; fill: #40576a; }
+    .connector { fill: none; stroke: #859bab; stroke-width: 2; }
+  </style>
+  <rect width="650" height="620" rx="10" fill="#fff"/>
+  <rect x="12" y="10" width="65" height="37" rx="7" fill="#eaf3fb"/>
+
+  <path class="connector" d="M35 47V418H45 M35 60H45"/>
+  <path class="connector" d="M61 93V295H77 M61 106H77"/>
+  <path class="connector" d="M93 119V224H109 M93 132H109 M93 178H109"/>
+  <path class="connector" d="M93 308V367H109 M93 321H109"/>
+  <path class="connector" d="M61 451V576H77 M61 464H77 M61 510H77"/>
+
+  <text class="branch" x="27" y="35">장치</text>
+
+  <text class="branch" x="53" y="66">할당됨</text>
+  <text class="detail" x="117" y="66">한쪽 또는 양쪽에 할당</text>
+  <text class="detail" x="53" y="86">제어 측 클라이언트에서 로그인합니다.</text>
+
+  <text class="branch" x="85" y="112">사용자</text>
+
+  <text class="rule" x="117" y="138">할당된 사용자</text>
+  <text class="detail" x="117" y="158">자신에게 할당된 장치에 연결할 수 있습니다.</text>
+
+  <text class="rule" x="117" y="184">같은 사용자 그룹</text>
+  <text class="detail" x="117" y="204">그룹 내 연결을 허용하면 같은 그룹의 다른 구성원도 연결할 수 있습니다.</text>
+
+  <text class="rule" x="117" y="230">다른 사용자 그룹</text>
+  <text class="detail" x="117" y="250">제어 측 사용자의 그룹에서 장치를 할당받은 사용자의 그룹으로 연결을 허용하는 규</text>
+  <text class="detail" x="117" y="270">칙이 있어야 합니다.</text>
+
+  <text class="branch" x="85" y="301">장치 그룹</text>
+
+  <text class="rule" x="117" y="327">사용자</text>
+  <text class="detail" x="117" y="347">장치 그룹에서 개별적으로 접근을 허용한 사용자는 연결할 수 있습니다.</text>
+
+  <text class="rule" x="117" y="373">사용자 그룹</text>
+  <text class="detail" x="117" y="393">장치 그룹에서 접근을 허용한 사용자 그룹의 구성원은 연결할 수 있습니다.</text>
+
+  <text class="branch" x="53" y="424">할당되지 않음</text>
+  <text class="detail" x="53" y="444">사용자나 장치 그룹에 할당되지 않았습니다.</text>
+
+  <text class="rule" x="85" y="470">관리자 로그인 필수</text>
+  <text class="detail" x="85" y="490">관리자 전용 접근이 켜져 있으면 로그인한 관리자만 연결할 수 있습니다.</text>
+
+  <text class="rule" x="85" y="516">로그인 필수</text>
+  <text class="detail" x="85" y="536">로그인이 필요하고 관리자 전용 접근이 꺼져 있으면 로그인한 사용자라면 누구나 연결할</text>
+  <text class="detail" x="85" y="556">수 있습니다.</text>
+
+  <text class="rule" x="85" y="582">로그인 불필요</text>
+  <text class="detail" x="85" y="602">두 스위치가 모두 꺼져 있으면 로그인하지 않아도 연결할 수 있습니다.</text>
+</svg>

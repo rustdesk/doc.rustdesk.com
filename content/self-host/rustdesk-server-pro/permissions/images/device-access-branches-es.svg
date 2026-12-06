@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="700" viewBox="0 0 660 700"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Acceso según la asignación del dispositivo</title>
+  <desc id="desc">El acceso a un dispositivo asignado puede proceder del usuario asignado, de una regla dentro de un grupo o entre grupos, o de un permiso del grupo de dispositivos para el operador o su grupo. En los dispositivos sin asignar se aplican los ajustes de inicio de sesión.
+    Usuario asignado Puede acceder al dispositivo que tiene asignado. Mismo grupo de usuarios Los demás miembros pueden acceder si se permiten las conexiones dentro del grupo. Otro grupo de usuarios Una regla debe permitir conexiones desde el grupo del operador al del usuario asignado. Usuarios El grupo de dispositivos concede acceso al operador de forma individual. Grupos de usuarios El grupo de dispositivos concede acceso a un grupo al que pertenece el operador. Acceso exclusivo para administradores Si se activa esta restricción, solo pueden acceder los administradores con sesión iniciada. Inicio de sesión obligatorio Si se exige iniciar sesión y el acceso no está reservado a los administradores, puede conectarse cualquier usuario autenticado. Sin inicio de sesión obligatorio Si ambos interruptores están desactivados, también se puede conectar sin iniciar sesión.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #172b40; }
+    .branch { font-size: 20px; font-weight: 600; }
+    .rule { font-size: 17px; font-weight: 600; }
+    .detail { font-size: 16px; fill: #40576a; }
+    .connector { fill: none; stroke: #859bab; stroke-width: 2; }
+  </style>
+  <rect width="660" height="700" rx="10" fill="#fff"/>
+  <rect x="12" y="10" width="138" height="37" rx="7" fill="#eaf3fb"/>
+
+  <path class="connector" d="M35 47V458H45 M35 60H45"/>
+  <path class="connector" d="M61 93V315H77 M61 106H77"/>
+  <path class="connector" d="M93 119V244H109 M93 132H109 M93 178H109"/>
+  <path class="connector" d="M93 328V387H109 M93 341H109"/>
+  <path class="connector" d="M61 491V636H77 M61 504H77 M61 570H77"/>
+
+  <text class="branch" x="27" y="35">Dispositivo</text>
+
+  <text class="branch" x="53" y="66">Asignado</text>
+  <text class="detail" x="157" y="66">Una o ambas asignaciones</text>
+  <text class="detail" x="53" y="86">Inicia sesión en el cliente de control.</text>
+
+  <text class="branch" x="85" y="112">Usuario</text>
+
+  <text class="rule" x="117" y="138">Usuario asignado</text>
+  <text class="detail" x="117" y="158">Puede acceder al dispositivo que tiene asignado.</text>
+
+  <text class="rule" x="117" y="184">Mismo grupo de usuarios</text>
+  <text class="detail" x="117" y="204">Los demás miembros pueden acceder si se permiten las conexiones</text>
+  <text class="detail" x="117" y="224">dentro del grupo.</text>
+
+  <text class="rule" x="117" y="250">Otro grupo de usuarios</text>
+  <text class="detail" x="117" y="270">Una regla debe permitir conexiones desde el grupo del operador al del</text>
+  <text class="detail" x="117" y="290">usuario asignado.</text>
+
+  <text class="branch" x="85" y="321">Grupo de dispositivos</text>
+
+  <text class="rule" x="117" y="347">Usuarios</text>
+  <text class="detail" x="117" y="367">El grupo de dispositivos concede acceso al operador de forma individual.</text>
+
+  <text class="rule" x="117" y="393">Grupos de usuarios</text>
+  <text class="detail" x="117" y="413">El grupo de dispositivos concede acceso a un grupo al que pertenece el</text>
+  <text class="detail" x="117" y="433">operador.</text>
+
+  <text class="branch" x="53" y="464">Sin asignar</text>
+  <text class="detail" x="53" y="484">Sin usuario ni grupo de dispositivos asignado.</text>
+
+  <text class="rule" x="85" y="510">Acceso exclusivo para administradores</text>
+  <text class="detail" x="85" y="530">Si se activa esta restricción, solo pueden acceder los administradores con</text>
+  <text class="detail" x="85" y="550">sesión iniciada.</text>
+
+  <text class="rule" x="85" y="576">Inicio de sesión obligatorio</text>
+  <text class="detail" x="85" y="596">Si se exige iniciar sesión y el acceso no está reservado a los administradores,</text>
+  <text class="detail" x="85" y="616">puede conectarse cualquier usuario autenticado.</text>
+
+  <text class="rule" x="85" y="642">Sin inicio de sesión obligatorio</text>
+  <text class="detail" x="85" y="662">Si ambos interruptores están desactivados, también se puede conectar sin</text>
+  <text class="detail" x="85" y="682">iniciar sesión.</text>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="633" height="700" viewBox="0 0 633 700"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Zugriff nach Gerätezuweisung</title>
+  <desc id="desc">Zugriff auf ein zugewiesenes Gerät ist über den zugewiesenen Benutzer, Regeln innerhalb oder zwischen Benutzergruppen oder eine Freigabe der Gerätegruppe für den Benutzer oder seine Gruppe möglich. Bei nicht zugewiesenen Geräten gelten die Anmeldeeinstellungen.
+    Zugewiesener Benutzer Kann auf das ihm zugewiesene Gerät zugreifen. Dieselbe Benutzergruppe Andere Mitglieder dürfen zugreifen, wenn Verbindungen innerhalb der Gruppe erlaubt sind. Andere Benutzergruppe Eine Regel muss Verbindungen von der Gruppe des Operators zur Gruppe des zugewiesenen Benutzers erlauben. Benutzer Die Gerätegruppe gewährt dem Benutzer persönlich Zugriff. Benutzergruppen Die Gerätegruppe gewährt einer Gruppe Zugriff, der der Benutzer angehört. Administratoranmeldung erforderlich Ist der Zugriff auf Administratoren beschränkt, dürfen nur angemeldete Administratoren zugreifen. Anmeldung erforderlich Ist die Anmeldung erforderlich und der Zugriff nicht auf Administratoren beschränkt, darf jeder angemeldete Benutzer zugreifen. Keine Anmeldung erforderlich Sind beide Schalter ausgeschaltet, ist der Zugriff auch ohne Anmeldung möglich.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #172b40; }
+    .branch { font-size: 20px; font-weight: 600; }
+    .rule { font-size: 17px; font-weight: 600; }
+    .detail { font-size: 16px; fill: #40576a; }
+    .connector { fill: none; stroke: #859bab; stroke-width: 2; }
+  </style>
+  <rect width="633" height="700" rx="10" fill="#fff"/>
+  <rect x="12" y="10" width="83" height="37" rx="7" fill="#eaf3fb"/>
+
+  <path class="connector" d="M35 47V458H45 M35 60H45"/>
+  <path class="connector" d="M61 93V315H77 M61 106H77"/>
+  <path class="connector" d="M93 119V244H109 M93 132H109 M93 178H109"/>
+  <path class="connector" d="M93 328V387H109 M93 341H109"/>
+  <path class="connector" d="M61 491V636H77 M61 504H77 M61 570H77"/>
+
+  <text class="branch" x="27" y="35">Gerät</text>
+
+  <text class="branch" x="53" y="66">Zugewiesen</text>
+  <text class="detail" x="180" y="66">Eine oder beide Zuweisungen</text>
+  <text class="detail" x="53" y="86">Melden Sie sich am steuernden Client an.</text>
+
+  <text class="branch" x="85" y="112">Benutzer</text>
+
+  <text class="rule" x="117" y="138">Zugewiesener Benutzer</text>
+  <text class="detail" x="117" y="158">Kann auf das ihm zugewiesene Gerät zugreifen.</text>
+
+  <text class="rule" x="117" y="184">Dieselbe Benutzergruppe</text>
+  <text class="detail" x="117" y="204">Andere Mitglieder dürfen zugreifen, wenn Verbindungen innerhalb der</text>
+  <text class="detail" x="117" y="224">Gruppe erlaubt sind.</text>
+
+  <text class="rule" x="117" y="250">Andere Benutzergruppe</text>
+  <text class="detail" x="117" y="270">Eine Regel muss Verbindungen von der Gruppe des Operators zur</text>
+  <text class="detail" x="117" y="290">Gruppe des zugewiesenen Benutzers erlauben.</text>
+
+  <text class="branch" x="85" y="321">Gerätegruppe</text>
+
+  <text class="rule" x="117" y="347">Benutzer</text>
+  <text class="detail" x="117" y="367">Die Gerätegruppe gewährt dem Benutzer persönlich Zugriff.</text>
+
+  <text class="rule" x="117" y="393">Benutzergruppen</text>
+  <text class="detail" x="117" y="413">Die Gerätegruppe gewährt einer Gruppe Zugriff, der der Benutzer</text>
+  <text class="detail" x="117" y="433">angehört.</text>
+
+  <text class="branch" x="53" y="464">Nicht zugewiesen</text>
+  <text class="detail" x="53" y="484">Kein Benutzer und keine Gerätegruppe zugewiesen.</text>
+
+  <text class="rule" x="85" y="510">Administratoranmeldung erforderlich</text>
+  <text class="detail" x="85" y="530">Ist der Zugriff auf Administratoren beschränkt, dürfen nur angemeldete</text>
+  <text class="detail" x="85" y="550">Administratoren zugreifen.</text>
+
+  <text class="rule" x="85" y="576">Anmeldung erforderlich</text>
+  <text class="detail" x="85" y="596">Ist die Anmeldung erforderlich und der Zugriff nicht auf Administratoren</text>
+  <text class="detail" x="85" y="616">beschränkt, darf jeder angemeldete Benutzer zugreifen.</text>
+
+  <text class="rule" x="85" y="642">Keine Anmeldung erforderlich</text>
+  <text class="detail" x="85" y="662">Sind beide Schalter ausgeschaltet, ist der Zugriff auch ohne Anmeldung</text>
+  <text class="detail" x="85" y="682">möglich.</text>
+</svg>

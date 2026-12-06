@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="612" height="600" viewBox="0 0 612 600"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Access by device assignment</title>
+  <desc id="desc">Access to an assigned device can come from the assigned user, a rule within or between user groups, or a device-group grant to the operator or their group. For unassigned devices, the server can allow access without login, require login, or require an administrator login.
+    Assigned user Can connect to the device assigned to them. Same user group Members can connect to each other’s devices if the group allows it. Other user group If a rule lets the operator’s group access the assigned user’s group. Users The device group grants access to the operator individually. User groups The device group grants access to a group the operator belongs to. Admin login required If admin-only access is on, only signed-in administrators can connect. Login required If login is required and admin-only access is off, any signed-in user can connect. Login not required If both switches are off, operators can connect without signing in.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #172b40; }
+    .branch { font-size: 20px; font-weight: 600; }
+    .rule { font-size: 17px; font-weight: 600; }
+    .detail { font-size: 16px; fill: #40576a; }
+    .connector { fill: none; stroke: #859bab; stroke-width: 2; }
+  </style>
+  <rect width="612" height="600" rx="10" fill="#fff"/>
+  <rect x="12" y="10" width="95" height="37" rx="7" fill="#eaf3fb"/>
+
+  <path class="connector" d="M35 47V398H45 M35 60H45"/>
+  <path class="connector" d="M61 93V275H77 M61 106H77"/>
+  <path class="connector" d="M93 119V224H109 M93 132H109 M93 178H109"/>
+  <path class="connector" d="M93 288V347H109 M93 301H109"/>
+  <path class="connector" d="M61 431V556H77 M61 444H77 M61 490H77"/>
+
+  <text class="branch" x="27" y="35">Device</text>
+
+  <text class="branch" x="53" y="66">Assigned</text>
+  <text class="detail" x="156" y="66">One or both assignments</text>
+  <text class="detail" x="53" y="86">Sign in on the controlling client.</text>
+
+  <text class="branch" x="85" y="112">User</text>
+
+  <text class="rule" x="117" y="138">Assigned user</text>
+  <text class="detail" x="117" y="158">Can connect to the device assigned to them.</text>
+
+  <text class="rule" x="117" y="184">Same user group</text>
+  <text class="detail" x="117" y="204">Members can connect to each other’s devices if the group allows it.</text>
+
+  <text class="rule" x="117" y="230">Other user group</text>
+  <text class="detail" x="117" y="250">If a rule lets the operator’s group access the assigned user’s group.</text>
+
+  <text class="branch" x="85" y="281">Device group</text>
+
+  <text class="rule" x="117" y="307">Users</text>
+  <text class="detail" x="117" y="327">The device group grants access to the operator individually.</text>
+
+  <text class="rule" x="117" y="353">User groups</text>
+  <text class="detail" x="117" y="373">The device group grants access to a group the operator belongs to.</text>
+
+  <text class="branch" x="53" y="404">Unassigned</text>
+  <text class="detail" x="53" y="424">No assigned user or device group.</text>
+
+  <text class="rule" x="85" y="450">Admin login required</text>
+  <text class="detail" x="85" y="470">If admin-only access is on, only signed-in administrators can connect.</text>
+
+  <text class="rule" x="85" y="496">Login required</text>
+  <text class="detail" x="85" y="516">If login is required and admin-only access is off, any signed-in user can</text>
+  <text class="detail" x="85" y="536">connect.</text>
+
+  <text class="rule" x="85" y="562">Login not required</text>
+  <text class="detail" x="85" y="582">If both switches are off, operators can connect without signing in.</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="598" height="580" viewBox="0 0 598 580"
+     role="img" aria-labelledby="title desc">
+  <title id="title">依裝置指派狀態決定存取權</title>
+  <desc id="desc">已指派裝置的存取權可來自裝置所屬使用者、群組內或跨使用者群組規則，或裝置群組對操作者本人或其群組的授權。未指派裝置可允許免登入、要求登入，或僅允許已登入的管理員存取。
+    裝置所屬使用者 使用者可存取指派給自己的裝置。 同一使用者群組 若允許群組內連線，同群組的其他成員也可存取。 其他使用者群組 須有規則允許從操作者的群組連線到裝置所屬使用者的群組。 使用者 裝置群組將存取權個別授予該使用者。 使用者群組 裝置群組將存取權授予某個使用者群組，該群組的成員即可存取。 僅限管理員登入 若啟用僅限管理員存取的選項，只有已登入的管理員可存取。 需要登入 若要求登入且未限制為僅限管理員存取，已登入的使用者皆可連線。 無須登入 兩個開關都關閉時，未登入也可連線。</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #172b40; }
+    .branch { font-size: 20px; font-weight: 600; }
+    .rule { font-size: 17px; font-weight: 600; }
+    .detail { font-size: 16px; fill: #40576a; }
+    .connector { fill: none; stroke: #859bab; stroke-width: 2; }
+  </style>
+  <rect width="598" height="580" rx="10" fill="#fff"/>
+  <rect x="12" y="10" width="70" height="37" rx="7" fill="#eaf3fb"/>
+
+  <path class="connector" d="M35 47V398H45 M35 60H45"/>
+  <path class="connector" d="M61 93V275H77 M61 106H77"/>
+  <path class="connector" d="M93 119V224H109 M93 132H109 M93 178H109"/>
+  <path class="connector" d="M93 288V347H109 M93 301H109"/>
+  <path class="connector" d="M61 431V536H77 M61 444H77 M61 490H77"/>
+
+  <text class="branch" x="27" y="35">裝置</text>
+
+  <text class="branch" x="53" y="66">已指派</text>
+  <text class="detail" x="125" y="66">可擇一指派，也可同時指派</text>
+  <text class="detail" x="53" y="86">操作者須在控制端登入。</text>
+
+  <text class="branch" x="85" y="112">使用者</text>
+
+  <text class="rule" x="117" y="138">裝置所屬使用者</text>
+  <text class="detail" x="117" y="158">使用者可存取指派給自己的裝置。</text>
+
+  <text class="rule" x="117" y="184">同一使用者群組</text>
+  <text class="detail" x="117" y="204">若允許群組內連線，同群組的其他成員也可存取。</text>
+
+  <text class="rule" x="117" y="230">其他使用者群組</text>
+  <text class="detail" x="117" y="250">須有規則允許從操作者的群組連線到裝置所屬使用者的群組。</text>
+
+  <text class="branch" x="85" y="281">裝置群組</text>
+
+  <text class="rule" x="117" y="307">使用者</text>
+  <text class="detail" x="117" y="327">裝置群組將存取權個別授予該使用者。</text>
+
+  <text class="rule" x="117" y="353">使用者群組</text>
+  <text class="detail" x="117" y="373">裝置群組將存取權授予某個使用者群組，該群組的成員即可存取。</text>
+
+  <text class="branch" x="53" y="404">未指派</text>
+  <text class="detail" x="53" y="424">未指派給使用者或裝置群組。</text>
+
+  <text class="rule" x="85" y="450">僅限管理員登入</text>
+  <text class="detail" x="85" y="470">若啟用僅限管理員存取的選項，只有已登入的管理員可存取。</text>
+
+  <text class="rule" x="85" y="496">需要登入</text>
+  <text class="detail" x="85" y="516">若要求登入且未限制為僅限管理員存取，已登入的使用者皆可連線。</text>
+
+  <text class="rule" x="85" y="542">無須登入</text>
+  <text class="detail" x="85" y="562">兩個開關都關閉時，未登入也可連線。</text>
+</svg>

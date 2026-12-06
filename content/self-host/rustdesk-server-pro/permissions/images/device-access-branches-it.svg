@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="661" height="700" viewBox="0 0 661 700"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Accesso in base all’assegnazione del dispositivo</title>
+  <desc id="desc">L’accesso a un dispositivo assegnato può derivare dall’utente assegnato, da una regola interna o tra gruppi di utenti, oppure da un permesso del gruppo di dispositivi per l’operatore o il suo gruppo. Per i dispositivi non assegnati valgono le impostazioni di login.
+    Utente assegnato Può accedere al dispositivo che gli è stato assegnato. Stesso gruppo di utenti Gli altri membri possono accedere se il gruppo consente le connessioni al suo interno. Altro gruppo di utenti Una regola deve consentire le connessioni dal gruppo dell’operatore a quello dell’utente assegnato. Utenti Il gruppo di dispositivi concede l’accesso direttamente all’operatore. Gruppi di utenti Il gruppo di dispositivi concede l’accesso a un gruppo di cui l’operatore fa parte. Login come amministratore Se l’accesso è riservato agli amministratori, possono connettersi solo gli amministratori autenticati. Login obbligatorio Se il login è obbligatorio e l’accesso non è riservato agli amministratori, può connettersi qualsiasi utente autenticato. Login facoltativo Se entrambe le opzioni sono disattivate, è possibile connettersi senza effettuare il login.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #172b40; }
+    .branch { font-size: 20px; font-weight: 600; }
+    .rule { font-size: 17px; font-weight: 600; }
+    .detail { font-size: 16px; fill: #40576a; }
+    .connector { fill: none; stroke: #859bab; stroke-width: 2; }
+  </style>
+  <rect width="661" height="700" rx="10" fill="#fff"/>
+  <rect x="12" y="10" width="138" height="37" rx="7" fill="#eaf3fb"/>
+
+  <path class="connector" d="M35 47V458H45 M35 60H45"/>
+  <path class="connector" d="M61 93V315H77 M61 106H77"/>
+  <path class="connector" d="M93 119V244H109 M93 132H109 M93 178H109"/>
+  <path class="connector" d="M93 328V387H109 M93 341H109"/>
+  <path class="connector" d="M61 491V636H77 M61 504H77 M61 570H77"/>
+
+  <text class="branch" x="27" y="35">Dispositivo</text>
+
+  <text class="branch" x="53" y="66">Assegnato</text>
+  <text class="detail" x="168" y="66">Una o entrambe le assegnazioni</text>
+  <text class="detail" x="53" y="86">Accedi sul client di controllo.</text>
+
+  <text class="branch" x="85" y="112">Utente</text>
+
+  <text class="rule" x="117" y="138">Utente assegnato</text>
+  <text class="detail" x="117" y="158">Può accedere al dispositivo che gli è stato assegnato.</text>
+
+  <text class="rule" x="117" y="184">Stesso gruppo di utenti</text>
+  <text class="detail" x="117" y="204">Gli altri membri possono accedere se il gruppo consente le connessioni al</text>
+  <text class="detail" x="117" y="224">suo interno.</text>
+
+  <text class="rule" x="117" y="250">Altro gruppo di utenti</text>
+  <text class="detail" x="117" y="270">Una regola deve consentire le connessioni dal gruppo dell’operatore a</text>
+  <text class="detail" x="117" y="290">quello dell’utente assegnato.</text>
+
+  <text class="branch" x="85" y="321">Gruppo di dispositivi</text>
+
+  <text class="rule" x="117" y="347">Utenti</text>
+  <text class="detail" x="117" y="367">Il gruppo di dispositivi concede l’accesso direttamente all’operatore.</text>
+
+  <text class="rule" x="117" y="393">Gruppi di utenti</text>
+  <text class="detail" x="117" y="413">Il gruppo di dispositivi concede l’accesso a un gruppo di cui l’operatore fa</text>
+  <text class="detail" x="117" y="433">parte.</text>
+
+  <text class="branch" x="53" y="464">Non assegnato</text>
+  <text class="detail" x="53" y="484">Nessun utente o gruppo di dispositivi assegnato.</text>
+
+  <text class="rule" x="85" y="510">Login come amministratore</text>
+  <text class="detail" x="85" y="530">Se l’accesso è riservato agli amministratori, possono connettersi solo gli</text>
+  <text class="detail" x="85" y="550">amministratori autenticati.</text>
+
+  <text class="rule" x="85" y="576">Login obbligatorio</text>
+  <text class="detail" x="85" y="596">Se il login è obbligatorio e l’accesso non è riservato agli amministratori, può</text>
+  <text class="detail" x="85" y="616">connettersi qualsiasi utente autenticato.</text>
+
+  <text class="rule" x="85" y="642">Login facoltativo</text>
+  <text class="detail" x="85" y="662">Se entrambe le opzioni sono disattivate, è possibile connettersi senza</text>
+  <text class="detail" x="85" y="682">effettuare il login.</text>
+</svg>

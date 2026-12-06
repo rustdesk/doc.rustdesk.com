@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="631" height="680" viewBox="0 0 631 680"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Dostęp według przypisania urządzenia</title>
+  <desc id="desc">Dostęp do przypisanego urządzenia może wynikać z przypisania do użytkownika, reguły w grupie lub między grupami użytkowników albo uprawnienia nadanego przez grupę urządzeń operatorowi lub jego grupie. W przypadku urządzeń nieprzypisanych obowiązują ustawienia logowania.
+    Przypisany użytkownik Może połączyć się z przypisanym mu urządzeniem. Ta sama grupa użytkowników Inni członkowie mogą się połączyć, jeśli grupa zezwala na połączenia wewnątrz grupy. Inna grupa użytkowników Reguła musi zezwalać na połączenia z grupy operatora do grupy przypisanego użytkownika. Użytkownicy Grupa urządzeń przyznaje operatorowi indywidualne uprawnienie dostępu. Grupy użytkowników Grupa urządzeń przyznaje dostęp grupie, do której należy operator. Wymagane konto administratora Gdy dostęp zastrzeżono dla administratorów, połączyć się mogą tylko zalogowani administratorzy. Wymagane logowanie Jeśli logowanie jest wymagane, a dostęp nie jest zastrzeżony dla administratorów, może się połączyć każdy zalogowany użytkownik. Logowanie opcjonalne Jeśli oba przełączniki są wyłączone, można się połączyć bez logowania.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #172b40; }
+    .branch { font-size: 20px; font-weight: 600; }
+    .rule { font-size: 17px; font-weight: 600; }
+    .detail { font-size: 16px; fill: #40576a; }
+    .connector { fill: none; stroke: #859bab; stroke-width: 2; }
+  </style>
+  <rect width="631" height="680" rx="10" fill="#fff"/>
+  <rect x="12" y="10" width="136" height="37" rx="7" fill="#eaf3fb"/>
+
+  <path class="connector" d="M35 47V458H45 M35 60H45"/>
+  <path class="connector" d="M61 93V315H77 M61 106H77"/>
+  <path class="connector" d="M93 119V244H109 M93 132H109 M93 178H109"/>
+  <path class="connector" d="M93 328V407H109 M93 341H109"/>
+  <path class="connector" d="M61 491V636H77 M61 504H77 M61 570H77"/>
+
+  <text class="branch" x="27" y="35">Urządzenie</text>
+
+  <text class="branch" x="53" y="66">Przypisane</text>
+  <text class="detail" x="171" y="66">Jedno lub oba przypisania</text>
+  <text class="detail" x="53" y="86">Zaloguj się w kliencie sterującym.</text>
+
+  <text class="branch" x="85" y="112">Użytkownik</text>
+
+  <text class="rule" x="117" y="138">Przypisany użytkownik</text>
+  <text class="detail" x="117" y="158">Może połączyć się z przypisanym mu urządzeniem.</text>
+
+  <text class="rule" x="117" y="184">Ta sama grupa użytkowników</text>
+  <text class="detail" x="117" y="204">Inni członkowie mogą się połączyć, jeśli grupa zezwala na połączenia</text>
+  <text class="detail" x="117" y="224">wewnątrz grupy.</text>
+
+  <text class="rule" x="117" y="250">Inna grupa użytkowników</text>
+  <text class="detail" x="117" y="270">Reguła musi zezwalać na połączenia z grupy operatora do grupy</text>
+  <text class="detail" x="117" y="290">przypisanego użytkownika.</text>
+
+  <text class="branch" x="85" y="321">Grupa urządzeń</text>
+
+  <text class="rule" x="117" y="347">Użytkownicy</text>
+  <text class="detail" x="117" y="367">Grupa urządzeń przyznaje operatorowi indywidualne uprawnienie</text>
+  <text class="detail" x="117" y="387">dostępu.</text>
+
+  <text class="rule" x="117" y="413">Grupy użytkowników</text>
+  <text class="detail" x="117" y="433">Grupa urządzeń przyznaje dostęp grupie, do której należy operator.</text>
+
+  <text class="branch" x="53" y="464">Nieprzypisane</text>
+  <text class="detail" x="53" y="484">Brak przypisanego użytkownika i grupy urządzeń.</text>
+
+  <text class="rule" x="85" y="510">Wymagane konto administratora</text>
+  <text class="detail" x="85" y="530">Gdy dostęp zastrzeżono dla administratorów, połączyć się mogą tylko</text>
+  <text class="detail" x="85" y="550">zalogowani administratorzy.</text>
+
+  <text class="rule" x="85" y="576">Wymagane logowanie</text>
+  <text class="detail" x="85" y="596">Jeśli logowanie jest wymagane, a dostęp nie jest zastrzeżony dla</text>
+  <text class="detail" x="85" y="616">administratorów, może się połączyć każdy zalogowany użytkownik.</text>
+
+  <text class="rule" x="85" y="642">Logowanie opcjonalne</text>
+  <text class="detail" x="85" y="662">Jeśli oba przełączniki są wyłączone, można się połączyć bez logowania.</text>
+</svg>
