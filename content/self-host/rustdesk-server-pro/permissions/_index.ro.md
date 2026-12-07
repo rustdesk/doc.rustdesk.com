@@ -1,68 +1,79 @@
 ---
 title: Controlul accesului
 weight: 16
-description: "Documentație RustDesk pentru Controlul accesului. Găsiți ghiduri de instalare, configurare, implementare și depanare."
-keywords: ["rustdesk access control", "rustdesk device permissions", "rustdesk user group access", "rustdesk server pro permissions", "rustdesk device assignment"]
+description: "Configurează în RustDesk Server Pro autentificarea și accesul la dispozitivele atribuite sau neatribuite folosind regulile grupurilor de utilizatori și de dispozitive."
+keywords: ["controlul accesului în RustDesk", "permisiuni pentru dispozitive", "acces prin grupuri de utilizatori", "permisiuni RustDesk Server Pro", "atribuirea dispozitivelor"]
 ---
 
-<!-- GEO-LOCALIZED-INTRO:START -->
+Controlul accesului stabilește cine se poate conecta la un dispozitiv prin RustDesk Server Pro. Serverul verifică **identitatea utilizatorului autentificat în clientul de control** și **atribuirile dispozitivului la distanță**. Atribuirea dispozitivului de control unui utilizator în consola web nu îl autentifică pe operator în client. Pentru a configura acțiuni în timpul unei sesiuni, cum ar fi transferul de fișiere, consultă [Rol de Control](/docs/ro/self-host/rustdesk-server-pro/control-role/).
 
-## Răspuns rapid
+## Accesul în funcție de atribuirea dispozitivului
 
-Controlul accesului în RustDesk Server Pro definește ce utilizatori sau grupuri se pot conecta la anumite dispozitive sau grupuri de dispozitive. Începe cu cel mai mic set practic de permisiuni și extinde-l doar după testare.
+Un dispozitiv activat poate fi **atribuit** sau **neatribuit**. Pentru a accesa un dispozitiv atribuit, operatorul se autentifică în clientul de control. Dacă dispozitivul este atribuit atât unui utilizator, cât și unui grup de dispozitive, este suficient ca una dintre cele două atribuiri să acorde acces.
 
-## Puncte cheie
+![Accesul la un dispozitiv atribuit poate proveni din atribuirea către utilizator, dintr-o regulă în cadrul unui grup sau între grupuri de utilizatori ori dintr-o permisiune acordată de grupul de dispozitive operatorului sau grupului său. Pentru dispozitivele neatribuite se aplică setările de autentificare.](/docs/en/self-host/rustdesk-server-pro/permissions/images/device-access-branches-ro.svg)
 
-- Organizează mai întâi grupurile de utilizatori și grupurile de dispozitive
-- Setează în mod deliberat regulile de acces la dispozitive
-- Folosește privilegiul minim ca implicit
-- Verifică accesul pe bază de grup cu conturi reale de test
+## Solicitarea autentificării înainte de acces
 
-<!-- GEO-LOCALIZED-INTRO:END -->
+1. Autentifică-te în consola web ca administrator și deschide **Setări → Altele**.
+2. Activează **Autentificare obligatorie pe clientul de control înainte de acces** (Login is required on the control end before access) și apasă **Trimite**.
+3. Pe dispozitivul **de pe care inițiezi conexiunea**, autentifică-te în client folosind contul tău RustDesk. Dacă sesiunea a expirat, autentifică-te din nou înainte de a iniția altă conexiune.
 
-## Permisiuni de acces ale dispozitivului
+![Autentificarea este obligatorie pe clientul de control. Dedesubt se află opțiunea separată pentru accesul exclusiv al administratorilor.](/docs/en/self-host/rustdesk-server-pro/permissions/images/require-login.png)
 
-Un dispozitiv poate fi atribuit fie unui singur utilizator, fie unui singur grup de dispozitive, fie ambelor.
+Accesul la un dispozitiv atribuit unui utilizator sau unui grup de dispozitive necesită deja autentificare. Opțiunea extinde cerința la **dispozitivele neatribuite**, care nu au utilizator și nici grup de dispozitive. Licențele cu un număr limitat de conexiuni simultane impun întotdeauna autentificarea și mențin opțiunea activată, fără posibilitatea de a o dezactiva.
 
-Când dispozitivul este atribuit unui utilizator, acesta poate fi accesat de acel utilizator, de un grup de utilizatori sau prin setările corespunzătoare între grupuri de utilizatori.
+Alege setările în funcție de cine trebuie să aibă acces la dispozitivele neatribuite.
 
-Când dispozitivul este atribuit unui grup de dispozitive, acesta poate fi accesat prin setările corespunzătoare între grupuri de utilizatori și grupuri de dispozitive.
+| Cine se poate conecta | Setări |
+| --- | --- |
+| Oricine, inclusiv fără autentificare | Lasă ambele opțiuni dezactivate. Această variantă este disponibilă pentru licențele fără limită de conexiuni simultane. |
+| Orice utilizator autentificat | Activează **Autentificare obligatorie pe clientul de control înainte de acces** și lasă **Doar administratorii pot accesa dispozitivele neatribuite** (Only admin can access unassigned devices) dezactivată. |
+| Doar administratorii autentificați | Activează **Doar administratorii pot accesa dispozitivele neatribuite**. Restricția se aplică indiferent de setarea autentificării. |
 
-Există trei modalități de a atribui un dispozitiv unui utilizator:
-- Din pagina dispozitivului din consolă
-- Autentificându‑vă în contul de utilizator specificat pe partea client
-- Prin linia de comandă (assign)
-  
-Există două modalități de a atribui un dispozitiv unui grup de dispozitive:
-- Din pagina dispozitivului din consolă
-- Prin linia de comandă (assign)
+## Permisiuni de acces la dispozitive
 
-Următoarele două situații vor împiedica accesul la dispozitiv:
-- Setați dispozitivul la `disable` în pagina dispozitive din consolă
-- Setați utilizatorul la `disable` în pagina utilizatori din consolă
+În **Dispozitive**, apasă **Editare** lângă dispozitivul la distanță. Completează câmpul **Utilizator**, câmpul **Grup** (grup de dispozitive) sau ambele și apasă **OK**. În exemplu, *Office-PC-01* este atribuit utilizatorului *morgan* și grupului de dispozitive *Office PCs*.
 
-## Setări de acces pentru grupuri de utilizatori
+![Formularul de atribuire cu utilizatorul morgan și grupul Office PCs](/docs/en/self-host/rustdesk-server-pro/permissions/images/device-assignment.png)
 
-Accesați pagina grupului în consola web și faceți clic pe `Edit` pentru a modifica setările între grupuri, după cum urmează.
+Un dispozitiv poate avea un singur utilizator și un singur grup de dispozitive. Autentificarea în clientul de pe dispozitivul la distanță poate de asemenea să atribuie dispozitivul utilizatorului. Pentru atribuirea prin script, folosește comanda `--assign` a clientului cu `--user_name` sau `--device_group_name`. Consultă [Atribuire via token din linia de comandă](/docs/ro/self-host/rustdesk-server-pro/console/#atribuire-via-token-din-linia-de-comandă).
 
-Modificările făcute la `Access with other groups` intră în vigoare imediat, fără a fi necesară apăsarea butonului `OK`.
+| Atribuirea dispozitivului la distanță | Cine se poate conecta |
+| --- | --- |
+| Doar utilizator | Utilizatorul desemnat și persoanele autorizate prin regulile grupului său de utilizatori. |
+| Doar grup de dispozitive | Utilizatorii enumerați în regulile de acces ale grupului de dispozitive și membrii grupurilor de utilizatori enumerate acolo. |
+| Utilizator și grup de dispozitive | Oricine primește acces prin cel puțin una dintre atribuiri. |
+| Nicio atribuire | Se aplică cele două setări de mai sus pentru dispozitivele neatribuite. |
 
-Atât `Can access to`, cât și `Can be accessed from` au aproape aceeași funcție; oferim ambele opțiuni pentru comoditatea dvs. Totuși, acest lucru poate provoca confuzie.
+Un dispozitiv dezactivat respinge conexiunile. Un utilizator cu contul dezactivat nu poate iniția conexiuni, iar dispozitivele atribuite lui resping la rândul lor conexiunile, chiar dacă o regulă de grup ar permite accesul.
+
+Aceste reguli se aplică la inițierea unei conexiuni. În timpul unei sesiuni, **Setări → Altele → Permite ocolirea controlului accesului la inversarea rolurilor** le permite participanților să inverseze rolurile chiar dacă regulile de autentificare sau de acces ar bloca o conexiune în sens invers. Opțiunea este dezactivată implicit. Un dispozitiv dezactivat respinge în continuare conexiunea.
+
+## Accesul între grupuri de utilizatori
+
+Deschide **Grupuri → Grupuri de utilizatori** și apasă **Editare** lângă grupul dorit. Cele trei setări se aplică dispozitivelor atribuite utilizatorilor.
+
+- **Permite conexiuni în cadrul grupului** (Allow connections within group) permite membrilor să se conecteze la dispozitivele atribuite altor membri ai aceluiași grup. Opțiunea este activată implicit. După dezactivare, utilizatorii își păstrează accesul la propriile dispozitive.
+- **Permite conexiuni către alte grupuri** (Allow connections to other groups) stabilește grupurile la ale căror dispozitive se pot conecta membrii grupului editat.
+- **Permite conexiuni din alte grupuri** (Allow connections from other groups) stabilește grupurile ai căror membri se pot conecta la dispozitivele atribuite utilizatorilor din grupul editat.
+
+Pentru a permite grupului *Support* să acceseze dispozitivele utilizatorilor din *Finance*, editează *Support*, adaugă *Finance* în **Permite conexiuni către alte grupuri** și salvează cu **OK**. Poți defini aceeași regulă editând *Finance* și adăugând *Support* în **Permite conexiuni din alte grupuri**. Este suficient să o introduci o singură dată. Pentru acces în sens invers, adaugă o a doua regulă.
+
+![Grupul Support permite conexiuni către Finance, fără grupuri selectate pentru conexiuni primite.](/docs/en/self-host/rustdesk-server-pro/permissions/images/user-group-access.png)
+
+## Accesul la grupuri de dispozitive
+
+Un grup de dispozitive permite acordarea accesului la mai multe dispozitive simultan. În exemplu, toți membrii grupului de utilizatori *Support* și doi utilizatori individuali, *alex* și *sam*, au nevoie de acces la toate dispozitivele din *Office PCs*.
+
+1. Deschide **Grupuri → Grupuri de dispozitive** și apasă **Editare** lângă *Office PCs*.
+2. În **Permite conexiuni de la grupuri de utilizatori** (Allow connections from user groups) selectează *Support*. În **Permite conexiuni de la utilizatori** (Allow connections from users) selectează atât *alex*, cât și *sam*, apoi apasă **OK**.
+3. În **Dispozitive** verifică dacă dispozitivele vizate au *Office PCs* în câmpul **Grup**.
+
+![Grupul de dispozitive Office PCs acordă acces grupului de utilizatori Support și utilizatorilor alex și sam.](/docs/en/self-host/rustdesk-server-pro/permissions/images/device-group-access.png)
+
+Adăugarea unui dispozitiv în *Office PCs* îl face dispozitiv atribuit chiar dacă nu ai completat câmpul **Utilizator**. Dacă are și un utilizator atribuit, eliminarea grupului *Support* din regulile grupului de dispozitive păstrează accesul acordat prin grupul acelui utilizator.
 
 {{% notice note %}}
-Utilizatorul și grupul atribuite părții care controlează sunt determinate de utilizatorul care se autentifică, nu de utilizatorul atribuit din consola web. Am proiectat sistemul astfel deoarece anumite părți controlatoare nu au ID de dispozitiv, cum ar fi clientul iOS și clientul web.
-{{% /notice %}}
-
-![](/docs/ro/self-host/rustdesk-server-pro/permissions/images/crossgrp.png)
-
-## Setări de acces pentru grupuri de dispozitive
-
-Grupurile de dispozitive oferă un alt mod de a gestiona permisiunile de acces. Iată regulile principale:
-
-1. Un dispozitiv poate fi adăugat doar într‑un singur grup de dispozitive
-2. Puteți seta permisiuni de acces pentru utilizatori sau grupuri de utilizatori către grupuri de dispozitive. Aceste permisiuni se cumulează cu permisiunile de acces ale grupurilor de utilizatori — accesul este acordat dacă fie permisiunile grupului de utilizatori, fie permisiunile grupului de dispozitive permit accesul
-3. Când un dispozitiv neatribuit este adăugat într‑un grup de dispozitive, acesta nu mai este considerat „neatribuit”
-
-{{% notice note %}}
-Funcționalitatea grupurilor de dispozitive necesită RustDesk client >= 1.3.8 și RustDesk Server Pro >= 1.5.0
+Grupurile de dispozitive necesită clientul RustDesk 1.3.8 sau mai recent și RustDesk Server Pro 1.5.0 sau mai recent.
 {{% /notice %}}

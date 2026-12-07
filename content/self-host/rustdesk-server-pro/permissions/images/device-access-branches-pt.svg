@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="700" viewBox="0 0 660 700"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Acesso por atribuição de dispositivo</title>
+  <desc id="desc">O acesso a um dispositivo atribuído pode vir do usuário atribuído, de uma regra dentro do grupo ou entre grupos de usuários, ou da permissão que o grupo de dispositivos concede ao operador ou ao grupo dele. Para dispositivos não atribuídos, valem as configurações de login.
+    Usuário atribuído Pode acessar o dispositivo atribuído a ele. Mesmo grupo de usuários Os outros membros podem se conectar se o grupo permitir conexões entre seus membros. Outro grupo de usuários Uma regra deve permitir conexões do grupo do operador para o grupo do usuário atribuído. Usuários O grupo de dispositivos concede acesso individual ao operador. Grupos de usuários O grupo de dispositivos concede acesso a um grupo do qual o operador faz parte. Login de administrador obrigatório Se o acesso exclusivo para administradores estiver ativado, somente administradores autenticados podem se conectar. Login obrigatório Se o login for obrigatório e o acesso não for exclusivo para administradores, qualquer usuário autenticado poderá se conectar. Login opcional Se as duas opções estiverem desativadas, será possível se conectar sem fazer login.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #172b40; }
+    .branch { font-size: 20px; font-weight: 600; }
+    .rule { font-size: 17px; font-weight: 600; }
+    .detail { font-size: 16px; fill: #40576a; }
+    .connector { fill: none; stroke: #859bab; stroke-width: 2; }
+  </style>
+  <rect width="660" height="700" rx="10" fill="#fff"/>
+  <rect x="12" y="10" width="138" height="37" rx="7" fill="#eaf3fb"/>
+
+  <path class="connector" d="M35 47V458H45 M35 60H45"/>
+  <path class="connector" d="M61 93V315H77 M61 106H77"/>
+  <path class="connector" d="M93 119V244H109 M93 132H109 M93 178H109"/>
+  <path class="connector" d="M93 328V387H109 M93 341H109"/>
+  <path class="connector" d="M61 491V636H77 M61 504H77 M61 570H77"/>
+
+  <text class="branch" x="27" y="35">Dispositivo</text>
+
+  <text class="branch" x="53" y="66">Atribuído</text>
+  <text class="detail" x="154" y="66">Uma ou ambas as atribuições</text>
+  <text class="detail" x="53" y="86">Faça login no cliente controlador.</text>
+
+  <text class="branch" x="85" y="112">Usuário</text>
+
+  <text class="rule" x="117" y="138">Usuário atribuído</text>
+  <text class="detail" x="117" y="158">Pode acessar o dispositivo atribuído a ele.</text>
+
+  <text class="rule" x="117" y="184">Mesmo grupo de usuários</text>
+  <text class="detail" x="117" y="204">Os outros membros podem se conectar se o grupo permitir conexões</text>
+  <text class="detail" x="117" y="224">entre seus membros.</text>
+
+  <text class="rule" x="117" y="250">Outro grupo de usuários</text>
+  <text class="detail" x="117" y="270">Uma regra deve permitir conexões do grupo do operador para o grupo do</text>
+  <text class="detail" x="117" y="290">usuário atribuído.</text>
+
+  <text class="branch" x="85" y="321">Grupo de dispositivos</text>
+
+  <text class="rule" x="117" y="347">Usuários</text>
+  <text class="detail" x="117" y="367">O grupo de dispositivos concede acesso individual ao operador.</text>
+
+  <text class="rule" x="117" y="393">Grupos de usuários</text>
+  <text class="detail" x="117" y="413">O grupo de dispositivos concede acesso a um grupo do qual o operador</text>
+  <text class="detail" x="117" y="433">faz parte.</text>
+
+  <text class="branch" x="53" y="464">Não atribuído</text>
+  <text class="detail" x="53" y="484">Sem usuário nem grupo de dispositivos atribuído.</text>
+
+  <text class="rule" x="85" y="510">Login de administrador obrigatório</text>
+  <text class="detail" x="85" y="530">Se o acesso exclusivo para administradores estiver ativado, somente</text>
+  <text class="detail" x="85" y="550">administradores autenticados podem se conectar.</text>
+
+  <text class="rule" x="85" y="576">Login obrigatório</text>
+  <text class="detail" x="85" y="596">Se o login for obrigatório e o acesso não for exclusivo para administradores,</text>
+  <text class="detail" x="85" y="616">qualquer usuário autenticado poderá se conectar.</text>
+
+  <text class="rule" x="85" y="642">Login opcional</text>
+  <text class="detail" x="85" y="662">Se as duas opções estiverem desativadas, será possível se conectar sem</text>
+  <text class="detail" x="85" y="682">fazer login.</text>
+</svg>

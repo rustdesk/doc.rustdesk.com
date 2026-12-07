@@ -1,73 +1,79 @@
 ---
 title: Access Control
 weight: 16
-description: "Configure device access control in RustDesk Server Pro by assigning devices to users or groups and defining who can reach which managed devices."
+description: "Require login for remote connections in RustDesk Server Pro and control access to assigned and unassigned devices through user and device group rules."
 keywords: ["rustdesk access control", "rustdesk device permissions", "rustdesk user group access", "rustdesk server pro permissions", "rustdesk device assignment"]
 ---
 
-Use Access Control to decide which users or groups can connect to which devices in RustDesk Server Pro.
+Access Control determines who can connect to a device through RustDesk Server Pro. The server checks the account signed in on the **controlling client** against the **remote device's assignments**. Assigning the controlling device to a user in the web console does not sign the operator in. To configure actions such as file transfer during a session, see [Control Role](/docs/en/self-host/rustdesk-server-pro/control-role/).
 
-## What is Access Control in RustDesk Server Pro?
+## Access by device assignment
 
-Access Control determines whether a user or group is allowed to reach a device. It is about connection eligibility, not about what the operator can do after the connection starts. For in-session permissions, use [Control Role](/docs/en/self-host/rustdesk-server-pro/control-role/).
+An enabled device can be **assigned** or **unassigned**. For an assigned device, the operator signs in on the controlling client. If the device has both a user and a device group, either assignment can grant access.
 
-## Access Control quick answers
+![Access to an assigned device can come from the assigned user, a rule within or between user groups, or a device-group grant to the operator or their group. For unassigned devices, the server can allow access without login, require login, or require an administrator login.](/docs/en/self-host/rustdesk-server-pro/permissions/images/device-access-branches.svg)
 
-- Access Control decides who can connect to which devices
-- It works through user assignments, device groups, and cross-group access settings
-- A device can be assigned to one user, one device group, or both
-- Disabled users and disabled devices cannot be accessed
-- Device group permissions and user group permissions can combine to allow access
+## Require login before access
 
-## What should you configure first?
+1. Sign in to the web console as an administrator and open **Settings → Others**.
+2. Turn on **Login is required on the control end before access** and click **Submit**.
+3. On the device you connect **from**, sign in to your RustDesk account in the client. If your session expires, sign in again before starting a new connection.
 
-1. Decide how devices will be assigned: directly to users, to device groups, or both.
-2. Set cross-group rules for user groups if users must reach devices outside their own group.
-3. Add device-group rules when group-based device access is easier to manage than per-user assignment.
+![Login is required on the control end before access enabled, with the separate admin-only switch below it](/docs/en/self-host/rustdesk-server-pro/permissions/images/require-login.png)
+
+A device assigned to a user or a device group already requires the operator to sign in. The login switch extends this requirement to **unassigned devices**, which have neither a user nor a device group. Licenses with a concurrent connection limit always require login and show the switch locked on.
+
+For unassigned devices, use the following settings to choose who can connect.
+
+| Who should be able to connect? | Settings |
+| --- | --- |
+| Anyone, including signed-out operators | Leave both switches off. This option is available on licenses without a concurrent connection limit. |
+| Any signed-in user | Enable **Login is required on the control end before access** and leave **Only admin can access unassigned devices** off. |
+| Signed-in administrators only | Enable **Only admin can access unassigned devices**. This restriction applies regardless of the login switch. |
 
 ## Device access permissions
 
-The device can be assigned to either a single user, a single device group, or both.
+In **Devices**, click **Edit** next to the remote device. Select a **User**, a **Group** (device group), or both, then click **OK**. The example assigns *Office-PC-01* to the user *morgan* and the device group *Office PCs*.
 
-When the device is assigned to a user, it can be accessed by that user, a user group, or through appropriate cross-user-group settings.
+![Device assignment form with morgan in User and Office PCs in Group](/docs/en/self-host/rustdesk-server-pro/permissions/images/device-assignment.png)
 
-When the device is assigned to a device group, it can be accessed via appropriate cross-user-device-group settings.
+A device can have one assigned user and one device group. Signing in on the remote client can also assign that device to the user. For scripted assignment, use the client’s `--assign` command with `--user_name` or `--device_group_name`. See [Assign via Token from Command Line](/docs/en/self-host/rustdesk-server-pro/console/#assign-via-token-from-command-line).
 
-There are three ways to assign a device to a user:
-- Via console device page
-- Log in to the specified user account on the client side
-- Assign command line
-  
-There are two ways to assign a device to a device group:
-- Via console device page
-- Assign command line
+| Remote device assignment | Who can connect |
+| --- | --- |
+| User only | The assigned user and anyone allowed by that user's group rules. |
+| Device group only | Users listed in the device group's access rules and members of the user groups listed there. |
+| Both a user and a device group | Anyone allowed through either assignment. |
+| Neither | Access follows the two settings for unassigned devices above. |
 
-The following two situations will prevent the device from being accessed:
-- Make device `disable` in console devices page
-- Make user `disable` in console user page
+A disabled device rejects connections. A disabled user cannot initiate a connection, and devices assigned to a disabled user also reject connections, even when a group rule would otherwise grant access.
+
+These rules apply when starting a connection. During an existing session, **Settings → Others → Allow switch sides to bypass access control** lets the participants switch sides even if login or access rules would normally block the reverse connection. This option is off by default. A disabled device still rejects the connection.
 
 ## User Group Access Settings
 
-Please go to group page in the web console, click on `Edit` to edit cross group settings as below.
+Open **Groups → User Groups** and click **Edit** next to the group. The three controls apply to devices assigned to users.
 
-Your modifications to `Access with other groups` take effect immediately without requiring you to click the `OK` button.
+- **Allow connections within group** lets members connect to devices assigned to other members of the same group. It is on by default. Turning it off still lets users reach their own devices.
+- **Allow connections to other groups** selects the groups whose devices members of this group can reach.
+- **Allow connections from other groups** selects the groups whose members can reach devices assigned to users in this group.
 
-Both `Can access to` and `Can be accessed from` serve almost the same function, we provide both options for your convenience. However, this may cause some confusion.
+For example, to let *Support* reach devices assigned to *Finance* users, edit *Support*, add *Finance* under **Allow connections to other groups**, and click **OK** to save. You can set the same rule by editing *Finance* and adding *Support* under **Allow connections from other groups**. You only need to enter it once. To grant access in the reverse direction, add a second rule.
 
-{{% notice note %}}
-The user and group assigned to the controlling side are determined by the user who logs in, rather than the user who is assigned from the web console. We designed it this way because certain controlling sides do not have a device ID, such as the iOS client and web client.
-{{% /notice %}}
-
-![](/docs/en/self-host/rustdesk-server-pro/permissions/images/crossgrp.png)
+![Support user group allowing outgoing connections to Finance, with no incoming group selected](/docs/en/self-host/rustdesk-server-pro/permissions/images/user-group-access.png)
 
 ## Device Group Access Settings
 
-Device groups provide another way to manage access permissions. Here are the key rules:
+Use a device group to grant access to a set of devices. In this example, everyone in the *Support* user group and two individual users, *alex* and *sam*, need access to every device in *Office PCs*.
 
-1. A device can only be added to one device group
-2. You can set access permissions for users or user groups to device groups. These permissions are cumulative with user group access permissions - meaning access is granted if either the user group permissions or device group permissions allow it
-3. When an unassigned device is added to a device group, it is no longer considered "unassigned"
+1. Open **Groups → Device Groups** and click **Edit** next to *Office PCs*.
+2. Under **Allow connections from user groups**, select *Support*. Under **Allow connections from users**, select both *alex* and *sam*. Click **OK**.
+3. In **Devices**, check that the target devices have *Office PCs* in the **Group** field.
+
+![Office PCs device group granting access to the Support user group and the individual users alex and sam](/docs/en/self-host/rustdesk-server-pro/permissions/images/device-group-access.png)
+
+Adding a device to *Office PCs* makes it an assigned device even if its **User** field is empty. If it also has an assigned user, removing *Support* from the device group's rules still leaves any access granted through that user's group.
 
 {{% notice note %}}
-Device group feature requires RustDesk client >= 1.3.8 and RustDesk Server Pro >= 1.5.0
+Device groups require RustDesk client 1.3.8 or later and RustDesk Server Pro 1.5.0 or later.
 {{% /notice %}}

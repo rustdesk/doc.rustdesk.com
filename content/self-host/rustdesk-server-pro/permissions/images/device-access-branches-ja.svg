@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="646" height="640" viewBox="0 0 646 640"
+     role="img" aria-labelledby="title desc">
+  <title id="title">デバイスの割り当てとアクセス権</title>
+  <desc id="desc">割り当て済みデバイスには、割り当て先のユーザー、同一または他のユーザーグループのルールで許可された人、デバイスグループが許可したユーザーまたはグループのメンバーが接続できます。未割り当てデバイスにはサーバーのログイン設定が適用されます。
+    割り当て先のユーザー 自分に割り当てられたデバイスに接続できます。 同じユーザーグループ グループ内の接続が許可されていれば、他のメンバーも接続できます。 他のユーザーグループ 操作側のグループから割り当て先ユーザーのグループへの接続を許可するルールが必要です。 ユーザー デバイスグループが個別に許可したユーザーは接続できます。 ユーザーグループ デバイスグループが許可したユーザーグループのメンバーは接続できます。 管理者のログインが必須 管理者専用の設定がオンなら、ログイン済みの管理者だけが接続できます。 ログインが必須 ログインが必須で管理者専用の設定がオフなら、ログイン済みのユーザーは誰でも接続できます。 ログイン不要 両方の設定がオフなら、ログインせずに接続できます。</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #172b40; }
+    .branch { font-size: 20px; font-weight: 600; }
+    .rule { font-size: 17px; font-weight: 600; }
+    .detail { font-size: 16px; fill: #40576a; }
+    .connector { fill: none; stroke: #859bab; stroke-width: 2; }
+  </style>
+  <rect width="646" height="640" rx="10" fill="#fff"/>
+  <rect x="12" y="10" width="110" height="37" rx="7" fill="#eaf3fb"/>
+
+  <path class="connector" d="M35 47V438H45 M35 60H45"/>
+  <path class="connector" d="M61 93V295H77 M61 106H77"/>
+  <path class="connector" d="M93 119V224H109 M93 132H109 M93 178H109"/>
+  <path class="connector" d="M93 308V367H109 M93 321H109"/>
+  <path class="connector" d="M61 471V596H77 M61 484H77 M61 530H77"/>
+
+  <text class="branch" x="27" y="35">デバイス</text>
+
+  <text class="branch" x="53" y="66">割り当て済み</text>
+  <text class="detail" x="185" y="66">一方または両方に割り当て</text>
+  <text class="detail" x="53" y="86">操作側のクライアントでログインします。</text>
+
+  <text class="branch" x="85" y="112">ユーザー</text>
+
+  <text class="rule" x="117" y="138">割り当て先のユーザー</text>
+  <text class="detail" x="117" y="158">自分に割り当てられたデバイスに接続できます。</text>
+
+  <text class="rule" x="117" y="184">同じユーザーグループ</text>
+  <text class="detail" x="117" y="204">グループ内の接続が許可されていれば、他のメンバーも接続できます。</text>
+
+  <text class="rule" x="117" y="230">他のユーザーグループ</text>
+  <text class="detail" x="117" y="250">操作側のグループから割り当て先ユーザーのグループへの接続を許可す</text>
+  <text class="detail" x="117" y="270">るルールが必要です。</text>
+
+  <text class="branch" x="85" y="301">デバイスグループ</text>
+
+  <text class="rule" x="117" y="327">ユーザー</text>
+  <text class="detail" x="117" y="347">デバイスグループが個別に許可したユーザーは接続できます。</text>
+
+  <text class="rule" x="117" y="373">ユーザーグループ</text>
+  <text class="detail" x="117" y="393">デバイスグループが許可したユーザーグループのメンバーは接続できま</text>
+  <text class="detail" x="117" y="413">す。</text>
+
+  <text class="branch" x="53" y="444">未割り当て</text>
+  <text class="detail" x="53" y="464">ユーザーにもデバイスグループにも割り当てられていません。</text>
+
+  <text class="rule" x="85" y="490">管理者のログインが必須</text>
+  <text class="detail" x="85" y="510">管理者専用の設定がオンなら、ログイン済みの管理者だけが接続できます。</text>
+
+  <text class="rule" x="85" y="536">ログインが必須</text>
+  <text class="detail" x="85" y="556">ログインが必須で管理者専用の設定がオフなら、ログイン済みのユーザーは</text>
+  <text class="detail" x="85" y="576">誰でも接続できます。</text>
+
+  <text class="rule" x="85" y="602">ログイン不要</text>
+  <text class="detail" x="85" y="622">両方の設定がオフなら、ログインせずに接続できます。</text>
+</svg>

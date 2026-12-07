@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="577" height="580" viewBox="0 0 577 580"
+     role="img" aria-labelledby="title desc">
+  <title id="title">按设备归属控制访问</title>
+  <desc id="desc">访问已分配设备的权限可来自设备所属用户、同组或跨用户组规则，或设备组对操作者本人或其用户组的授权。未分配设备支持免登录、要求登录或仅限已登录的管理员。
+    设备所属用户 用户可访问分配给自己的设备。 同一用户组 如果允许组内连接，同组其他成员也可访问。 其他用户组 需有规则允许从操作者所在组连接到设备所属用户所在组。 用户 设备组单独授予该用户访问权限。 用户组 设备组授予某个用户组访问权限，该组的成员即可访问。 仅限管理员登录 开启“仅管理员可访问未分配设备”时，只有已登录的管理员能访问。 需要登录 要求登录且未限制为仅管理员访问时，已登录用户均可连接。 无需登录 两个开关都关闭时，未登录也可连接。</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #172b40; }
+    .branch { font-size: 20px; font-weight: 600; }
+    .rule { font-size: 17px; font-weight: 600; }
+    .detail { font-size: 16px; fill: #40576a; }
+    .connector { fill: none; stroke: #859bab; stroke-width: 2; }
+  </style>
+  <rect width="577" height="580" rx="10" fill="#fff"/>
+  <rect x="12" y="10" width="70" height="37" rx="7" fill="#eaf3fb"/>
+
+  <path class="connector" d="M35 47V398H45 M35 60H45"/>
+  <path class="connector" d="M61 93V275H77 M61 106H77"/>
+  <path class="connector" d="M93 119V224H109 M93 132H109 M93 178H109"/>
+  <path class="connector" d="M93 288V347H109 M93 301H109"/>
+  <path class="connector" d="M61 431V536H77 M61 444H77 M61 490H77"/>
+
+  <text class="branch" x="27" y="35">设备</text>
+
+  <text class="branch" x="53" y="66">已分配</text>
+  <text class="detail" x="125" y="66">可只选一种，也可同时分配</text>
+  <text class="detail" x="53" y="86">操作者须在控制端登录。</text>
+
+  <text class="branch" x="85" y="112">用户</text>
+
+  <text class="rule" x="117" y="138">设备所属用户</text>
+  <text class="detail" x="117" y="158">用户可访问分配给自己的设备。</text>
+
+  <text class="rule" x="117" y="184">同一用户组</text>
+  <text class="detail" x="117" y="204">如果允许组内连接，同组其他成员也可访问。</text>
+
+  <text class="rule" x="117" y="230">其他用户组</text>
+  <text class="detail" x="117" y="250">需有规则允许从操作者所在组连接到设备所属用户所在组。</text>
+
+  <text class="branch" x="85" y="281">设备组</text>
+
+  <text class="rule" x="117" y="307">用户</text>
+  <text class="detail" x="117" y="327">设备组单独授予该用户访问权限。</text>
+
+  <text class="rule" x="117" y="353">用户组</text>
+  <text class="detail" x="117" y="373">设备组授予某个用户组访问权限，该组的成员即可访问。</text>
+
+  <text class="branch" x="53" y="404">未分配</text>
+  <text class="detail" x="53" y="424">既无所属用户，也无设备组。</text>
+
+  <text class="rule" x="85" y="450">仅限管理员登录</text>
+  <text class="detail" x="85" y="470">开启“仅管理员可访问未分配设备”时，只有已登录的管理员能访问。</text>
+
+  <text class="rule" x="85" y="496">需要登录</text>
+  <text class="detail" x="85" y="516">要求登录且未限制为仅管理员访问时，已登录用户均可连接。</text>
+
+  <text class="rule" x="85" y="542">无需登录</text>
+  <text class="detail" x="85" y="562">两个开关都关闭时，未登录也可连接。</text>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="657" height="700" viewBox="0 0 657 700"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Accesul în funcție de atribuirea dispozitivului</title>
+  <desc id="desc">Accesul la un dispozitiv atribuit poate proveni din atribuirea către utilizator, dintr-o regulă în cadrul unui grup sau între grupuri de utilizatori ori dintr-o permisiune acordată de grupul de dispozitive operatorului sau grupului său. Pentru dispozitivele neatribuite se aplică setările de autentificare.
+    Utilizatorul desemnat Poate accesa dispozitivul care îi este atribuit. Același grup de utilizatori Ceilalți membri se pot conecta dacă sunt permise conexiunile în cadrul grupului. Alt grup de utilizatori O regulă trebuie să permită conexiuni din grupul operatorului către grupul utilizatorului desemnat. Utilizatori Grupul de dispozitive acordă acces individual operatorului. Grupuri de utilizatori Grupul de dispozitive acordă acces unui grup din care face parte operatorul. Autentificare ca administrator Dacă accesul este rezervat administratorilor, se pot conecta doar administratorii autentificați. Autentificare obligatorie Dacă autentificarea este obligatorie și accesul nu este rezervat administratorilor, se poate conecta orice utilizator autentificat. Autentificare opțională Dacă ambele opțiuni sunt dezactivate, conectarea este posibilă și fără autentificare.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #172b40; }
+    .branch { font-size: 20px; font-weight: 600; }
+    .rule { font-size: 17px; font-weight: 600; }
+    .detail { font-size: 16px; fill: #40576a; }
+    .connector { fill: none; stroke: #859bab; stroke-width: 2; }
+  </style>
+  <rect width="657" height="700" rx="10" fill="#fff"/>
+  <rect x="12" y="10" width="125" height="37" rx="7" fill="#eaf3fb"/>
+
+  <path class="connector" d="M35 47V458H45 M35 60H45"/>
+  <path class="connector" d="M61 93V315H77 M61 106H77"/>
+  <path class="connector" d="M93 119V244H109 M93 132H109 M93 178H109"/>
+  <path class="connector" d="M93 328V387H109 M93 341H109"/>
+  <path class="connector" d="M61 491V636H77 M61 504H77 M61 570H77"/>
+
+  <text class="branch" x="27" y="35">Dispozitiv</text>
+
+  <text class="branch" x="53" y="66">Atribuit</text>
+  <text class="detail" x="137" y="66">Una sau ambele atribuiri</text>
+  <text class="detail" x="53" y="86">Autentifică-te în clientul de control.</text>
+
+  <text class="branch" x="85" y="112">Utilizator</text>
+
+  <text class="rule" x="117" y="138">Utilizatorul desemnat</text>
+  <text class="detail" x="117" y="158">Poate accesa dispozitivul care îi este atribuit.</text>
+
+  <text class="rule" x="117" y="184">Același grup de utilizatori</text>
+  <text class="detail" x="117" y="204">Ceilalți membri se pot conecta dacă sunt permise conexiunile în cadrul</text>
+  <text class="detail" x="117" y="224">grupului.</text>
+
+  <text class="rule" x="117" y="250">Alt grup de utilizatori</text>
+  <text class="detail" x="117" y="270">O regulă trebuie să permită conexiuni din grupul operatorului către grupul</text>
+  <text class="detail" x="117" y="290">utilizatorului desemnat.</text>
+
+  <text class="branch" x="85" y="321">Grup de dispozitive</text>
+
+  <text class="rule" x="117" y="347">Utilizatori</text>
+  <text class="detail" x="117" y="367">Grupul de dispozitive acordă acces individual operatorului.</text>
+
+  <text class="rule" x="117" y="393">Grupuri de utilizatori</text>
+  <text class="detail" x="117" y="413">Grupul de dispozitive acordă acces unui grup din care face parte</text>
+  <text class="detail" x="117" y="433">operatorul.</text>
+
+  <text class="branch" x="53" y="464">Neatribuit</text>
+  <text class="detail" x="53" y="484">Fără utilizator sau grup de dispozitive atribuit.</text>
+
+  <text class="rule" x="85" y="510">Autentificare ca administrator</text>
+  <text class="detail" x="85" y="530">Dacă accesul este rezervat administratorilor, se pot conecta doar</text>
+  <text class="detail" x="85" y="550">administratorii autentificați.</text>
+
+  <text class="rule" x="85" y="576">Autentificare obligatorie</text>
+  <text class="detail" x="85" y="596">Dacă autentificarea este obligatorie și accesul nu este rezervat</text>
+  <text class="detail" x="85" y="616">administratorilor, se poate conecta orice utilizator autentificat.</text>
+
+  <text class="rule" x="85" y="642">Autentificare opțională</text>
+  <text class="detail" x="85" y="662">Dacă ambele opțiuni sunt dezactivate, conectarea este posibilă și fără</text>
+  <text class="detail" x="85" y="682">autentificare.</text>
+</svg>
