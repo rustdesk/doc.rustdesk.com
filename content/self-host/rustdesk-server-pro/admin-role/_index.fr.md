@@ -94,6 +94,41 @@ Il y a deux façons d'attribuer des Rôles Administrateur aux utilisateurs :
 - Un utilisateur peut avoir plusieurs Rôles Administrateur attribués. Les permissions de tous les rôles attribués sont combinées (union de toutes les permissions).
 {{% /notice %}}
 
+## Gérer plusieurs départements sur un même serveur
+
+Plusieurs départements peuvent partager une installation de RustDesk Server Pro. Le service informatique central conserve tous les droits d’administration et délègue la gestion quotidienne à chaque département. Prenons l’exemple des départements de chimie et de physique d’une université.
+
+### Configurer les accès de chaque département
+
+1. Dans **Groupes → Groupes d’utilisateurs**, créez un groupe par département et ajoutez-y son personnel.
+
+   ![Groupes d’utilisateurs de chimie, de physique, des prestataires et du service informatique central. Les croix rouges indiquent que les connexions au sein de chaque groupe sont désactivées.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-user-groups.png)
+
+2. Dans **Groupes → Groupes d’appareils**, regroupez les appareils soumis aux mêmes règles d’accès. La chimie dispose de deux groupes, *Chemistry Teaching Lab* et *Chemistry NMR*, et la physique d’un seul, *Physics Optics Lab*.
+3. Dans **Appareils**, attribuez chaque appareil de laboratoire à son groupe. Laissez le champ **Utilisateur** vide pour ces appareils partagés afin que leur groupe détermine qui peut s’y connecter.
+4. Modifiez chaque groupe d’appareils et sélectionnez le département autorisé sous **Autoriser les connexions depuis des groupes d’utilisateurs**. Pour un prestataire externe, ajoutez le compte du technicien sous **Autoriser les connexions depuis des utilisateurs** uniquement dans le groupe dont il assure la maintenance. Ici, `nmr.service` a accès à *Chemistry NMR*, qui contient uniquement la console du spectromètre RMN.
+
+![Les règles autorisent la chimie à accéder à ses deux laboratoires, la physique au laboratoire d’optique et nmr.service au seul groupe Chemistry NMR.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-device-access.png)
+
+Ces listes de contrôle d’accès (ACL) régissent les connexions à distance. Pour connaître les autres modes d’attribution des appareils et leurs effets, consultez la rubrique [Contrôle d’accès](/docs/fr/self-host/rustdesk-server-pro/permissions/#droits-daccès-aux-appareils).
+
+### Déléguer la gestion de la console
+
+Dans **Rôles → Rôles d’administration**, créez deux rôles de type **Portée groupe** (Group Scoped) par département. Choisissez les groupes et les permissions nécessaires à chaque responsable.
+
+| Exemple de rôle | Portée | Permissions |
+| --- | --- | --- |
+| Chemistry Device Admin | Dans **Groupes d’appareils**, sélectionnez uniquement *Chemistry Teaching Lab* et *Chemistry NMR*. | Dans **Appareils**, sélectionnez **Voir**, **Activer/Désactiver** et **Modifier les informations**. |
+| Chemistry User Admin | Dans **Groupes d’utilisateurs**, sélectionnez uniquement *Chemistry*. | Dans **Utilisateurs**, sélectionnez **Voir**, **Activer/Désactiver** et **Modifier l’email**. |
+
+En physique, limitez le rôle de gestion des appareils à *Physics Optics Lab* et le rôle de gestion des utilisateurs à *Physics*.
+
+![Quatre rôles administrateur de portée de groupe avec, pour chaque département, les groupes d’appareils ou d’utilisateurs et les permissions accordées.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-admin-scopes.png)
+
+Pour chaque rôle, cliquez sur **Assigner des utilisateurs** et choisissez la personne responsable. Dans cet exemple, Alex Chen gère les appareils de chimie et Robin Lee les comptes utilisateurs de chimie. Le compte **University Central IT** conserve le statut **Administrateur** et peut gérer l’ensemble de l’installation.
+
+![La page Utilisateurs présente le compte administrateur du service informatique central, les quatre attributions de rôles et le compte de maintenance RMN sans rôle administrateur.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-role-assignments.png)
+
 ## Référence des Permissions
 
 ### Permissions Globales

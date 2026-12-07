@@ -96,6 +96,41 @@ keywords: ["rustdesk admin role", "rustdesk delegated admin", "rustdesk server p
 - 一个用户可以被分配多个管理员角色。所有分配角色的权限会合并（所有权限的并集）。
 {{% /notice %}}
 
+## 在一台服务器上管理多个部门
+
+多个部门可以共用一套 RustDesk Server Pro。中央 IT 团队保留完整的管理员权限，各部门负责本部门的日常管理。下面以一所大学的化学系和物理系为例。
+
+### 配置部门访问权限
+
+1. 在**群组 → 用户组**中，为每个系创建一个用户组，并将本系人员加入其中。
+
+   ![化学系、物理系、外部服务商和中央 IT 的用户组。Within-group connections 列的红叉表示已关闭组内连接。](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-user-groups.png)
+
+2. 在**群组 → 设备组**中，将访问规则相同的设备归为一组。化学系有两个设备组：*Chemistry Teaching Lab*（化学教学实验室）和 *Chemistry NMR*（核磁共振实验室）。物理系有一个设备组：*Physics Optics Lab*（光学实验室）。
+3. 在**设备**页面，将每台实验设备分配到对应的设备组。这些共享设备的**用户**字段留空，连接权限由设备组决定。
+4. 编辑每个设备组，在**允许来自用户群组的连接**中选择获准访问的院系用户组。对于外部服务商，只在其负责维护的设备组中，将技术人员的账号加入**允许来自用户的连接**。本例中，`nmr.service` 只能访问 *Chemistry NMR*，组内只有核磁共振仪的控制台。
+
+![设备组的访问规则允许化学系人员连接本系两个实验室的设备，物理系人员连接光学实验室的设备，nmr.service 仅能连接 Chemistry NMR。](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-device-access.png)
+
+这些访问控制列表（ACL）决定谁可以发起远程连接。其他设备分配方式及其对访问权限的影响，见[访问控制](/docs/zh-cn/self-host/rustdesk-server-pro/permissions/#设备访问权限)。
+
+### 委派控制台管理权限
+
+在**角色 → 管理员角色**中，为每个系创建两个**组范围**（Group Scoped）角色，分别选择相应的管理范围和操作权限。
+
+| 示例角色 | 管理范围 | 操作权限 |
+| --- | --- | --- |
+| Chemistry Device Admin | 在**设备组**中只选择 *Chemistry Teaching Lab* 和 *Chemistry NMR*。 | 在**设备**下选择**查看**、**启用/禁用**和**编辑信息**。 |
+| Chemistry User Admin | 在**用户组**中只选择 *Chemistry*。 | 在**用户**下选择**查看**、**启用/禁用**和**编辑邮箱**。 |
+
+物理系设备管理员的范围限定为 *Physics Optics Lab* 设备组，用户管理员的范围限定为 *Physics* 用户组。
+
+![四个组范围管理员角色分别列出所属院系的设备组或用户组，以及角色具备的操作权限。](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-admin-scopes.png)
+
+点击每个角色的**分配用户**，将角色授予对应的负责人。示例中，Alex Chen 管理化学系的设备，Robin Lee 管理化学系的用户账号。**University Central IT** 账号保留**管理员**身份，可以管理整套系统。
+
+![用户页面显示中央 IT 管理员、四个院系角色各自的负责人，以及未被授予管理员角色的核磁共振仪服务账号。](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-role-assignments.png)
+
 ## 权限参考
 
 ### 全局权限

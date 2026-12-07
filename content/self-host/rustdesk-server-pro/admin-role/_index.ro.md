@@ -92,6 +92,41 @@ Există două moduri de a atribui Roluri de Administrator utilizatorilor:
 - Un utilizator poate avea mai multe Roluri de Administrator. Permisiunile tuturor rolurilor sunt combinate.
 {{% /notice %}}
 
+## Gestionarea mai multor departamente pe un singur server
+
+Mai multe departamente pot folosi aceeași instalare RustDesk Server Pro. Echipa IT centrală păstrează drepturile complete de administrator și deleagă fiecărui departament administrarea curentă. Exemplul de mai jos prezintă departamentele de chimie și fizică ale unei universități.
+
+### Configurarea accesului pentru fiecare departament
+
+1. În **Grupuri → Grupuri de utilizatori**, creați câte un grup pentru fiecare departament și adăugați personalul acestuia.
+
+   ![Grupuri de utilizatori pentru chimie, fizică, prestatorii externi și echipa IT centrală. Simbolurile X roșii arată că sunt dezactivate conexiunile în cadrul fiecărui grup.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-user-groups.png)
+
+2. În **Grupuri → Grupuri de dispozitive**, grupați dispozitivele care au aceleași reguli de acces. Departamentul de chimie are două grupuri, *Chemistry Teaching Lab* și *Chemistry NMR*, iar cel de fizică are un singur grup, *Physics Optics Lab*.
+3. În **Dispozitive**, atribuiți fiecare dispozitiv de laborator grupului corespunzător. Lăsați câmpul **Utilizator** necompletat pentru aceste dispozitive partajate, astfel încât grupul să stabilească cine se poate conecta.
+4. Editați fiecare grup de dispozitive și selectați departamentul autorizat în **Permite conexiuni de la grupuri de utilizatori**. Pentru un prestator extern, adăugați contul tehnicianului în **Permite conexiuni de la utilizatori** numai în grupul pentru care asigură mentenanța. În exemplu, `nmr.service` are acces la *Chemistry NMR*, care conține doar consola spectrometrului RMN.
+
+![Regulile permit personalului de la chimie să acceseze ambele laboratoare de chimie, celui de la fizică să acceseze laboratorul de optică, iar contului nmr.service să acceseze doar Chemistry NMR.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-device-access.png)
+
+Aceste liste de control al accesului (ACL) reglementează conexiunile la distanță. Pentru alte moduri de atribuire a dispozitivelor și efectul lor asupra accesului, consultați [Controlul accesului](/docs/ro/self-host/rustdesk-server-pro/permissions/#permisiuni-de-acces-la-dispozitive).
+
+### Delegarea administrării consolei
+
+În **Roluri → Roluri de administrator**, creați pentru fiecare departament două roluri de tip **Domeniu de grup**. Selectați grupurile și permisiunile necesare fiecărui administrator.
+
+| Exemplu de rol | Domeniu | Permisiuni |
+| --- | --- | --- |
+| Chemistry Device Admin | În **Grupuri de dispozitive**, selectați doar *Chemistry Teaching Lab* și *Chemistry NMR*. | În **Dispozitive**, selectați **Vizualizare**, **Activare/Dezactivare** și **Editare informații**. |
+| Chemistry User Admin | În **Grupuri de utilizatori**, selectați doar *Chemistry*. | În **Utilizatori**, selectați **Vizualizare**, **Activare/Dezactivare** și **Editare adresă de e-mail**. |
+
+Pentru fizică, limitați rolul de administrare a dispozitivelor la *Physics Optics Lab* și pe cel de administrare a utilizatorilor la *Physics*.
+
+![Cele patru roluri de administrator cu domeniu de grup indică grupurile de dispozitive sau de utilizatori și permisiunile fiecărui departament.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-admin-scopes.png)
+
+Folosiți **Atribuire utilizatori** pentru a acorda fiecare rol persoanei responsabile. În exemplu, Alex Chen gestionează dispozitivele departamentului de chimie, iar Robin Lee gestionează conturile utilizatorilor din același departament. Contul **University Central IT** păstrează statutul de **Administrator** și poate gestiona întreaga instalare.
+
+![Pagina Utilizatori arată administratorul IT central, persoanele cărora li s-au atribuit cele patru roluri și contul de mentenanță RMN fără rol de administrator.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-role-assignments.png)
+
 ## Referință Permisiuni
 
 ### Permisiuni Globale

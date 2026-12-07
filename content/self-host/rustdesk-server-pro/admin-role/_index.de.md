@@ -98,6 +98,41 @@ Es gibt zwei Möglichkeiten, Admin-Rollen Benutzern zuzuweisen:
 - Ein Benutzer kann mehrere Admin-Rollen haben. Die Berechtigungen aller zugewiesenen Rollen werden kombiniert (Vereinigung aller Berechtigungen).
 {{% /notice %}}
 
+## Mehrere Abteilungen auf einem Server verwalten
+
+Mehrere Abteilungen können dieselbe RustDesk Server Pro-Installation nutzen. Die zentrale IT behält die vollen Administratorrechte und überträgt jeder Abteilung die tägliche Verwaltung. Als Beispiel dienen die Fachbereiche Chemie und Physik einer Universität.
+
+### Zugriff für die Fachbereiche einrichten
+
+1. Erstellen Sie unter **Gruppen → Benutzergruppen** für jeden Fachbereich eine Gruppe und fügen Sie die jeweiligen Mitarbeitenden hinzu.
+
+   ![Benutzergruppen für Chemie, Physik, externe Servicepartner und die zentrale IT. Die roten Kreuze zeigen, dass Verbindungen innerhalb der Gruppen deaktiviert sind.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-user-groups.png)
+
+2. Fassen Sie unter **Gruppen → Gerätegruppen** Geräte mit denselben Zugriffsregeln zusammen. Die Chemie nutzt *Chemistry Teaching Lab* und *Chemistry NMR*, die Physik nutzt *Physics Optics Lab*.
+3. Weisen Sie unter **Geräte** jedes Laborgerät seiner Gerätegruppe zu. Lassen Sie das Feld **Benutzer** bei diesen gemeinsam genutzten Geräten leer. So bestimmt die Gerätegruppe, wer eine Verbindung herstellen darf.
+4. Bearbeiten Sie jede Gerätegruppe und wählen Sie unter **Verbindungen von Benutzergruppen erlauben** den zugriffsberechtigten Fachbereich aus. Tragen Sie das Konto eines externen Servicetechnikers unter **Verbindungen von Benutzern erlauben** nur bei der Gruppe ein, die er betreut. Hier hat `nmr.service` Zugriff auf *Chemistry NMR*. Diese Gruppe enthält ausschließlich die Steuerkonsole des NMR-Spektrometers.
+
+![Die Zugriffsregeln erlauben der Chemie Verbindungen zu beiden Chemielaboren, der Physik zum Optiklabor und nmr.service ausschließlich zu Chemistry NMR.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-device-access.png)
+
+Diese Zugriffslisten (ACLs) regeln die Fernverbindungen. Wie sich andere Gerätezuweisungen auf den Zugriff auswirken, erfahren Sie unter [Zugriffskontrolle](/docs/de/self-host/rustdesk-server-pro/permissions/#zugriffsberechtigungen-für-geräte).
+
+### Konsolenverwaltung delegieren
+
+Erstellen Sie unter **Rollen → Admin-Rollen** für jeden Fachbereich zwei Rollen vom Typ **Gruppenbereich** (Group Scoped). Wählen Sie jeweils die benötigten Gruppen und Berechtigungen aus.
+
+| Beispielrolle | Geltungsbereich | Berechtigungen |
+| --- | --- | --- |
+| Chemistry Device Admin | Unter **Gerätegruppen** nur *Chemistry Teaching Lab* und *Chemistry NMR* auswählen. | Unter **Geräte** die Rechte **Anzeigen**, **Aktivieren/Deaktivieren** und **Informationen bearbeiten** auswählen. |
+| Chemistry User Admin | Unter **Benutzergruppen** nur *Chemistry* auswählen. | Unter **Benutzer** die Rechte **Anzeigen**, **Aktivieren/Deaktivieren** und **E-Mail bearbeiten** auswählen. |
+
+Beschränken Sie in der Physik die Geräterolle auf *Physics Optics Lab* und die Benutzerrolle auf *Physics*.
+
+![Vier gruppenbezogene Admin-Rollen mit den Geräte- oder Benutzergruppen und Berechtigungen der beiden Fachbereiche.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-admin-scopes.png)
+
+Weisen Sie jede Rolle über **Benutzer zuweisen** der zuständigen Person zu. Alex Chen verwaltet im Beispiel die Geräte der Chemie, Robin Lee die Benutzerkonten der Chemie. Das Konto **University Central IT** behält den Status **Administrator** und kann die gesamte Installation verwalten.
+
+![Die Benutzerseite zeigt das Administratorkonto der zentralen IT, die vier Rollenzuweisungen und das NMR-Servicekonto ohne Admin-Rolle.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-role-assignments.png)
+
 ## Berechtigungsreferenz
 
 ### Globale Berechtigungen
