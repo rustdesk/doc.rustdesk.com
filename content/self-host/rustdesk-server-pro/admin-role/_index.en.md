@@ -96,6 +96,41 @@ There are two ways to assign Admin Roles to users:
 - A user can have multiple Admin Roles assigned. The permissions from all assigned roles are combined (union of all permissions).
 {{% /notice %}}
 
+## Manage multiple departments on one server
+
+Several departments can share one RustDesk Server Pro installation. Central IT keeps full administrator access and delegates day-to-day management to each department. The example below uses a university's Chemistry and Physics departments.
+
+### Set up departmental access
+
+1. In **Groups → User Groups**, create a group for each department and add its staff.
+
+   ![User groups for Chemistry, Physics, Service Partners, and Central IT. The red crosses in the Within-group connections column indicate that the setting is disabled.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-user-groups.png)
+
+2. In **Groups → Device Groups**, create a group for each set of devices that needs the same access rules. Chemistry has two groups, *Chemistry Teaching Lab* and *Chemistry NMR*. Physics has one, *Physics Optics Lab*.
+3. In **Devices**, assign each lab device to its device group. Leave **User** empty on these shared devices so that their device groups determine who can connect.
+4. Edit each device group and select the authorized department under **Allow connections from user groups**. For an external service partner, add the technician's account under **Allow connections from users** only on the group they support. Here, `nmr.service` has access to *Chemistry NMR*, which contains only the NMR spectrometer console.
+
+![Device group access rules allow Chemistry staff into both Chemistry labs, Physics staff into the optics lab, and nmr.service into Chemistry NMR only.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-device-access.png)
+
+These access control lists (ACLs) govern remote connections. For other device assignments and their effect on access, see [Access Control](/docs/en/self-host/rustdesk-server-pro/permissions/#device-access-permissions).
+
+### Delegate console management
+
+In **Roles → Admin Roles**, create two **Group Scoped** roles for each department. Select the groups and permissions each administrator needs.
+
+| Example role | Scope | Permissions |
+| --- | --- | --- |
+| Chemistry Device Admin | Under **Device Groups**, select *Chemistry Teaching Lab* and *Chemistry NMR* only. | Under **Devices**, select **View**, **Enable/Disable**, and **Edit Info**. |
+| Chemistry User Admin | Under **User Groups**, select *Chemistry* only. | Under **Users**, select **View**, **Enable/Disable**, and **Edit Email**. |
+
+For Physics, scope the device role to *Physics Optics Lab* and the user role to *Physics*.
+
+![Four Group Scoped Admin Roles showing the device or user groups and the permissions selected for each department.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-admin-scopes.png)
+
+Use **Assign Users** on each role to grant it to the staff member responsible. In this example, Alex Chen manages Chemistry's devices and Robin Lee manages Chemistry's user accounts. The **University Central IT** account retains the **Administrator** designation and can manage the entire installation.
+
+![The Users page shows the central IT administrator, the four departmental role assignments, and the NMR service partner with no Admin Role.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-role-assignments.png)
+
 ## Permissions Reference
 
 ### Global Permissions

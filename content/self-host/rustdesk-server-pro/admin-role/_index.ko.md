@@ -96,6 +96,41 @@ RustDesk 서버 프로에서 전체 관리자 권한을 부여하지 않고 부�
 - 사용자는 여러 개의 관리자 역할을 할당받을 수 있습니다. 할당된 모든 역할의 권한이 결합됩니다(모든 권한의 합집합).
 {{% /notice %}}
 
+## 서버 한 대에서 여러 부서 관리하기
+
+여러 부서가 하나의 RustDesk Server Pro 설치 환경을 공유할 수 있습니다. 중앙 IT 부서는 전체 관리자 권한을 유지하고 일상적인 관리 업무를 각 부서에 위임합니다. 다음은 대학의 화학과와 물리학과를 예로 든 구성입니다.
+
+### 부서별 접속 권한 설정
+
+1. **그룹 → 사용자 그룹**에서 학과별로 그룹을 만들고 해당 학과의 교직원을 추가합니다.
+
+   ![화학과, 물리학과, 외부 유지보수 업체, 중앙 IT 부서의 사용자 그룹. 빨간색 X 표시는 그룹 내 연결이 비활성화되어 있음을 나타낸다.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-user-groups.png)
+
+2. **그룹 → 장치 그룹**에서 같은 접근 규칙을 적용할 장치를 묶습니다. 화학과에는 *Chemistry Teaching Lab*과 *Chemistry NMR* 두 그룹을, 물리학과에는 *Physics Optics Lab* 한 그룹을 만듭니다.
+3. **장치**에서 각 실험 장치를 해당 장치 그룹에 할당합니다. 공용 장치의 **사용자** 필드는 비워 두어 장치 그룹의 규칙으로 접속 가능 여부를 결정합니다.
+4. 각 장치 그룹을 편집하고 **사용자 그룹의 연결 허용**에서 접속을 허용할 학과를 선택합니다. 외부 유지보수 업체의 기술자 계정은 해당 기술자가 담당하는 장치 그룹의 **사용자의 연결 허용**에만 추가합니다. 이 예에서 `nmr.service` 계정은 NMR 분광기 제어 콘솔 한 대만 포함된 *Chemistry NMR* 그룹에 접속할 수 있습니다.
+
+![화학과에는 두 화학 실험실, 물리학과에는 광학 실험실, nmr.service 계정에는 Chemistry NMR 그룹에만 접속을 허용하는 규칙.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-device-access.png)
+
+이 접근 제어 목록(ACL)은 원격 접속 권한을 결정합니다. 다른 장치 할당 방식이 접속 권한에 미치는 영향은 [접근 제어](/docs/ko/self-host/rustdesk-server-pro/permissions/#장치-접근-권한)를 참고하세요.
+
+### 콘솔 관리 권한 위임
+
+**역할 → 관리자 역할**에서 각 학과에 **그룹 범위** 유형의 역할을 두 개 만들고 각 담당자에게 필요한 그룹과 권한을 선택합니다.
+
+| 역할 예시 | 관리 범위 | 권한 |
+| --- | --- | --- |
+| Chemistry Device Admin | **디바이스 그룹**에서 *Chemistry Teaching Lab*과 *Chemistry NMR*만 선택합니다. | **디바이스**에서 **보기**, **활성화/비활성화**, **정보 수정**을 선택합니다. |
+| Chemistry User Admin | **사용자 그룹**에서 *Chemistry*만 선택합니다. | **사용자**에서 **보기**, **활성화/비활성화**, **이메일 수정**을 선택합니다. |
+
+물리학과에서는 장치 관리 역할의 범위를 *Physics Optics Lab*으로, 사용자 관리 역할의 범위를 *Physics*로 제한합니다.
+
+![그룹 범위 관리자 역할 네 개와 각 학과 역할에 지정된 장치 그룹 또는 사용자 그룹 및 권한.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-admin-scopes.png)
+
+각 역할에서 **사용자 할당**을 선택해 담당자에게 역할을 부여합니다. 이 예에서 Alex Chen은 화학과 장치를, Robin Lee는 화학과 사용자 계정을 관리합니다. **University Central IT** 계정은 **관리자** 권한을 유지하며 전체 설치 환경을 관리할 수 있습니다.
+
+![사용자 페이지에 표시된 중앙 IT 관리자, 네 개의 학과 역할을 부여받은 담당자, 관리자 역할이 없는 NMR 유지보수 계정.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-role-assignments.png)
+
 ## 권한 참조
 
 ### 글로벌 권한

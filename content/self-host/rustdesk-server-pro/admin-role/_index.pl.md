@@ -92,6 +92,41 @@ Są dwa sposoby przypisywania Ról Administratora użytkownikom:
 - Użytkownik może mieć przypisanych wiele Ról Administratora. Uprawnienia wszystkich ról są łączone.
 {{% /notice %}}
 
+## Zarządzanie wieloma działami na jednym serwerze
+
+Kilka działów może korzystać z jednej instalacji RustDesk Server Pro. Centralny zespół IT zachowuje pełne uprawnienia administratora i powierza poszczególnym działom bieżące zarządzanie. Poniższy przykład dotyczy wydziałów chemii i fizyki na uczelni.
+
+### Konfiguracja dostępu dla wydziałów
+
+1. W sekcji **Grupy → Grupy użytkowników** utwórz grupę dla każdego wydziału i dodaj do niej jego pracowników.
+
+   ![Grupy użytkowników dla wydziałów chemii i fizyki, zewnętrznych serwisantów oraz centralnego zespołu IT. Czerwone krzyżyki oznaczają, że połączenia wewnątrz grup są wyłączone.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-user-groups.png)
+
+2. W sekcji **Grupy → Grupy urządzeń** połącz w grupy urządzenia, dla których obowiązują te same reguły dostępu. Wydział chemii ma dwie grupy, *Chemistry Teaching Lab* i *Chemistry NMR*, a wydział fizyki jedną, *Physics Optics Lab*.
+3. W sekcji **Urządzenia** przypisz każde urządzenie laboratoryjne do odpowiedniej grupy. W przypadku tych współdzielonych urządzeń pozostaw pole **Użytkownik** puste, aby o dostępie decydowała grupa urządzeń.
+4. Edytuj każdą grupę urządzeń i w polu **Zezwalaj na połączenia z grup użytkowników** wybierz uprawniony wydział. Konto zewnętrznego serwisanta dodaj w polu **Zezwalaj na połączenia od użytkowników** tylko w grupie, którą obsługuje. W tym przykładzie konto `nmr.service` ma dostęp do grupy *Chemistry NMR*, obejmującej wyłącznie konsolę spektrometru NMR.
+
+![Reguły pozwalają pracownikom chemii łączyć się z obydwoma laboratoriami chemicznymi, pracownikom fizyki z laboratorium optyki, a kontu nmr.service tylko z grupą Chemistry NMR.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-device-access.png)
+
+Te listy kontroli dostępu (ACL) określają, kto może nawiązywać połączenia zdalne. Inne sposoby przypisywania urządzeń i ich wpływ na dostęp opisano w sekcji [Kontrola dostępu](/docs/pl/self-host/rustdesk-server-pro/permissions/#uprawnienia-dostępu-do-urządzeń).
+
+### Delegowanie zarządzania w konsoli
+
+W sekcji **Role → Role administratora** utwórz dla każdego wydziału dwie role typu **Zakres grupy**. Dla każdej z nich wybierz grupy i uprawnienia potrzebne osobie odpowiedzialnej za dane zadania.
+
+| Przykładowa rola | Zakres | Uprawnienia |
+| --- | --- | --- |
+| Chemistry Device Admin | W sekcji **Grupy urządzeń** wybierz tylko *Chemistry Teaching Lab* i *Chemistry NMR*. | W sekcji **Urządzenia** wybierz **Wyświetlanie**, **Włączanie/Wyłączanie** i **Edycja informacji**. |
+| Chemistry User Admin | W sekcji **Grupy użytkowników** wybierz tylko *Chemistry*. | W sekcji **Użytkownicy** wybierz **Wyświetlanie**, **Włączanie/Wyłączanie** i **Edycja adresu e-mail**. |
+
+Na wydziale fizyki ogranicz rolę administratora urządzeń do *Physics Optics Lab*, a rolę administratora użytkowników do *Physics*.
+
+![Cztery role administratora o zakresie grupowym wraz z grupami urządzeń lub użytkowników i uprawnieniami wybranymi dla obu wydziałów.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-admin-scopes.png)
+
+Przy każdej roli wybierz **Przypisz użytkowników** i wskaż odpowiednią osobę. W tym przykładzie Alex Chen zarządza urządzeniami wydziału chemii, a Robin Lee kontami użytkowników tego wydziału. Konto **University Central IT** zachowuje status **Administrator** i pozwala zarządzać całą instalacją.
+
+![Strona użytkowników pokazuje administratora centralnego zespołu IT, przypisania czterech ról wydziałowych oraz konto serwisowe NMR bez roli administratora.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-role-assignments.png)
+
 ## Referencja Uprawnień
 
 ### Uprawnienia Globalne

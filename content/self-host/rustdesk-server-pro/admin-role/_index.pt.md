@@ -92,6 +92,41 @@ Há duas formas de atribuir Funções de Administrador a usuários:
 - Um usuário pode ter múltiplas Funções de Administrador. As permissões de todas as funções são combinadas.
 {{% /notice %}}
 
+## Gerenciar vários departamentos em um único servidor
+
+Vários departamentos podem compartilhar uma instalação do RustDesk Server Pro. A equipe central de TI mantém os privilégios de administrador e delega a gestão diária a cada departamento. O exemplo a seguir usa os departamentos de química e física de uma universidade.
+
+### Configurar o acesso de cada departamento
+
+1. Em **Grupos → Grupos de usuários**, crie um grupo para cada departamento e adicione a ele os membros da equipe.
+
+   ![Grupos de usuários da química, da física, dos prestadores de serviços e da TI central. As marcas de X em vermelho indicam que as conexões dentro de cada grupo estão desativadas.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-user-groups.png)
+
+2. Em **Grupos → Grupos de dispositivos**, reúna os dispositivos que precisam das mesmas regras de acesso. A química tem dois grupos, *Chemistry Teaching Lab* e *Chemistry NMR*. A física tem um, *Physics Optics Lab*.
+3. Em **Dispositivos**, atribua cada equipamento de laboratório ao respectivo grupo. Deixe o campo **Usuário** em branco nesses equipamentos compartilhados para que o grupo determine quem pode se conectar.
+4. Edite cada grupo de dispositivos e selecione o departamento autorizado em **Permitir conexões de grupos de usuários**. Para um prestador de serviços externo, adicione a conta do técnico em **Permitir conexões de usuários** apenas no grupo pelo qual ele é responsável. Neste exemplo, `nmr.service` tem acesso a *Chemistry NMR*, que contém apenas o console do espectrômetro de RMN.
+
+![As regras permitem à equipe de química acessar os dois laboratórios de química, à equipe de física acessar o laboratório de óptica e à conta nmr.service acessar apenas Chemistry NMR.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-device-access.png)
+
+Essas listas de controle de acesso (ACLs) regem as conexões remotas. Para saber como outras formas de atribuir dispositivos afetam o acesso, consulte [Controle de acesso](/docs/pt/self-host/rustdesk-server-pro/permissions/#permissões-de-acesso-a-dispositivos).
+
+### Delegar a administração do console
+
+Em **Funções → Funções de administrador**, crie duas funções do tipo **Escopo de grupo** para cada departamento. Selecione os grupos e as permissões de que cada responsável precisa.
+
+| Exemplo de função | Escopo | Permissões |
+| --- | --- | --- |
+| Chemistry Device Admin | Em **Grupos de dispositivos**, selecione apenas *Chemistry Teaching Lab* e *Chemistry NMR*. | Em **Dispositivos**, selecione **Visualizar**, **Ativar/Desativar** e **Editar Informações**. |
+| Chemistry User Admin | Em **Grupos de usuários**, selecione apenas *Chemistry*. | Em **Usuários**, selecione **Visualizar**, **Ativar/Desativar** e **Editar Email**. |
+
+Na física, limite a função de gestão de dispositivos a *Physics Optics Lab* e a de gestão de usuários a *Physics*.
+
+![Quatro funções de administrador com escopo de grupo mostram os grupos de dispositivos ou usuários e as permissões de cada departamento.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-admin-scopes.png)
+
+Em cada função, use **Atribuir usuários** para concedê-la à pessoa responsável. No exemplo, Alex Chen gerencia os dispositivos da química e Robin Lee gerencia as contas dos usuários da química. A conta **University Central IT** mantém a designação de **Administrador** e pode gerenciar toda a instalação.
+
+![A página Usuários mostra a conta de administrador da TI central, as quatro atribuições de funções departamentais e a conta de manutenção de RMN sem função de administrador.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-role-assignments.png)
+
 ## Referência de Permissões
 
 ### Permissões Globais

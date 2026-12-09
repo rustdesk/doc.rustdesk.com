@@ -92,6 +92,41 @@ Ci sono due modi per assegnare Ruoli Amministratore agli utenti:
 - Un utente può avere più Ruoli Amministratore assegnati. I permessi di tutti i ruoli vengono combinati.
 {{% /notice %}}
 
+## Gestire più reparti su un unico server
+
+Più reparti possono condividere una sola installazione di RustDesk Server Pro. Il servizio IT centrale mantiene tutti i privilegi di amministratore e delega la gestione quotidiana a ciascun reparto. L’esempio riguarda i dipartimenti di chimica e fisica di un’università.
+
+### Configurare l’accesso dei dipartimenti
+
+1. In **Gruppi → Gruppi utente**, creare un gruppo per ogni dipartimento e aggiungervi il personale.
+
+   ![Gruppi di utenti per chimica, fisica, fornitori di servizi e servizio IT centrale. Le croci rosse indicano che le connessioni interne a ciascun gruppo sono disabilitate.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-user-groups.png)
+
+2. In **Gruppi → Gruppi dispositivo**, raggruppare i dispositivi che richiedono le stesse regole di accesso. Chimica ha due gruppi, *Chemistry Teaching Lab* e *Chemistry NMR*. Fisica ne ha uno, *Physics Optics Lab*.
+3. In **Dispositivi**, assegnare ogni dispositivo di laboratorio al proprio gruppo. Lasciare vuoto il campo **Utente** per questi dispositivi condivisi, in modo che sia il gruppo a determinare chi può collegarsi.
+4. Modificare ciascun gruppo di dispositivi e selezionare il dipartimento autorizzato in **Consenti connessioni da gruppi di utenti**. Per un fornitore esterno, aggiungere l’account del tecnico in **Consenti connessioni dagli utenti** solo nel gruppo di cui si occupa. Nell’esempio, `nmr.service` ha accesso a *Chemistry NMR*, che contiene soltanto la console dello spettrometro NMR.
+
+![Le regole consentono al personale di chimica di collegarsi ai due laboratori di chimica, al personale di fisica al laboratorio di ottica e a nmr.service solo a Chemistry NMR.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-device-access.png)
+
+Queste liste di controllo degli accessi (ACL) regolano le connessioni remote. Per le altre modalità di assegnazione dei dispositivi e i relativi effetti sull’accesso, consultare [Controllo degli accessi](/docs/it/self-host/rustdesk-server-pro/permissions/#permessi-di-accesso-ai-dispositivi).
+
+### Delegare la gestione della console
+
+In **Ruoli → Ruoli di amministrazione**, creare due ruoli di tipo **Ambito gruppo** per ogni dipartimento. Selezionare i gruppi e i permessi necessari a ciascun responsabile.
+
+| Ruolo di esempio | Ambito | Permessi |
+| --- | --- | --- |
+| Chemistry Device Admin | In **Gruppi dispositivi**, selezionare solo *Chemistry Teaching Lab* e *Chemistry NMR*. | In **Dispositivi**, selezionare **Visualizza**, **Abilita/Disabilita** e **Modifica informazioni**. |
+| Chemistry User Admin | In **Gruppi utente**, selezionare solo *Chemistry*. | In **Utenti**, selezionare **Visualizza**, **Abilita/Disabilita** e **Modifica email**. |
+
+Per fisica, limitare il ruolo di gestione dei dispositivi a *Physics Optics Lab* e quello di gestione degli utenti a *Physics*.
+
+![Quattro ruoli amministratore con ambito di gruppo mostrano i gruppi di dispositivi o di utenti e i permessi scelti per ciascun dipartimento.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-admin-scopes.png)
+
+Per ogni ruolo, usare **Assegna utenti** per attribuirlo alla persona responsabile. Nell’esempio, Alex Chen gestisce i dispositivi di chimica e Robin Lee gli account utente di chimica. L’account **University Central IT** conserva la qualifica di **Amministratore** e può gestire l’intera installazione.
+
+![La pagina Utenti mostra l’amministratore IT centrale, le quattro assegnazioni dei ruoli dipartimentali e l’account di assistenza NMR privo di ruolo amministratore.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-role-assignments.png)
+
 ## Riferimento Permessi
 
 ### Permessi Globali

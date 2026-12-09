@@ -92,6 +92,41 @@ keywords: ["rustdesk admin role", "rustdesk delegated admin", "rustdesk server p
 - ユーザーには複数の管理者ロールを割り当てることができます。すべてのロールの権限が結合されます。
 {{% /notice %}}
 
+## 1 台のサーバーで複数の部門を管理する
+
+複数の部門が 1 つの RustDesk Server Pro 環境を共有できます。中央の IT 部門が管理者権限を保持し、日常の管理業務を各部門に委任します。ここでは大学の化学科と物理学科を例に説明します。
+
+### 部門ごとの接続権限を設定する
+
+1. **グループ → ユーザーグループ**で学科ごとにグループを作成し、その学科の教職員を追加します。
+
+   ![化学科、物理学科、外部の保守担当者、中央 IT 部門のユーザーグループ。赤い×印はグループ内の接続が無効であることを示す。](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-user-groups.png)
+
+2. **グループ → デバイスグループ**で、同じアクセスルールを適用する機器をまとめます。化学科には *Chemistry Teaching Lab* と *Chemistry NMR*、物理学科には *Physics Optics Lab* を作成します。
+3. **デバイス**で各実験機器を該当するデバイスグループに割り当てます。共用機器の**ユーザー**欄は空欄にし、デバイスグループの設定で接続できるユーザーを決めます。
+4. 各デバイスグループを編集し、**ユーザーグループからの接続を許可**で接続を認める学科を選びます。外部の保守担当者には、保守対象のグループに限り、**ユーザーからの接続を許可**にそのアカウントを追加します。この例では `nmr.service` に *Chemistry NMR* への接続を許可します。このグループに属する機器は NMR 分光計の操作端末 1 台だけです。
+
+![化学科には化学科の両実験室、物理学科には光学実験室、nmr.service には Chemistry NMR のみへの接続を許可する設定。](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-device-access.png)
+
+これらのアクセス制御リスト（ACL）でリモート接続を管理します。デバイスの割り当て方法による接続権限の違いは、[アクセス制御](/docs/ja/self-host/rustdesk-server-pro/permissions/#デバイスへのアクセス権)を参照してください。
+
+### コンソールでの管理を委任する
+
+**ロール → 管理者ロール**で、学科ごとに**グループスコープ**のロールを 2 つ作成し、担当者の業務に必要なグループと権限を選びます。
+
+| ロールの例 | 管理対象 | 権限 |
+| --- | --- | --- |
+| Chemistry Device Admin | **デバイスグループ**で *Chemistry Teaching Lab* と *Chemistry NMR* のみを選択します。 | **デバイス**の**表示**、**有効/無効**、**情報編集**を選択します。 |
+| Chemistry User Admin | **ユーザーグループ**で *Chemistry* のみを選択します。 | **ユーザー**の**表示**、**有効/無効**、**メール編集**を選択します。 |
+
+物理学科では、デバイス管理ロールの対象を *Physics Optics Lab*、ユーザー管理ロールの対象を *Physics* に限定します。
+
+![両学科の 4 つの管理者ロールと、それぞれの管理対象となるデバイスグループまたはユーザーグループ、および付与された権限。](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-admin-scopes.png)
+
+各ロールの**ユーザーを割り当て**から担当者にロールを付与します。この例では Alex Chen が化学科のデバイスを、Robin Lee が化学科のユーザーアカウントを管理します。**University Central IT** アカウントは**管理者**権限を保持し、環境全体を管理できます。
+
+![ユーザー一覧に中央 IT 部門の管理者、学科の各ロールを割り当てられた 4 人の担当者、および管理者ロールを持たない NMR 保守アカウントが表示されている。](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-role-assignments.png)
+
 ## 権限リファレンス
 
 ### グローバル権限

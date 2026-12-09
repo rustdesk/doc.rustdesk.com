@@ -96,6 +96,41 @@ Hay dos formas de asignar Roles de Administrador a usuarios:
 - Un usuario puede tener múltiples Roles de Administrador asignados. Los permisos de todos los roles asignados se combinan (unión de todos los permisos).
 {{% /notice %}}
 
+## Gestionar varios departamentos en un mismo servidor
+
+Varios departamentos pueden compartir una instalación de RustDesk Server Pro. El equipo central de TI conserva todos los privilegios de administración y delega la gestión diaria en cada departamento. En este ejemplo se usan los departamentos de química y física de una universidad.
+
+### Configurar el acceso de los departamentos
+
+1. En **Grupos → Grupos de usuarios**, cree un grupo por departamento y añada a su personal.
+
+   ![Grupos de usuarios de química, física, proveedores de servicios y TI central. Las cruces rojas indican que las conexiones dentro de cada grupo están deshabilitadas.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-user-groups.png)
+
+2. En **Grupos → Grupos de dispositivos**, agrupe los dispositivos que comparten las mismas reglas de acceso. Química tiene dos grupos, *Chemistry Teaching Lab* y *Chemistry NMR*. Física tiene uno, *Physics Optics Lab*.
+3. En **Dispositivos**, asigne cada equipo de laboratorio a su grupo. Deje vacío el campo **Usuario** en estos equipos compartidos para que el grupo determine quién puede conectarse.
+4. Edite cada grupo de dispositivos y seleccione el departamento autorizado en **Permitir conexiones desde grupos de usuarios**. Si un proveedor externo presta servicio a un grupo, añada la cuenta del técnico en **Permitir conexiones desde usuarios** solo en ese grupo. En este ejemplo, `nmr.service` tiene acceso a *Chemistry NMR*, que contiene únicamente la consola del espectrómetro de RMN.
+
+![Las reglas permiten al personal de química acceder a sus dos laboratorios, al de física acceder al laboratorio de óptica y a nmr.service acceder solo a Chemistry NMR.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-device-access.png)
+
+Estas listas de control de acceso (ACL) regulan las conexiones remotas. Para conocer otras formas de asignar dispositivos y cómo afectan al acceso, consulte [Control de acceso](/docs/es/self-host/rustdesk-server-pro/permissions/#permisos-de-acceso-a-dispositivos).
+
+### Delegar la administración de la consola
+
+En **Roles → Roles de administración**, cree dos roles de tipo **Ámbito de grupo** por departamento. Seleccione los grupos y permisos que necesita cada responsable.
+
+| Ejemplo de rol | Ámbito | Permisos |
+| --- | --- | --- |
+| Chemistry Device Admin | En **Grupos de dispositivos**, seleccione solo *Chemistry Teaching Lab* y *Chemistry NMR*. | En **Dispositivos**, seleccione **Ver**, **Habilitar/Deshabilitar** y **Editar información**. |
+| Chemistry User Admin | En **Grupos de usuarios**, seleccione solo *Chemistry*. | En **Usuarios**, seleccione **Ver**, **Habilitar/Deshabilitar** y **Editar correo electrónico**. |
+
+En física, limite el rol de gestión de dispositivos a *Physics Optics Lab* y el rol de gestión de usuarios a *Physics*.
+
+![Los cuatro roles de administrador con ámbito de grupo muestran los grupos de dispositivos o usuarios y los permisos de cada departamento.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-admin-scopes.png)
+
+En cada rol, use **Asignar usuarios** para otorgarlo a la persona responsable. En este ejemplo, Alex Chen gestiona los dispositivos de química y Robin Lee, las cuentas de usuario de química. La cuenta **University Central IT** conserva la condición de **Administrador** y puede gestionar toda la instalación.
+
+![La página Usuarios muestra la cuenta de administración central de TI, las cuatro asignaciones de roles departamentales y la cuenta de mantenimiento de RMN sin rol de administrador.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-role-assignments.png)
+
 ## Referencia de Permisos
 
 ### Permisos Globales

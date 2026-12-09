@@ -72,6 +72,41 @@ Ada dua cara:
 Seorang pengguna dapat memiliki beberapa Admin Role sekaligus. Hak akses dari seluruh peran yang ditugaskan akan digabungkan (*union*).
 {{% /notice %}}
 
+## Mengelola beberapa departemen pada satu server
+
+Beberapa departemen dapat menggunakan satu instalasi RustDesk Server Pro. Tim TI pusat tetap memiliki hak administrator penuh dan mendelegasikan pengelolaan sehari-hari kepada setiap departemen. Contoh berikut menggunakan Departemen Kimia dan Departemen Fisika di sebuah universitas.
+
+### Mengatur akses tiap departemen
+
+1. Di **Groups → User Groups**, buat satu grup pengguna untuk setiap departemen dan tambahkan staf departemen tersebut.
+
+   ![Grup pengguna untuk Departemen Kimia, Departemen Fisika, mitra layanan, dan tim TI pusat. Tanda silang merah menunjukkan bahwa koneksi dalam grup dinonaktifkan.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-user-groups.png)
+
+2. Di **Groups → Device Groups**, kelompokkan perangkat yang memerlukan aturan akses yang sama. Departemen Kimia memiliki dua grup, *Chemistry Teaching Lab* dan *Chemistry NMR*. Departemen Fisika memiliki satu grup, *Physics Optics Lab*.
+3. Di **Devices**, masukkan setiap perangkat laboratorium ke grup perangkat yang sesuai. Kosongkan kolom **User** untuk perangkat bersama ini agar grup perangkat menentukan siapa yang boleh terhubung.
+4. Edit setiap grup perangkat dan pilih grup departemen yang berwenang di **Allow connections from user groups**. Untuk penyedia layanan eksternal, tambahkan akun teknisi di **Allow connections from users** hanya pada grup yang menjadi tanggung jawabnya. Dalam contoh ini, `nmr.service` memiliki akses ke *Chemistry NMR*, yang hanya berisi konsol spektrometer NMR.
+
+![Aturan akses mengizinkan staf kimia terhubung ke kedua laboratorium kimia, staf fisika ke laboratorium optik, dan nmr.service hanya ke Chemistry NMR.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-device-access.png)
+
+Daftar kontrol akses (ACL) ini mengatur koneksi jarak jauh. Untuk mengetahui cara lain menetapkan perangkat dan pengaruhnya terhadap akses, lihat [Kontrol Akses](/docs/id/self-host/rustdesk-server-pro/permissions/#izin-akses-perangkat).
+
+### Mendelegasikan pengelolaan konsol
+
+Di **Roles → Admin Roles**, buat dua peran bertipe **Group Scoped** untuk setiap departemen. Pilih grup dan izin yang diperlukan masing-masing administrator.
+
+| Contoh peran | Cakupan | Izin |
+| --- | --- | --- |
+| Chemistry Device Admin | Di **Device Groups**, pilih hanya *Chemistry Teaching Lab* dan *Chemistry NMR*. | Di **Devices**, pilih **View**, **Enable/Disable**, dan **Edit Info**. |
+| Chemistry User Admin | Di **User Groups**, pilih hanya *Chemistry*. | Di **Users**, pilih **View**, **Enable/Disable**, dan **Edit Email**. |
+
+Untuk Departemen Fisika, batasi peran pengelola perangkat pada *Physics Optics Lab* dan peran pengelola pengguna pada *Physics*.
+
+![Empat Admin Role bertipe Group Scoped menampilkan grup perangkat atau pengguna serta izin yang dipilih untuk tiap departemen.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-admin-scopes.png)
+
+Gunakan **Assign Users** pada setiap peran untuk memberikannya kepada staf yang bertanggung jawab. Dalam contoh ini, Alex Chen mengelola perangkat Departemen Kimia dan Robin Lee mengelola akun pengguna departemen tersebut. Akun **University Central IT** tetap berstatus **Administrator** dan dapat mengelola seluruh instalasi.
+
+![Halaman Users menampilkan administrator TI pusat, penerima keempat peran departemen, serta akun teknisi NMR yang tidak memiliki Admin Role.](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-role-assignments.png)
+
 ## Referensi Izin Akses Lengkap
 
 ### Izin Global (Global Permissions)

@@ -94,6 +94,41 @@ keywords: ["rustdesk admin role", "rustdesk delegated admin", "rustdesk server p
 - 一個使用者可以被分配多個管理員角色。所有分配角色的權限會合併（所有權限的聯集）。
 {{% /notice %}}
 
+## 在同一台伺服器上管理多個部門
+
+多個部門可以共用一套 RustDesk Server Pro。中央資訊部門保有完整的管理員權限，並將日常管理工作交由各部門負責。以下以大學的化學系與物理系為例。
+
+### 設定部門的存取權限
+
+1. 在**群組 → 使用者群組**中，為每個系建立一個使用者群組，並將系上人員加入其中。
+
+   ![化學系、物理系、外部維護廠商與校級資訊單位的使用者群組。Within-group connections 欄的紅色叉號表示已停用群組內連線。](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-user-groups.png)
+
+2. 在**群組 → 裝置群組**中，將存取規則相同的裝置歸為一組。化學系有兩個裝置群組：*Chemistry Teaching Lab*（化學教學實驗室）與 *Chemistry NMR*（核磁共振實驗室）。物理系有一個裝置群組：*Physics Optics Lab*（光學實驗室）。
+3. 在**裝置**頁面，將每台實驗設備指派給對應的裝置群組。這些共用設備的**使用者**欄位留白，連線權限由裝置群組決定。
+4. 編輯每個裝置群組，在**允許來自使用者群組的連線**中選取獲准存取的系所群組。對於外部維護廠商，僅在其負責的裝置群組中，將技術人員的帳號加入**允許來自使用者的連線**。本例中，`nmr.service` 只能存取 *Chemistry NMR*，群組內只有核磁共振光譜儀的控制台。
+
+![裝置群組的存取規則允許化學系人員連線至系上兩間實驗室的設備，物理系人員連線至光學實驗室的設備，nmr.service 則只能連線至 Chemistry NMR。](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-device-access.png)
+
+這些存取控制清單（ACL）決定誰可以發起遠端連線。其他裝置指派方式及其對存取權限的影響，請參閱[存取控制](/docs/zh-tw/self-host/rustdesk-server-pro/permissions/#裝置存取權限)。
+
+### 委派控制台管理權限
+
+在**角色 → 管理員角色**中，為每個系建立兩個**群組範圍**（Group Scoped）角色，分別選取適當的管理範圍與操作權限。
+
+| 角色範例 | 管理範圍 | 操作權限 |
+| --- | --- | --- |
+| Chemistry Device Admin | 在**裝置群組**中僅選取 *Chemistry Teaching Lab* 與 *Chemistry NMR*。 | 在**裝置**下選取**檢視**、**啟用/停用**及**編輯資訊**。 |
+| Chemistry User Admin | 在**使用者群組**中僅選取 *Chemistry*。 | 在**使用者**下選取**檢視**、**啟用/停用**及**編輯電子郵件**。 |
+
+物理系裝置管理員的範圍限定為 *Physics Optics Lab* 裝置群組，使用者管理員的範圍限定為 *Physics* 使用者群組。
+
+![四個群組範圍管理員角色各自列出所屬系所的裝置群組或使用者群組，以及角色具備的操作權限。](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-admin-scopes.png)
+
+按一下各角色的**分配使用者**，將角色指派給負責人。本例中，Alex Chen 管理化學系的裝置，Robin Lee 管理化學系的使用者帳號。**University Central IT** 帳號保有**管理員**身分，可以管理整套系統。
+
+![使用者頁面顯示校級資訊單位的管理員、四個系所角色的負責人，以及未獲指派管理員角色的核磁共振儀維護帳號。](/docs/en/self-host/rustdesk-server-pro/admin-role/images/department-role-assignments.png)
+
 ## 權限參考
 
 ### 全域權限
