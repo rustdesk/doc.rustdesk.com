@@ -19,8 +19,8 @@ keywords: ["rustdesk linux", "rustdesk ubuntu", "rustdesk fedora", "rustdesk arc
 ## Szybkie odpowiedzi dla Linuksa
 
 - Gdy to możliwe, używaj natywnego pakietu swojej dystrybucji.
-- Obsługa Waylanda pozostaje eksperymentalna od RustDesk `1.2.0`.
-- Do zdalnego dostępu do ekranu logowania nadal używaj X11.
+- Obsługa Waylanda jest eksperymentalna od RustDesk `1.2.0`. KDE Plasma 6.8 oraz GNOME 50 i nowsze nie oferują już sesji X11, więc tam Wayland jest jedyną opcją.
+- Do dostępu nienadzorowanego i ekranu logowania w Waylandzie RustDesk `1.5.4` lub nowszy, zainstalowany z natywnego pakietu z działającą usługą, może przechwytywać ekran przez DRM (Ustawienia → Ogólne → **Użyj przechwytywania ekranu przez DRM**); w przeciwnym razie użyj X11 tam, gdzie Twoje środowisko nadal go oferuje.
 - Jeśli SELinux działa w trybie enforcing i widzisz `avc: denied`, skorzystaj z przewodnika SELinux RustDesk.
 
 ## Instalacja
@@ -79,24 +79,50 @@ flatpak --user install ./rustdesk-<version>.flatpak
 flatpak run com.rustdesk.RustDesk
 ```
 
-## ~~X11 jest wymagany~~
-~~RustDesk jeszcze nie wspiera Waylanda; musisz ręcznie przełączyć się na X11.~~
+<!-- The app links here as #x11-required (doc_fix_wayland). -->
+<a id="x11-required"></a>
 
-RustDesk ma eksperymentalne wsparcie Waylanda od wersji 1.2.0.
+## Wayland
+
+W Waylandzie RustDesk przechwytuje ekran przez XDG Desktop Portal i PipeWire. Obsługa jest eksperymentalna od wersji 1.2.0.
+
+- **Pierwsze połączenie** wyświetla na zdalnym pulpicie okno wyboru udostępnianego ekranu, więc ktoś musi tam być, aby je zaakceptować. Przy zainstalowanej usłudze RustDesk wybór jest zapamiętywany, jeśli okno pozwala go zachować (KDE domyślnie zaznacza tę opcję; w innych środowiskach włącz ją, jeśli okno ją oferuje). Okno pojawia się ponownie, jeśli zapisany ekran już nie istnieje lub uprawnienie zostało cofnięte. Wybór możesz wyczyścić w Ustawienia → Ogólne → **Wyczyść wybór ekranu Wayland**.
+- **Dostęp nienadzorowany i ekran logowania:** od wersji 1.5.4 RustDesk zainstalowany z natywnego pakietu, z działającą usługą, może przechwytywać ekran bezpośrednio z karty graficznej w Ustawienia → Ogólne → **Użyj przechwytywania ekranu przez DRM**, bez okna wyboru, także na ekranie logowania. Flatpak i AppImage tego nie zawierają. Może to nie działać na każdym urządzeniu (na przykład w niektórych konfiguracjach z zamkniętym sterownikiem NVIDIA i w maszynach wirtualnych bez kernel mode setting); w takim przypadku użyj X11 tam, gdzie Twoje środowisko nadal go oferuje (patrz niżej).
+- **Środowiska bez X11:** KDE Plasma 6.8 oraz GNOME 50 i nowsze nie mają już sesji X11 (w Arch Linux pakiet `plasma-x11-session` zniknął, a `gnome-session` dostarcza tylko sesję Wayland). Przejście na X11 nie jest tam możliwe; skorzystaj z punktów powyżej.
+
+### Okno udostępniania ekranu się nie pojawia
+
+Jeśli strona zdalna zgłasza „Upłynął limit czasu żądania udostępnienia ekranu na urządzeniu zdalnym”, a na zdalnym pulpicie nie pojawia się żadne okno, sprawdź na urządzeniu zdalnym:
+
+- **Backend portalu zawiesza się po aktualizacji.** Aktualizacja systemu może podmienić biblioteki środowiska (Qt w KDE, GTK w GNOME), gdy pozostajesz zalogowany; działający backend portalu nadal używa starych i może zawieść przy wyświetlaniu okna. Wyloguj się i zaloguj ponownie albo uruchom backend ponownie:
+
+  ```sh
+  # KDE Plasma
+  systemctl --user restart plasma-xdg-desktop-portal-kde
+  # GNOME
+  systemctl --user restart xdg-desktop-portal-gnome
+  ```
+
+- **Brak backendu portalu dla środowiska.** W menedżerach okien i minimalnych instalacjach zainstaluj backend portalu dla swojego kompozytora i upewnij się, że `WAYLAND_DISPLAY` i `XDG_CURRENT_DESKTOP` trafiają do środowiska systemd i D-Bus użytkownika (na przykład poleceniem `dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP`).
+
+## X11
 
 ### Serwer wyświetlania
 
+Aby przełączyć sesję pulpitu na X11, tam gdzie Twoje środowisko nadal ją oferuje (starsze wydania; patrz wyżej):
 [Ubuntu](https://askubuntu.com/questions/1260142/ubuntu-set-default-login-desktop) | 
 [Fedora](https://docs.fedoraproject.org/en-US/quick-docs/configuring-xorg-as-default-gnome-session/) | 
-[Arch Linux](https://bbs.archlinux.org/viewtopic.php?id=218319)
+[Arch Linux](https://wiki.archlinux.org/title/Display_manager#Session_configuration)
 
 ### Ekran logowania
 
-Obsługa ekranów logowania przy użyciu Waylanda nie jest jeszcze wspierana. Jeżeli potrzebujesz ich obsługi (po ponownym uruchomieniu albo wylogowaniu przez RustDesk), musisz zmienić ekran logowania na X11. Musisz zmienić poniższą linię na `WaylandEnable=false` w `/etc/gdm/custom.conf` lub `/etc/gdm3/custom.conf`:
+Bez przechwytywania ekranu przez DRM (patrz [Wayland](#x11-required)) ekran logowania jest dostępny tylko wtedy, gdy działa w X11. W wydaniach, w których GDM nadal obsługuje Xorg (na przykład Ubuntu 24.04 LTS), usuń znak komentarza z tej linii w `/etc/gdm/custom.conf` lub `/etc/gdm3/custom.conf`, aby brzmiała:
 
 ```ini
-#WaylandEnable=false
+WaylandEnable=false
 ```
+
+Nowsze wydania GDM działają tylko w Waylandzie; tam użyj przechwytywania ekranu przez DRM.
 
 {{% notice note %}}
 **Uruchom ponownie** system aby powyższe zmiany weszły w życie.
