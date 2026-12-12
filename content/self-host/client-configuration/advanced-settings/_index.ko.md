@@ -510,6 +510,16 @@ ar, bg, ca, cs, da, de, el, en, eo, es, et, fa, fr, he, hr, hu, id, it, ja, ko, 
 | :------: | :------: | :------: | :------: |
 | N | Y, N | Y | `enable-confirm-closing-tabs=Y` |
 
+### allow-close-other-connections-on-remote-desktop-window-close
+
+제어하는 쪽의 네이티브 Flutter 클라이언트에서 이 로컬 옵션을 `Y`로 설정합니다. 특정 기기의 마지막 원격 데스크톱 탭이나 창을 직접 닫으면 해당 기기와의 파일 전송, 카메라 세션, 터미널, TCP 터널 및 RDP 연결도 종료됩니다. 다른 기기와의 연결은 유지됩니다.
+
+같은 기기의 다른 데스크톱 화면이 열려 있거나 데스크톱 연결이 일시적으로 끊어진 경우에는 작동하지 않습니다. [PR #17447](https://github.com/rustdesk/rustdesk/pull/17447)
+
+| 설치 필요 | 값 | 기본값 | 예시 |
+| :------: | :------: | :------: | :------: |
+| N | Y, N | N | `allow-close-other-connections-on-remote-desktop-window-close=Y` |
+
 ### enable-abr
 
 적응형 비트레이트를 활성화합니다.
@@ -1354,9 +1364,21 @@ RustDesk 1.5.4부터 사용 가능합니다.
 | :------: | :------: | :------: |
 | Y, N | N | `hide-account-password-login=Y` |
 
+### 발신 연결 메뉴 표시 설정
+
+제어하는 쪽에서 각 옵션을 `Y`로 설정하면 원격 기기 카드 메뉴, 원격 ID 입력란 옆 메뉴, 승인 요청 하위 메뉴 및 세션 도구 모음에서 해당 항목이 숨겨집니다. 기본값 `N`에서는 기존 메뉴 및 도구 모음 설정을 따릅니다.
+
+| 옵션 | `Y`로 설정하면 숨겨지는 항목 |
+| --- | --- |
+| `hide-view-camera-menu` | 카메라 보기 |
+| `hide-terminal-menu` | 터미널 및 터미널(관리자 권한으로 실행) |
+| `hide-tcp-tunneling-menu` | TCP 터널링 및 RDP |
+
+명령줄이나 `rustdesk://` 링크로 계속 연결할 수 있습니다. 원격 기기에서 요구하는 권한은 그대로 적용됩니다. [PR #17442](https://github.com/rustdesk/rustdesk/pull/17442)
+
 ### 세션 도구 모음 항목 표시
 
-제어하는 쪽의 클라이언트에서 옵션을 `Y`로 설정하면 세션 도구 모음의 해당 항목이 숨겨집니다. 기본값은 `N`이며, 플랫폼과 원격 기기가 지원하는 항목을 표시합니다. 예를 들어 `hide-toolbar-terminal=Y`로 설정하면 도구 모음에서 터미널이 숨겨집니다. 홈 화면이나 원격 기기 카드에서는 계속 세션을 시작할 수 있습니다.
+제어하는 쪽의 클라이언트에서 옵션을 `Y`로 설정하면 세션 도구 모음의 해당 항목이 숨겨집니다. 각 옵션의 기본값은 `N`입니다. 예를 들어 `hide-toolbar-terminal=Y`만 설정하면 도구 모음에서 터미널이 숨겨집니다. 지원되는 환경에서는 홈 화면이나 원격 기기 카드에서 계속 터미널을 열 수 있습니다.
 
 RustDesk 1.5.4부터 사용 가능합니다.
 

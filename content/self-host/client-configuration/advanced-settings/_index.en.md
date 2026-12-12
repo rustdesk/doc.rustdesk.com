@@ -511,6 +511,16 @@ Controls whether to show a confirm dialog before closing all remote tabs.
 | :------: | :------: | :------: | :------: |
 | N | Y, N | Y | `enable-confirm-closing-tabs=Y` |
 
+### allow-close-other-connections-on-remote-desktop-window-close
+
+Set this local option to `Y` in the native Flutter client on the controlling device. When you manually close the last remote desktop tab or window for a peer, the client also closes file transfers, camera sessions, terminals, TCP tunnels and RDP connections to that peer. Connections to other peers stay open.
+
+Closing one of several desktop views for the same peer or temporarily losing the desktop connection does not trigger this option. [PR #17447](https://github.com/rustdesk/rustdesk/pull/17447)
+
+| Install required | Values | Default | Example |
+| :------: | :------: | :------: | :------: |
+| N | Y, N | N | `allow-close-other-connections-on-remote-desktop-window-close=Y` |
+
 ### enable-abr
 
 Enable adaptive bitrate.
@@ -1355,9 +1365,21 @@ Available since RustDesk 1.5.4
 | :------: | :------: | :------: |
 | Y, N | N | `hide-account-password-login=Y` |
 
+### Outgoing connection menu visibility
+
+Set any of these options to `Y` on the controlling client to hide the corresponding actions in the peer card menu, the menu next to the Remote ID field, the request-approval submenus and the session toolbar, wherever those actions are available. With the default value of `N`, the usual menu and toolbar settings apply.
+
+| Option | Menu entries hidden by `Y` |
+| --- | --- |
+| `hide-view-camera-menu` | View camera |
+| `hide-terminal-menu` | Terminal and Terminal (Run as administrator) |
+| `hide-tcp-tunneling-menu` | TCP tunneling and RDP |
+
+Command-line launches and `rustdesk://` links remain available under the same permissions on the controlled device. [PR #17442](https://github.com/rustdesk/rustdesk/pull/17442)
+
 ### Session toolbar visibility
 
-Set any of these options to `Y` on the controlling client to hide the corresponding session toolbar entry. Each option defaults to `N`, which shows the entry when the platform and peer support it. For example, `hide-toolbar-terminal=Y` hides Terminal in the session toolbar. Users can still launch sessions from the home screen or a peer card.
+Set any of these options to `Y` on the controlling client to hide the corresponding session toolbar entry. Each option defaults to `N`. For example, setting only `hide-toolbar-terminal=Y` hides Terminal in the toolbar and keeps it available from the home screen or a peer card wherever supported.
 
 Available since RustDesk 1.5.4
 

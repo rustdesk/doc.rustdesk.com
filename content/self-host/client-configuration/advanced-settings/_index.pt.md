@@ -501,6 +501,16 @@ Controla se deve mostrar um diálogo de confirmação antes de fechar todas as a
 | :------: | :------: | :------: | :------: |
 | N | Y, N | Y | `enable-confirm-closing-tabs=Y` |
 
+### allow-close-other-connections-on-remote-desktop-window-close
+
+Defina esta opção local como `Y` no cliente Flutter nativo do dispositivo de controle. Ao fechar manualmente a última aba ou janela da área de trabalho remota de um dispositivo, o cliente também encerra as transferências de arquivos, sessões de câmera, terminais, túneis TCP e conexões RDP com esse dispositivo. As conexões com outros dispositivos permanecem abertas.
+
+A opção não é acionada se outra visualização da área de trabalho do mesmo dispositivo continuar aberta ou se a conexão for interrompida temporariamente. [PR #17447](https://github.com/rustdesk/rustdesk/pull/17447)
+
+| Instalação necessária | Valores | Padrão | Exemplo |
+| :------: | :------: | :------: | :------: |
+| N | Y, N | N | `allow-close-other-connections-on-remote-desktop-window-close=Y` |
+
 ### enable-abr
 
 Habilita bitrate adaptativo.
@@ -1336,9 +1346,21 @@ Disponível a partir do RustDesk 1.5.4
 | :------: | :------: | :------: |
 | Y, N | N | `hide-account-password-login=Y` |
 
+### Visibilidade do menu de conexões de saída
+
+No cliente de controle, defina uma opção como `Y` para ocultar a ação correspondente no menu do cartão do dispositivo, no menu ao lado do ID remoto, nos submenus de solicitação de aprovação e na barra de ferramentas da sessão. O valor padrão `N` mantém as configurações habituais dos menus e da barra de ferramentas.
+
+| Opção | Itens ocultos com `Y` |
+| --- | --- |
+| `hide-view-camera-menu` | Visualizar câmera |
+| `hide-terminal-menu` | Terminal e Terminal (Executar como administrador) |
+| `hide-tcp-tunneling-menu` | Tunelamento TCP e RDP |
+
+Você ainda pode iniciar conexões pela linha de comando ou por links `rustdesk://` com as mesmas permissões no dispositivo remoto. [PR #17442](https://github.com/rustdesk/rustdesk/pull/17442)
+
 ### Visibilidade dos itens da barra de ferramentas da sessão
 
-No cliente que controla a sessão, defina uma opção como `Y` para ocultar o item correspondente na barra de ferramentas. O valor padrão é `N`, que exibe o item quando a plataforma e o dispositivo remoto oferecem suporte a ele. Por exemplo, `hide-toolbar-terminal=Y` oculta o terminal na barra de ferramentas. Os usuários ainda podem iniciar sessões pela tela inicial ou pelo cartão do dispositivo remoto.
+No cliente que controla a sessão, defina uma opção como `Y` para ocultar o item correspondente na barra de ferramentas. O valor padrão de cada opção é `N`. Por exemplo, se você definir apenas `hide-toolbar-terminal=Y`, o terminal ficará oculto na barra de ferramentas e continuará disponível na tela inicial ou no cartão do dispositivo nos sistemas compatíveis.
 
 Disponível a partir do RustDesk 1.5.4
 

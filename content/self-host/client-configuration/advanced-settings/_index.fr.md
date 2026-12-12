@@ -501,6 +501,16 @@ Contrôle s'il faut afficher une boîte de dialogue de confirmation avant de fer
 | :------: | :------: | :------: | :------: |
 | N | Y, N | Y | `enable-confirm-closing-tabs=Y` |
 
+### allow-close-other-connections-on-remote-desktop-window-close
+
+Sur l’appareil de contrôle, réglez cette option locale du client Flutter natif sur `Y`. Lorsque vous fermez manuellement le dernier onglet ou la dernière fenêtre de bureau à distance d’un appareil, le client ferme aussi les transferts de fichiers, sessions de caméra, terminaux, tunnels TCP et connexions RDP avec cet appareil. Les connexions aux autres appareils restent ouvertes.
+
+Cette option ne se déclenche pas si une autre vue du bureau du même appareil reste ouverte ou si la connexion au bureau est temporairement interrompue. [PR #17447](https://github.com/rustdesk/rustdesk/pull/17447)
+
+| Installation requise | Valeurs | Défaut | Exemple |
+| :------: | :------: | :------: | :------: |
+| N | Y, N | N | `allow-close-other-connections-on-remote-desktop-window-close=Y` |
+
 ### enable-abr
 
 Active le débit adaptatif.
@@ -1334,9 +1344,21 @@ Disponible depuis RustDesk 1.5.4
 | :------: | :------: | :------: |
 | Y, N | N | `hide-account-password-login=Y` |
 
+### Visibilité des menus de connexion sortante
+
+Sur le client de contrôle, réglez une option sur `Y` pour masquer la commande correspondante dans le menu de la fiche de l’appareil, le menu à côté de l’ID distant, les sous-menus de demande d’approbation et la barre d’outils de session. La valeur par défaut `N` conserve les réglages habituels des menus et de la barre d’outils.
+
+| Option | Entrées masquées avec `Y` |
+| --- | --- |
+| `hide-view-camera-menu` | Afficher la caméra |
+| `hide-terminal-menu` | Terminal et Terminal (Exécuter en tant qu’administrateur) |
+| `hide-tcp-tunneling-menu` | Tunnel TCP et RDP |
+
+Les connexions par ligne de commande ou par lien `rustdesk://` restent possibles avec les mêmes autorisations sur l’appareil distant. [PR #17442](https://github.com/rustdesk/rustdesk/pull/17442)
+
 ### Visibilité des commandes de la barre d’outils de session
 
-Sur le client qui contrôle la session, réglez une option sur `Y` pour masquer la commande correspondante dans la barre d’outils. La valeur par défaut, `N`, affiche la commande si la plateforme et l’appareil distant la prennent en charge. Par exemple, `hide-toolbar-terminal=Y` masque le terminal dans la barre d’outils. Les utilisateurs peuvent toujours lancer une session depuis l’écran d’accueil ou la fiche d’un appareil.
+Sur le client qui contrôle la session, réglez une option sur `Y` pour masquer la commande correspondante dans la barre d’outils. Chaque option vaut `N` par défaut. Par exemple, si vous définissez uniquement `hide-toolbar-terminal=Y`, le terminal disparaît de la barre d’outils. Il reste accessible depuis l’écran d’accueil ou la fiche de l’appareil sur les systèmes compatibles.
 
 Disponible depuis RustDesk 1.5.4
 
