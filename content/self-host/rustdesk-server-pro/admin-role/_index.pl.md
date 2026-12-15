@@ -94,7 +94,7 @@ Są dwa sposoby przypisywania Ról Administratora użytkownikom:
 
 ## Zarządzanie wieloma działami na jednym serwerze
 
-Kilka działów może korzystać z jednej instalacji RustDesk Server Pro. Centralny zespół IT zachowuje pełne uprawnienia administratora i powierza poszczególnym działom bieżące zarządzanie. Poniższy przykład dotyczy wydziałów chemii i fizyki na uczelni.
+W modelu wielodostępnym (multi-tenant) kilka działów korzysta z jednej instalacji RustDesk Server Pro, a każdy z nich samodzielnie zarządza swoimi użytkownikami i urządzeniami. W przykładzie uczelni centralny zespół IT zachowuje pełne uprawnienia administratora. Za pomocą ról o zasięgu grupowym ogranicza uprawnienia administratorów wydziałów chemii i fizyki do grup użytkowników i urządzeń ich własnego wydziału.
 
 ### Konfiguracja dostępu dla wydziałów
 

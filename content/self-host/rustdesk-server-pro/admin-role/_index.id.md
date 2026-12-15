@@ -74,7 +74,7 @@ Seorang pengguna dapat memiliki beberapa Admin Role sekaligus. Hak akses dari se
 
 ## Mengelola beberapa departemen pada satu server
 
-Beberapa departemen dapat menggunakan satu instalasi RustDesk Server Pro. Tim TI pusat tetap memiliki hak administrator penuh dan mendelegasikan pengelolaan sehari-hari kepada setiap departemen. Contoh berikut menggunakan Departemen Kimia dan Departemen Fisika di sebuah universitas.
+Dalam lingkungan multitenan, beberapa departemen berbagi satu instalasi RustDesk Server Pro dan mengelola pengguna serta perangkat masing-masing secara mandiri. Dalam contoh universitas ini, tim TI pusat tetap memiliki hak administrator penuh dan menggunakan peran dengan cakupan grup untuk membatasi wewenang administrator Kimia dan Fisika pada grup pengguna dan perangkat departemen masing-masing.
 
 ### Mengatur akses tiap departemen
 
