@@ -7,14 +7,14 @@ keywords: ["rustdesk server pro windows", "rustdesk pro windows install", "rustd
 
 ## Sollten Sie den Windows-Installationspfad verwenden?
 
-Verwenden Sie diesen Leitfaden nur, wenn Ihr RustDesk-Server-Pro-Host auf Windows bleiben muss. Fur neue Deployments sind Linux oder [Docker](/docs/de/self-host/rustdesk-server-pro/installscript/docker/) weiterhin die bessere Voreinstellung, weil sie sich einfacher automatisieren, aktualisieren und stabil betreiben lassen.
+Verwenden Sie diesen Leitfaden nur, wenn Ihr RustDesk-Server-Pro-Host auf Windows bleiben muss. Für neue Deployments sind Linux oder [Docker](/docs/de/self-host/rustdesk-server-pro/installscript/docker/) weiterhin die bessere Voreinstellung, weil sie sich einfacher automatisieren, aktualisieren und stabil betreiben lassen.
 
 ## Windows-Installation in Kurzform
 
 - Dies ist ein Legacy-Pfad und nicht die bevorzugte Bereitstellungsmethode.
 - Installieren Sie vorab das Microsoft Visual C++ Redistributable.
 - Der alte GUI-Installer wird nicht mehr gepflegt.
-- Fur einen langfristig stabilen Betrieb sollten Sie moglichst auf Linux oder Docker wechseln.
+- Für einen langfristig stabilen Betrieb sollten Sie möglichst auf Linux oder Docker wechseln.
 - Wenn Sie bei Windows bleiben, planen Sie Dienstbetrieb und Web-Konsole-Proxy im Voraus.
 
 {{% notice note %}}

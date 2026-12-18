@@ -9,9 +9,9 @@ Schauen Sie sich [build.py](https://github.com/rustdesk/rustdesk/blob/master/bui
 
 ## Was umfasst der Build-Bereich?
 
-Der Build-Bereich deckt die Desktop-Build-Umgebung fur Linux, Windows und macOS ab. Wahlen Sie den passenden Leitfaden fur Ihre Plattform, um Abhangigkeiten, `vcpkg`, das Rust-Toolchain-Setup und die abschliessenden Build- oder Paketierungsschritte vorzubereiten.
+Der Build-Bereich deckt die Desktop-Build-Umgebung für Linux, Windows und macOS ab. Wählen Sie den passenden Leitfaden für Ihre Plattform, um Abhängigkeiten, `vcpkg`, das Rust-Toolchain-Setup und die abschließenden Build- oder Paketierungsschritte vorzubereiten.
 
-## Welchen Build-Leitfaden sollten Sie wahlen?
+## Welchen Build-Leitfaden sollten Sie wählen?
 
 | Plattform | Leitfaden |
 | --- | --- |

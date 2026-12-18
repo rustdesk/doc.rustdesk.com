@@ -7,15 +7,15 @@ keywords: ["rustdesk server pro install.sh", "rustdesk pro linux install", "rust
 
 ## Wann sollten Sie install.sh verwenden?
 
-Verwenden Sie `install.sh`, wenn Sie RustDesk Server Pro schnell auf einem Linux-Host mit `systemd` bereitstellen wollen. Es eignet sich fur eine direkte, skriptgesteuerte Einzelserver-Installation, bei der das Skript Abhangigkeiten installiert, Binaries ablegt, Dienste anlegt und optional HTTPS fur die Web-Konsole vorbereitet.
+Verwenden Sie `install.sh`, wenn Sie RustDesk Server Pro schnell auf einem Linux-Host mit `systemd` bereitstellen wollen. Es eignet sich für eine direkte, skriptgesteuerte Einzelserver-Installation, bei der das Skript Abhängigkeiten installiert, Binaries ablegt, Dienste anlegt und optional HTTPS für die Web-Konsole vorbereitet.
 
 ## install.sh in Kurzform
 
-- Geeignet fur eine einfache Linux-Bereitstellung.
+- Geeignet für eine einfache Linux-Bereitstellung.
 - Wenn Sie Upgrades, Rollbacks und Container-Betrieb leichter handhaben wollen, nutzen Sie [Docker](/docs/de/self-host/rustdesk-server-pro/installscript/docker/).
 - Halten Sie vor dem Start Ihre Pro-Lizenz bereit.
 - Bei einer Domain kann das Skript auch `nginx` und `certbot` konfigurieren.
-- Fur Upgrades nach der Erstinstallation verwenden Sie `update.sh`.
+- Für Upgrades nach der Erstinstallation verwenden Sie `update.sh`.
 
 {{% notice note %}}
 Vergessen Sie nicht, Ihre Lizenz unter [https://rustdesk.com/pricing/](https://rustdesk.com/pricing/) zu erwerben, auf der Seite [Lizenz](https://rustdesk.com/docs/de/self-host/rustdesk-server-pro/license/) finden Sie weitere Informationen.
