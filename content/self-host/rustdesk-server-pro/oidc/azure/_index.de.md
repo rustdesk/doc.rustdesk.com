@@ -7,22 +7,22 @@ keywords: ["rustdesk azure oidc", "rustdesk entra id", "rustdesk azure sso", "ru
 
 ## Was macht das Azure-OIDC-Setup?
 
-Mit dieser Konfiguration melden sich Benutzer uber Microsoft Entra ID per OpenID Connect bei RustDesk Server Pro an. Praktisch bedeutet das: Sie registrieren RustDesk als Anwendung in Azure, tragen die Client-Zugangsdaten in RustDesk Pro ein und verweisen RustDesk Pro auf die Issuer-URL Ihres Entra-Tenants.
+Mit dieser Konfiguration melden sich Benutzer über Microsoft Entra ID per OpenID Connect bei RustDesk Server Pro an. Praktisch bedeutet das: Sie registrieren RustDesk als Anwendung in Azure, tragen die Client-Zugangsdaten in RustDesk Pro ein und verweisen RustDesk Pro auf die Issuer-URL Ihres Entra-Tenants.
 
 ## Azure-OIDC-Checkliste
 
-- Offnen Sie die RustDesk-Pro-Web-Konsole uber den finalen Callback-Ursprung.
+- Öffnen Sie die RustDesk-Pro-Web-Konsole über den finalen Callback-Ursprung.
 - Erstellen Sie eine App-Registrierung in Microsoft Entra ID.
-- Ubertragen Sie die Azure-`Client ID` nach RustDesk Pro.
+- Übertragen Sie die Azure-`Client ID` nach RustDesk Pro.
 - Erstellen Sie ein Client-Secret und speichern Sie den Secret-Wert sofort.
 - Erzeugen Sie die Issuer-URL mit der `Directory (tenant) ID`.
 
-## Welche Azure-Werte gehoren in RustDesk Pro?
+## Welche Azure-Werte gehören in RustDesk Pro?
 
 | RustDesk-Pro-Feld | Azure-Quelle |
 | --- | --- |
 | Callback URL | Aus der OIDC-Einstellungsseite von RustDesk Pro kopieren |
-| Client ID | `Application (client) ID` in der Azure-App-Ubersicht |
+| Client ID | `Application (client) ID` in der Azure-App-Übersicht |
 | Client secret | Secret-`Value` aus `Certificates & secrets` |
 | Issuer | `https://login.microsoftonline.com/<Directory (tenant) ID>/v2.0` |
 

@@ -7,16 +7,16 @@ keywords: ["build rustdesk windows", "rustdesk windows build", "rustdesk vcpkg w
 
 ## Was brauchen Sie vor dem Build unter Windows?
 
-Fur einen RustDesk-Build unter Windows brauchen Sie die Visual-Studio-C++-Toolchain, Rust, `vcpkg`, `sciter.dll` und LLVM mit korrekt gesetztem `LIBCLANG_PATH`. Fuhren Sie die Shell-Befehle in Git Bash aus, damit Syntax und Umgebungsvariablen wie dokumentiert funktionieren.
+Für einen RustDesk-Build unter Windows brauchen Sie die Visual-Studio-C++-Toolchain, Rust, `vcpkg`, `sciter.dll` und LLVM mit korrekt gesetztem `LIBCLANG_PATH`. Führen Sie die Shell-Befehle in Git Bash aus, damit Syntax und Umgebungsvariablen wie dokumentiert funktionieren.
 
 ## Windows-Build-Checkliste
 
 - Installieren Sie Visual Studio mit C++-Workload.
-- Installieren Sie Rust uber `rustup-init.exe`.
+- Installieren Sie Rust über `rustup-init.exe`.
 - Klonen und initialisieren Sie `vcpkg` und setzen Sie `VCPKG_ROOT`.
-- Laden Sie `sciter.dll` fur die Desktop-Oberflache herunter.
+- Laden Sie `sciter.dll` für die Desktop-Oberfläche herunter.
 - Installieren Sie LLVM und setzen Sie `LIBCLANG_PATH` auf das `bin`-Verzeichnis.
-- Klonen Sie RustDesk und fuhren Sie die Standard-Build-Schritte in Git Bash aus.
+- Klonen Sie RustDesk und führen Sie die Standard-Build-Schritte in Git Bash aus.
 
 {{% notice note %}}
 Die Kommandos in der Befehlszeile müssen in Git Bash und nicht in der Eingabeaufforderung ausgeführt werden, da sonst Syntaxfehler auftreten.

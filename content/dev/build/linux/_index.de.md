@@ -7,16 +7,16 @@ keywords: ["build rustdesk linux", "rustdesk linux build", "rustdesk vcpkg linux
 
 ## Was brauchen Sie vor dem Build unter Linux?
 
-Fur einen RustDesk-Build unter Linux brauchen Sie die Entwicklungsabhangigkeiten Ihrer Distribution, ein funktionierendes `vcpkg`, Rust uber `rustup` und die Sciter-Bibliothek im Ausgabeverzeichnis, bevor Sie `cargo` ausfuhren.
+Für einen RustDesk-Build unter Linux brauchen Sie die Entwicklungsabhängigkeiten Ihrer Distribution, ein funktionierendes `vcpkg`, Rust über `rustup` und die Sciter-Bibliothek im Ausgabeverzeichnis, bevor Sie `cargo` ausführen.
 
 ## Linux-Build-Checkliste
 
-- Installieren Sie Compiler und Desktop-Abhangigkeiten fur Ihre Distribution.
+- Installieren Sie Compiler und Desktop-Abhängigkeiten für Ihre Distribution.
 - Klonen und initialisieren Sie `vcpkg` und exportieren Sie `VCPKG_ROOT`.
-- Installieren Sie Rust uber `rustup` und laden Sie die cargo-Umgebung.
+- Installieren Sie Rust über `rustup` und laden Sie die cargo-Umgebung.
 - Klonen Sie das RustDesk-Repository mit Submodulen.
 - Laden Sie `libsciter-gtk.so` nach `target/debug` herunter.
-- Fuhren Sie `cargo run` im Projektstamm aus.
+- Führen Sie `cargo run` im Projektstamm aus.
 
 ## Auf Linux erstellen
 

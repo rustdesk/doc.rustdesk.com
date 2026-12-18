@@ -7,7 +7,7 @@ keywords: ["rustdesk videos", "rustdesk tutorial", "rustdesk installation video"
 
 ## Mit welchem Video sollten Sie beginnen?
 
-Wenn Sie RustDesk evaluieren oder ein grundlegendes Self-Hosting aufsetzen, beginnen Sie mit den OSS-Installations- oder Benutzerleitfaden-Videos. Fur laufende RustDesk Server Pro-Anleitungen und Produktupdates nutzen Sie den RustDesk-YouTube-Kanal.
+Wenn Sie RustDesk evaluieren oder ein grundlegendes Self-Hosting aufsetzen, beginnen Sie mit den OSS-Installations- oder Benutzerleitfaden-Videos. Für laufende RustDesk Server Pro-Anleitungen und Produktupdates nutzen Sie den RustDesk-YouTube-Kanal.
 
 ## OSS
 [NetworkChuck: Ihr Remote Desktop ist SCHRECKLICH!! Probieren Sie stattdessen das hier (KOSTENLOS + Open Source)

@@ -18,7 +18,7 @@ keywords: ["rustdesk linux", "rustdesk ubuntu", "rustdesk fedora", "rustdesk arc
 
 ## Linux-Kurzantworten
 
-- Verwenden Sie nach Moglichkeit das native Paket Ihrer Distribution.
+- Verwenden Sie nach Möglichkeit das native Paket Ihrer Distribution.
 - Wayland-Unterstützung ist seit RustDesk `1.2.0` experimentell. KDE Plasma 6.8 sowie GNOME 50 und neuer bieten keine X11-Sitzung mehr an, dort ist Wayland die einzige Option.
 - Für unbeaufsichtigten Zugriff und den Anmeldebildschirm unter Wayland kann RustDesk ab `1.5.4`, installiert aus dem nativen Paket mit laufendem Dienst, den Bildschirm per DRM aufnehmen (Einstellungen → Allgemein → **DRM-Bildschirmaufnahme verwenden**); andernfalls verwenden Sie X11, wo Ihr Desktop es noch anbietet.
 - Wenn SELinux erzwingend aktiv ist und `avc: denied` erscheint, folgen Sie der RustDesk-SELinux-Anleitung.

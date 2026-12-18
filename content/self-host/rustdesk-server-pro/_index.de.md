@@ -10,9 +10,9 @@ RustDesk Server Pro hat mehr Funktionen im Vergleich zur Open-Source-Version.
 
 ## RustDesk Server Pro in Kurzform
 
-- Wahlen Sie Pro, wenn Sie zentrale Verwaltung, Identitatsintegration oder Richtliniensteuerung brauchen.
-- Fur den schnellsten Start beginnen Sie mit [Docker](/docs/de/self-host/rustdesk-server-pro/installscript/docker/).
-- Fur eine skriptgesteuerte Linux-Bereitstellung mit `systemd` nutzen Sie [install.sh](/docs/de/self-host/rustdesk-server-pro/installscript/script/).
+- Wählen Sie Pro, wenn Sie zentrale Verwaltung, Identitätsintegration oder Richtliniensteuerung brauchen.
+- Für den schnellsten Start beginnen Sie mit [Docker](/docs/de/self-host/rustdesk-server-pro/installscript/docker/).
+- Für eine skriptgesteuerte Linux-Bereitstellung mit `systemd` nutzen Sie [install.sh](/docs/de/self-host/rustdesk-server-pro/installscript/script/).
 - Der [Windows-Installationspfad](/docs/de/self-host/rustdesk-server-pro/installscript/windows/) sollte als Legacy gelten.
 - Planen Sie direkt nach dem Start HTTPS, Lizenzierung und Client-Konfiguration ein.
 

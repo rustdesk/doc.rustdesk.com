@@ -9,13 +9,13 @@ Nach dem DSM 7.2-Update hat Synology sein "Docker"-Paket in "Container Manager" 
 
 ## Wann sollten Sie den DSM-7.2-Leitfaden verwenden?
 
-Verwenden Sie diesen Leitfaden, wenn Ihr Synology-NAS DSM 7.2 ausfuhrt und Sie RustDesk Server uber Container Manager bereitstellen wollen. Das ist der aktuelle Synology-Pfad und leichter zu warten als der alte DSM-6-Docker-Ablauf.
+Verwenden Sie diesen Leitfaden, wenn Ihr Synology-NAS DSM 7.2 ausführt und Sie RustDesk Server über Container Manager bereitstellen wollen. Das ist der aktuelle Synology-Pfad und leichter zu warten als der alte DSM-6-Docker-Ablauf.
 
 ## DSM-7.2-Bereitstellungs-Checkliste
 
-- Stellen Sie sicher, dass Ihr NAS-Modell Container Manager unterstutzt.
-- Installieren Sie `Container Manager` uber das Package Center.
-- Erstellen Sie einen persistenten freigegebenen Ordner fur RustDesk-Daten.
+- Stellen Sie sicher, dass Ihr NAS-Modell Container Manager unterstützt.
+- Installieren Sie `Container Manager` über das Package Center.
+- Erstellen Sie einen persistenten freigegebenen Ordner für RustDesk-Daten.
 - Stellen Sie `hbbs` und `hbbr` gemeinsam in einem Compose-Projekt bereit.
 - Holen Sie `id_ed25519.pub` ab und konfigurieren Sie Ihre Clients.
 - Leiten Sie die erforderlichen Ports am Router weiter.
