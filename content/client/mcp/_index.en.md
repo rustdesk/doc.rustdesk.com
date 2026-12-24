@@ -91,6 +91,7 @@ Screenshots and input work only while the agent is in control. The agent does no
 - The agent connects only by RustDesk ID, through a server with a key, so that the remote computer is verified and the connection is end-to-end encrypted. Direct IP connections and self-hosted servers without a key are refused.
 - What is on the remote screen reaches the AI service your client uses. Close what it should not see.
 - Clipboard sync between the two computers continues while the agent is in control.
+- All MCP clients you run talk to the same RustDesk, so they share its sessions and the control you gave.
 
 ## Troubleshooting
 
@@ -102,5 +103,6 @@ Screenshots and input work only while the agent is in control. The agent does no
 | The agent cannot type or click | Turn **View mode** off, and allow keyboard and mouse on the remote computer |
 | Text does not appear in the remote application | Ask the agent to use `type_text` instead of `paste_text`, or the other way round |
 | On Windows, an MCP client running as administrator cannot reach RustDesk | Run the MCP client without administrator rights |
+| The agent cannot take a screenshot of another monitor | Select that monitor in the session window |
 
 The portable Windows executable, AppImage and Flatpak cannot be used as the command. Install RustDesk from the `.exe` or `.msi` installer, or from the native Linux package.

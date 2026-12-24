@@ -91,6 +91,7 @@ Capturile de ecran și introducerea de date funcționează doar cât timp agentu
 - Agentul se conectează doar după ID-ul RustDesk, printr-un server cu cheie, astfel încât computerul la distanță să fie verificat, iar conexiunea să fie criptată de la un capăt la altul. Conexiunile IP directe și serverele proprii fără cheie sunt refuzate.
 - Ce se află pe ecranul la distanță ajunge la serviciul AI folosit de clientul tău. Închide ce nu ar trebui să vadă.
 - Sincronizarea clipboardului între cele două computere continuă cât timp agentul deține controlul.
+- Toți clienții MCP pe care îi rulezi comunică cu același RustDesk, așa că împart sesiunile lui și controlul pe care l-ai acordat.
 
 ## Depanare
 
@@ -102,5 +103,6 @@ Capturile de ecran și introducerea de date funcționează doar cât timp agentu
 | Agentul nu poate tasta sau face clic | Dezactivează **Mod vizualizare** și permite tastatura și mouse-ul pe computerul la distanță |
 | Textul nu apare în aplicația la distanță | Cere-i agentului să folosească `type_text` în loc de `paste_text` sau invers |
 | Pe Windows, un client MCP rulat ca administrator nu poate ajunge la RustDesk | Rulează clientul MCP fără drepturi de administrator |
+| Agentul nu poate captura un alt monitor | Selectează acel monitor în fereastra sesiunii |
 
 Executabilul portabil pentru Windows, AppImage și Flatpak nu pot fi folosite drept comandă. Instalează RustDesk cu programul de instalare `.exe` sau `.msi` ori din pachetul nativ pentru Linux.

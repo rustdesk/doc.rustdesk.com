@@ -91,6 +91,7 @@ Bildschirmfotos und Eingaben sind nur möglich, solange der Agent steuert. Ihre 
 - Der Agent verbindet sich nur per RustDesk-ID über einen Server mit Schlüssel, damit der entfernte Computer verifiziert und die Verbindung Ende-zu-Ende verschlüsselt ist. Direkte IP-Verbindungen und selbst gehostete Server ohne Schlüssel werden abgelehnt.
 - Was auf dem entfernten Bildschirm zu sehen ist, gelangt zum KI-Dienst Ihres Clients. Schließen Sie, was er nicht sehen soll.
 - Die Synchronisierung der Zwischenablage zwischen beiden Computern läuft weiter, während der Agent steuert.
+- Alle MCP-Clients, die Sie ausführen, sprechen mit demselben RustDesk und teilen sich daher dessen Sitzungen und die Steuerung, die Sie übergeben haben.
 
 ## Fehlerbehebung
 
@@ -102,5 +103,6 @@ Bildschirmfotos und Eingaben sind nur möglich, solange der Agent steuert. Ihre 
 | Der Agent kann nicht tippen oder klicken | **Ansichtsmodus** ausschalten und auf dem entfernten Computer Tastatur und Maus erlauben |
 | Text erscheint nicht in der entfernten Anwendung | Den Agenten bitten, `type_text` statt `paste_text` zu verwenden oder umgekehrt |
 | Unter Windows erreicht ein als Administrator ausgeführter MCP-Client RustDesk nicht | Den MCP-Client ohne Administratorrechte ausführen |
+| Der Agent kann kein Bildschirmfoto eines anderen Monitors aufnehmen | Diesen Monitor im Sitzungsfenster auswählen |
 
 Die portable Windows-Datei, AppImage und Flatpak können nicht als Befehl verwendet werden. Installieren Sie RustDesk mit dem `.exe`- oder `.msi`-Installationsprogramm oder aus dem nativen Linux-Paket.

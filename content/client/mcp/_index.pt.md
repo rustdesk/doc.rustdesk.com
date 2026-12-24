@@ -91,6 +91,7 @@ Capturas de tela e entradas só funcionam enquanto o agente está no controle. E
 - O agente se conecta somente pelo ID do RustDesk, por meio de um servidor com chave, para que o computador remoto seja verificado e a conexão tenha criptografia de ponta a ponta. Conexões diretas por IP e servidores auto-hospedados sem chave são recusados.
 - O que aparece na tela remota chega ao serviço de IA usado pelo seu cliente. Feche o que ele não deve ver.
 - A sincronização da área de transferência entre os dois computadores continua enquanto o agente está no controle.
+- Todos os clientes MCP que você executa se comunicam com o mesmo RustDesk, portanto compartilham as sessões dele e o controle que você concedeu.
 
 ## Solução de problemas
 
@@ -102,5 +103,6 @@ Capturas de tela e entradas só funcionam enquanto o agente está no controle. E
 | O agente não consegue digitar nem clicar | Desative o **Modo de visualização** e permita teclado e mouse no computador remoto |
 | O texto não aparece no aplicativo remoto | Peça ao agente para usar `type_text` em vez de `paste_text`, ou o contrário |
 | No Windows, um cliente MCP executado como administrador não consegue acessar o RustDesk | Execute o cliente MCP sem direitos de administrador |
+| O agente não consegue capturar outro monitor | Selecione esse monitor na janela da sessão |
 
 O executável portátil do Windows, o AppImage e o Flatpak não podem ser usados como comando. Instale o RustDesk com o instalador `.exe` ou `.msi`, ou com o pacote nativo do Linux.

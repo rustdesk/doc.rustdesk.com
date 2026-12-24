@@ -91,6 +91,7 @@ Schermate e input funzionano solo mentre l'agente ha il controllo. L'agente non 
 - L'agente si connette solo tramite ID RustDesk, attraverso un server con chiave, così il computer remoto è verificato e la connessione è crittografata end-to-end. Le connessioni IP dirette e i server self-hosted senza chiave vengono rifiutati.
 - Ciò che appare sullo schermo remoto arriva al servizio di IA usato dal tuo client. Chiudi ciò che non deve vedere.
 - La sincronizzazione degli appunti tra i due computer continua mentre l'agente ha il controllo.
+- Tutti i client MCP che esegui comunicano con lo stesso RustDesk, quindi ne condividono le sessioni e il controllo che hai concesso.
 
 ## Risoluzione dei problemi
 
@@ -102,5 +103,6 @@ Schermate e input funzionano solo mentre l'agente ha il controllo. L'agente non 
 | L'agente non riesce a digitare o a fare clic | Disattiva **Modalità visualizzazione** e consenti tastiera e mouse sul computer remoto |
 | Il testo non compare nell'applicazione remota | Chiedi all'agente di usare `type_text` invece di `paste_text`, o viceversa |
 | In Windows un client MCP eseguito come amministratore non riesce a raggiungere RustDesk | Esegui il client MCP senza diritti di amministratore |
+| L'agente non riesce a catturare un altro monitor | Seleziona quel monitor nella finestra della sessione |
 
 L'eseguibile portatile di Windows, AppImage e Flatpak non possono essere usati come comando. Installa RustDesk con il programma di installazione `.exe` o `.msi`, oppure con il pacchetto Linux nativo.

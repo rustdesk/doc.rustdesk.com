@@ -91,6 +91,7 @@ Zrzuty ekranu i wprowadzanie danych działają tylko wtedy, gdy agent ma kontrol
 - Agent łączy się wyłącznie przez ID RustDesk, za pośrednictwem serwera z kluczem, dzięki czemu zdalny komputer jest zweryfikowany, a połączenie szyfrowane end-to-end. Bezpośrednie połączenia IP i własne serwery bez klucza są odrzucane.
 - Zawartość zdalnego ekranu trafia do usługi AI używanej przez Twojego klienta. Zamknij to, czego nie powinna widzieć.
 - Synchronizacja schowka między komputerami działa nadal, gdy agent ma kontrolę.
+- Wszystkie uruchomione przez Ciebie klienty MCP komunikują się z tym samym RustDesk, więc współdzielą jego sesje i przekazaną przez Ciebie kontrolę.
 
 ## Rozwiązywanie problemów
 
@@ -102,5 +103,6 @@ Zrzuty ekranu i wprowadzanie danych działają tylko wtedy, gdy agent ma kontrol
 | Agent nie może pisać ani klikać | Wyłącz opcję **Tylko podgląd** i zezwól na klawiaturę i mysz na zdalnym komputerze |
 | Tekst nie pojawia się w zdalnej aplikacji | Poproś agenta, aby użył `type_text` zamiast `paste_text` lub odwrotnie |
 | W systemie Windows klient MCP uruchomiony jako administrator nie może połączyć się z RustDesk | Uruchom klienta MCP bez uprawnień administratora |
+| Agent nie może wykonać zrzutu ekranu innego monitora | Wybierz ten monitor w oknie sesji |
 
 Przenośnego pliku wykonywalnego dla Windows, AppImage ani Flatpak nie można użyć jako polecenia. Zainstaluj RustDesk instalatorem `.exe` lub `.msi` albo z natywnego pakietu dla systemu Linux.

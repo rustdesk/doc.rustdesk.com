@@ -91,6 +91,7 @@ Tangkapan layar dan masukan hanya berfungsi selama agen memegang kendali. Agen t
 - Agen hanya terhubung dengan ID RustDesk, melalui server yang memiliki kunci, sehingga komputer jarak jauh terverifikasi dan koneksi terenkripsi ujung ke ujung. Koneksi IP langsung dan server mandiri tanpa kunci ditolak.
 - Isi layar jarak jauh sampai ke layanan AI yang dipakai klien Anda. Tutup hal yang tidak boleh dilihatnya.
 - Sinkronisasi papan klip antara kedua komputer tetap berjalan selama agen memegang kendali.
+- Semua klien MCP yang Anda jalankan berkomunikasi dengan RustDesk yang sama, sehingga berbagi sesi dan kendali yang Anda berikan.
 
 ## Pemecahan masalah
 
@@ -102,5 +103,6 @@ Tangkapan layar dan masukan hanya berfungsi selama agen memegang kendali. Agen t
 | Agen tidak dapat mengetik atau mengeklik | Nonaktifkan **Mode Tampilan** dan izinkan papan ketik serta tetikus di komputer jarak jauh |
 | Teks tidak muncul di aplikasi jarak jauh | Minta agen memakai `type_text` sebagai ganti `paste_text`, atau sebaliknya |
 | Di Windows, klien MCP yang dijalankan sebagai administrator tidak dapat menjangkau RustDesk | Jalankan klien MCP tanpa hak administrator |
+| Agen tidak dapat menangkap layar monitor lain | Pilih monitor itu di jendela sesi |
 
 Berkas portabel Windows, AppImage, dan Flatpak tidak dapat dipakai sebagai perintah. Pasang RustDesk dengan pemasang `.exe` atau `.msi`, atau dari paket asli Linux.

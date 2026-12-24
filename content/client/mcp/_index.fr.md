@@ -91,6 +91,7 @@ Les captures d'écran et les saisies ne fonctionnent que lorsque l'agent a le co
 - L'agent se connecte uniquement par ID RustDesk, via un serveur doté d'une clé, afin que l'ordinateur distant soit vérifié et la connexion chiffrée de bout en bout. Les connexions IP directes et les serveurs auto-hébergés sans clé sont refusés.
 - Ce qui s'affiche sur l'écran distant est transmis au service d'IA utilisé par votre client. Fermez ce qu'il ne doit pas voir.
 - La synchronisation du presse-papiers entre les deux ordinateurs se poursuit pendant que l'agent a le contrôle.
+- Tous les clients MCP que vous exécutez communiquent avec le même RustDesk : ils partagent donc ses sessions et le contrôle que vous avez accordé.
 
 ## Dépannage
 
@@ -102,5 +103,6 @@ Les captures d'écran et les saisies ne fonctionnent que lorsque l'agent a le co
 | L'agent ne peut ni saisir ni cliquer | Désactivez **Mode vue** et autorisez le clavier et la souris sur l'ordinateur distant |
 | Le texte n'apparaît pas dans l'application distante | Demandez à l'agent d'utiliser `type_text` au lieu de `paste_text`, ou l'inverse |
 | Sous Windows, un client MCP exécuté en tant qu'administrateur ne peut pas joindre RustDesk | Exécutez le client MCP sans droits d'administrateur |
+| L'agent ne peut pas capturer un autre moniteur | Sélectionnez ce moniteur dans la fenêtre de la session |
 
 L'exécutable portable Windows, AppImage et Flatpak ne peuvent pas servir de commande. Installez RustDesk avec le programme d'installation `.exe` ou `.msi`, ou avec le paquet Linux natif.
