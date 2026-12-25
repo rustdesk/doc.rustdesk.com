@@ -266,6 +266,21 @@ Direct IP access port.
 | :------: | :------: | :------: | :------: |
 | N |  | 21118 | `direct-access-port=21118` |
 
+### ip-blacklist
+
+The controlled client rejects incoming connections from listed IP addresses and subnets, even if `whitelist` allows them.
+
+To enforce `ip-blacklist` from a Server Pro strategy, the controlled client must include [PR #17759](https://github.com/rustdesk/rustdesk/pull/17759). Older clients ignore the rule without warning.
+
+**Location**
+
+1. **Desktop** Settings → Security → Security → Use IP blacklisting
+2. **Mobile** Settings → Share screen → Use IP blacklisting
+
+| Install required | Values | Default | Example |
+| :------: | :------: | :------: | :------: |
+| N | Comma-separated IPv4/IPv6 addresses or CIDR ranges | Empty or `,` (off) | `ip-blacklist=192.0.2.7,203.0.113.0/24,2001:db8::/64` |
+
 ### whitelist
 
 Use IP Whitelisting.

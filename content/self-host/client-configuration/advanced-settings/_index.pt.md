@@ -256,6 +256,21 @@ Porta de acesso direto por IP.
 | :------: | :------: | :------: | :------: |
 | N |  | 21118 | `direct-access-port=21118` |
 
+### ip-blacklist
+
+O cliente controlado bloqueia conexões de entrada quando o IP de origem corresponde a uma entrada na lista de bloqueio, mesmo que `whitelist` permita esse IP.
+
+Para aplicar `ip-blacklist` por meio de uma estratégia do Server Pro, o cliente controlado precisa incluir as alterações do [PR #17759](https://github.com/rustdesk/rustdesk/pull/17759). Clientes mais antigos ignoram a regra sem aviso.
+
+**Localização**
+
+1. **Desktop** Configurações → Segurança → Segurança → Utilizar a lista de bloqueio de IP
+2. **Móvel** Configurações → Compartilhar Tela → Utilizar a lista de bloqueio de IP
+
+| Instalação necessária | Valores | Padrão | Exemplo |
+| :------: | :------: | :------: | :------: |
+| N | Endereços IPv4/IPv6 ou intervalos CIDR separados por vírgulas | Vazio ou `,` (desativado) | `ip-blacklist=192.0.2.7,203.0.113.0/24,2001:db8::/64` |
+
 ### whitelist
 
 Usar lista branca de IP.

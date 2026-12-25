@@ -256,6 +256,21 @@ Port für direkten IP-Zugriff.
 | :------: | :------: | :------: | :------: |
 | N |  | 21118 | `direct-access-port=21118` |
 
+### ip-blacklist
+
+Der gesteuerte Client blockiert eingehende Verbindungen, deren Quell-IP auf der Sperrliste steht, selbst wenn `whitelist` sie zulässt.
+
+Damit eine Server-Pro-Strategie mit `ip-blacklist` greift, muss der gesteuerte Client die Änderungen aus [PR #17759](https://github.com/rustdesk/rustdesk/pull/17759) enthalten. Ältere Clients ignorieren die Regel ohne Warnung.
+
+**Ort**
+
+1. **Desktop** Einstellungen → Sicherheit → Sicherheit → IP-Sperrliste verwenden
+2. **Mobil** Einstellungen → Bildschirm freigeben → IP-Sperrliste verwenden
+
+| Installation erforderlich | Werte | Standard | Beispiel |
+| :------: | :------: | :------: | :------: |
+| N | IPv4-/IPv6-Adressen oder CIDR-Netze, durch Kommas getrennt | Leer oder `,` (aus) | `ip-blacklist=192.0.2.7,203.0.113.0/24,2001:db8::/64` |
+
 ### whitelist
 
 IP-Whitelist verwenden.

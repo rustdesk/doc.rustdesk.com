@@ -266,6 +266,21 @@ Nomor port yang digunakan untuk akses langsung via IP.
 | :------: | :------: | :------: | :------: |
 | N |  | 21118 | `direct-access-port=21118` |
 
+### ip-blacklist
+
+Klien yang dikendalikan memblokir koneksi masuk jika IP sumber cocok dengan entri dalam daftar blokir, meskipun `whitelist` mengizinkannya.
+
+Untuk menerapkan `ip-blacklist` melalui strategi Server Pro, klien yang dikendalikan harus menyertakan perubahan dari [PR #17759](https://github.com/rustdesk/rustdesk/pull/17759). Klien lama mengabaikan aturan ini tanpa peringatan.
+
+**Lokasi**
+
+1. **Desktop** Pengaturan → Keamanan → Keamanan → Gunakan daftar IP yang diblokir
+2. **Mobile** Pengaturan → Bagikan Layar → Gunakan daftar IP yang diblokir
+
+| Perlu Instalasi | Nilai | Default | Contoh |
+| :------: | :------: | :------: | :------: |
+| N | Alamat IPv4/IPv6 atau rentang CIDR, dipisahkan dengan koma | Kosong atau `,` (nonaktif) | `ip-blacklist=192.0.2.7,203.0.113.0/24,2001:db8::/64` |
+
 ### whitelist
 
 Mengaktifkan daftar putih (whitelist) alamat IP yang diizinkan terhubung.

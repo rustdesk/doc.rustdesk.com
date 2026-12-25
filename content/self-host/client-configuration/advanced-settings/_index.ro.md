@@ -257,6 +257,21 @@ Portul pentru acces direct prin IP.
 | :------: | :------: | :------: | :------: |
 | N |  | 21118 | `direct-access-port=21118` |
 
+### ip-blacklist
+
+Clientul controlat blochează conexiunile primite dacă adresa IP sursă corespunde unei intrări din lista de blocare, chiar dacă `whitelist` o permite.
+
+Pentru a aplica `ip-blacklist` printr-o strategie Server Pro, clientul controlat trebuie să includă modificările din [PR #17759](https://github.com/rustdesk/rustdesk/pull/17759). Clienții mai vechi ignoră regula fără avertisment.
+
+**Locație**
+
+1. **Desktop** Setări → Securitate → Securitate → Folosește lista de adrese IP blocate
+2. **Mobile** Setări → Partajează ecran → Folosește lista de adrese IP blocate
+
+| Necesită instalare | Valori | Implicit | Exemplu |
+| :------: | :------: | :------: | :------: |
+| N | Adrese IPv4/IPv6 sau intervale CIDR separate prin virgule | Gol sau `,` (dezactivat) | `ip-blacklist=192.0.2.7,203.0.113.0/24,2001:db8::/64` |
+
 ### whitelist
 
 Folosește whitelist pentru IP-uri.
