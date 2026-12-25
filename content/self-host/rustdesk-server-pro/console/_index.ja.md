@@ -668,7 +668,7 @@ Windowsのコマンドラインはデフォルトでは出力を表示しませ�
 
 ##### 接続中のセッションを切断する
 
-`./audits.py -h` の出力に `disconnect` コマンドが表示され、Server Pro が `POST /api/audits/disconnect` に対応していることを確認してください。管理者の API トークンの **監査ログ権限** を **Read and write**（`audits: rw`）に設定してください。
+`POST /api/audits/disconnect` を使用するには RustDesk Server Pro 1.8.9 以降が必要です。`./audits.py -h` の出力に `disconnect` コマンドが表示されることを確認してください。管理者の API トークンの **監査ログ権限** を **Read and write**（`audits: rw`）に設定してください。
 
 `view-conn` の出力から切断する接続を探し、`"running": true` と表示されていることを確認します。そのレコードの `guid` を `--audit-guid`（別名 `--guid`）に指定します。
 

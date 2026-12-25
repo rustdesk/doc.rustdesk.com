@@ -65,7 +65,7 @@ After the connection is disconnected from the web console, the controlling side 
 
 ![Disconnected by console message](/docs/en/self-host/rustdesk-server-pro/audit-logs/images/disconnected-by-console.png)
 
-Administrators with an API token that has read and write access to audit logs can also use [`audits.py disconnect`](/docs/en/self-host/rustdesk-server-pro/console/#disconnect-an-active-connection) to end an active connection.
+On RustDesk Server Pro 1.8.9 or later, administrators with an API token that has read and write access to audit logs can also use [`audits.py disconnect`](/docs/en/self-host/rustdesk-server-pro/console/#disconnect-an-active-connection) to end an active connection.
 
 ## File-transfer logs
 

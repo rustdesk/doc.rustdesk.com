@@ -65,7 +65,7 @@ Setelah koneksi diputus dari web console, sisi pengendali melihat pesan bahwa ko
 
 ![Pesan pemutusan sesi oleh konsol](/docs/en/self-host/rustdesk-server-pro/audit-logs/images/disconnected-by-console.png)
 
-Administrator juga dapat memutus koneksi aktif dengan [`audits.py disconnect`](/docs/id/self-host/rustdesk-server-pro/console/#memutus-koneksi-aktif) jika token API memiliki izin baca dan tulis untuk log audit.
+Mulai RustDesk Server Pro 1.8.9, administrator juga dapat memutus koneksi aktif dengan [`audits.py disconnect`](/docs/id/self-host/rustdesk-server-pro/console/#memutus-koneksi-aktif) jika token API memiliki izin baca dan tulis untuk log audit.
 
 ## Log transfer file
 

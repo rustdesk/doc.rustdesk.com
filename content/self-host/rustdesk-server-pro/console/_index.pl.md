@@ -677,7 +677,7 @@ Role docelowe i użytkowników można również podawać za pomocą GUID. `remov
 
 ##### Rozłączanie aktywnego połączenia
 
-Sprawdź, czy `./audits.py -h` wyświetla polecenie `disconnect` i czy Server Pro obsługuje `POST /api/audits/disconnect`. Dla tokenu API administratora ustaw uprawnienia do dziennika audytu (**Audit Log Permission**) na **Read and write** (`audits: rw`).
+Punkt końcowy `POST /api/audits/disconnect` wymaga RustDesk Server Pro w wersji 1.8.9 lub nowszej. Sprawdź, czy `./audits.py -h` wyświetla polecenie `disconnect`. Dla tokenu API administratora ustaw uprawnienia do dziennika audytu (**Audit Log Permission**) na **Read and write** (`audits: rw`).
 
 W wynikach `view-conn` znajdź połączenie, które chcesz zakończyć, i sprawdź, czy wpis zawiera `"running": true`. Przekaż wartość `guid` tego wpisu jako argument `--audit-guid` (alias `--guid`).
 

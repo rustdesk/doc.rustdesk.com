@@ -579,7 +579,7 @@ Kata `view` dapat diganti dengan `enable`, `disable`, `delete`, atau `assign`.
 
 ##### Memutus koneksi aktif
 
-Pastikan `./audits.py -h` menampilkan perintah `disconnect` dan Server Pro mendukung `POST /api/audits/disconnect`. Untuk token API administrator, atur **Audit Log Permission** ke **Read and write** (`audits: rw`).
+Endpoint `POST /api/audits/disconnect` memerlukan RustDesk Server Pro 1.8.9 atau yang lebih baru. Pastikan `./audits.py -h` menampilkan perintah `disconnect`. Untuk token API administrator, atur **Audit Log Permission** ke **Read and write** (`audits: rw`).
 
 Di keluaran `view-conn`, cari koneksi yang ingin diputus dan pastikan entri tersebut menunjukkan `"running": true`. Gunakan nilai `guid` dari entri itu sebagai argumen `--audit-guid` (alias `--guid`).
 

@@ -649,7 +649,7 @@ Rolurile țintă și utilizatorii pot fi specificați și prin GUID. `remove-use
 
 ##### Închiderea unei conexiuni active
 
-Verifică dacă `./audits.py -h` afișează comanda `disconnect` și dacă Server Pro acceptă `POST /api/audits/disconnect`. Pentru tokenul API al administratorului, setează permisiunea pentru jurnalele de audit (**Audit Log Permission**) la **Read and write** (`audits: rw`).
+Endpointul `POST /api/audits/disconnect` necesită RustDesk Server Pro 1.8.9 sau o versiune ulterioară. Verifică dacă `./audits.py -h` afișează comanda `disconnect`. Pentru tokenul API al administratorului, setează permisiunea pentru jurnalele de audit (**Audit Log Permission**) la **Read and write** (`audits: rw`).
 
 În rezultatele comenzii `view-conn`, caută conexiunea pe care vrei să o închizi și verifică dacă înregistrarea conține `"running": true`. Transmite valoarea `guid` a înregistrării prin `--audit-guid` (alias `--guid`).
 

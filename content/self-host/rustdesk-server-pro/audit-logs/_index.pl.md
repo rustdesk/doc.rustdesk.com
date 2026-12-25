@@ -65,7 +65,7 @@ Po rozłączeniu połączenia z konsoli web strona kontrolująca widzi komunikat
 
 ![Komunikat o rozłączeniu przez konsolę](/docs/en/self-host/rustdesk-server-pro/audit-logs/images/disconnected-by-console.png)
 
-Administratorzy mogą też zakończyć aktywne połączenie za pomocą [`audits.py disconnect`](/docs/pl/self-host/rustdesk-server-pro/console/#rozłączanie-aktywnego-połączenia), jeśli token API pozwala na odczyt i zapis dzienników audytu.
+W RustDesk Server Pro w wersji 1.8.9 lub nowszej administratorzy mogą też zakończyć aktywne połączenie za pomocą [`audits.py disconnect`](/docs/pl/self-host/rustdesk-server-pro/console/#rozłączanie-aktywnego-połączenia), jeśli token API pozwala na odczyt i zapis dzienników audytu.
 
 ## Logi transferu plików
 

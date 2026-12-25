@@ -672,7 +672,7 @@ Windows 命令行默认无输出，如需查看输出，可使用如下方式运
 
 ##### 断开活动连接
 
-请确认 `./audits.py -h` 的输出中有 `disconnect` 命令，且 Server Pro 支持 `POST /api/audits/disconnect`。管理员创建 API 令牌时，需将**审计日志权限**设为 **Read and write**（读写，`audits: rw`）。
+`POST /api/audits/disconnect` 接口需要 RustDesk Server Pro 1.8.9 或更高版本。请确认 `./audits.py -h` 的输出中有 `disconnect` 命令。管理员创建 API 令牌时，需将**审计日志权限**设为 **Read and write**（读写，`audits: rw`）。
 
 在 `view-conn` 的输出中找到要断开的连接，确认记录中有 `"running": true`。将这条记录的 `guid` 传给 `--audit-guid`（别名 `--guid`）。
 

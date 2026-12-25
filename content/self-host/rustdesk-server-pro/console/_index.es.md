@@ -668,7 +668,7 @@ Los roles y usuarios también pueden indicarse mediante GUID. `remove-users` bor
 
 ##### Desconectar una sesión activa
 
-Compruebe que `./audits.py -h` muestre el comando `disconnect` y que Server Pro admita `POST /api/audits/disconnect`. En el token de API del administrador, establezca **Permiso de registro de auditoría** en **Read and write** (`audits: rw`).
+El endpoint `POST /api/audits/disconnect` requiere RustDesk Server Pro 1.8.9 o posterior. Compruebe que `./audits.py -h` muestre el comando `disconnect`. En el token de API del administrador, establezca **Permiso de registro de auditoría** en **Read and write** (`audits: rw`).
 
 En la salida de `view-conn`, busque la conexión que desea cerrar y compruebe que tenga `"running": true`. Pase el `guid` de ese registro a `--audit-guid` (alias `--guid`).
 

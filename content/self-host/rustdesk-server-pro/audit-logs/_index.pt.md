@@ -65,7 +65,7 @@ Depois que a conexão é desconectada pelo console web, o lado controlador vê u
 
 ![Mensagem desconectado pelo console](/docs/en/self-host/rustdesk-server-pro/audit-logs/images/disconnected-by-console.png)
 
-Os administradores também podem encerrar uma conexão ativa com [`audits.py disconnect`](/docs/pt/self-host/rustdesk-server-pro/console/#encerrar-uma-conexão-ativa) se o token de API tiver permissão de leitura e gravação nos logs de auditoria.
+A partir do RustDesk Server Pro 1.8.9, os administradores também podem encerrar uma conexão ativa com [`audits.py disconnect`](/docs/pt/self-host/rustdesk-server-pro/console/#encerrar-uma-conexão-ativa) se o token de API tiver permissão de leitura e gravação nos logs de auditoria.
 
 ## Logs de transferência de arquivos
 

@@ -667,7 +667,7 @@ Les rôles et les utilisateurs peuvent également être indiqués par GUID. `rem
 
 ##### Fermer une connexion active
 
-Vérifiez que `./audits.py -h` affiche la commande `disconnect` et que Server Pro prend en charge `POST /api/audits/disconnect`. Pour le jeton d’API de l’administrateur, réglez **Permission de journal d’audit** sur **Read and write** (`audits: rw`).
+Le point de terminaison `POST /api/audits/disconnect` nécessite RustDesk Server Pro 1.8.9 ou une version ultérieure. Vérifiez que `./audits.py -h` affiche la commande `disconnect`. Pour le jeton d’API de l’administrateur, réglez **Permission de journal d’audit** sur **Read and write** (`audits: rw`).
 
 Dans la sortie de `view-conn`, repérez la connexion à fermer et vérifiez que son entrée indique `"running": true`. Passez le `guid` de cette entrée à `--audit-guid` (alias `--guid`).
 

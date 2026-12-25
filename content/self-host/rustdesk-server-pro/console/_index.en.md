@@ -122,7 +122,7 @@ The `Individual` plan does not have this feature.
 4. Click `OK`.
 
 ## Viewing Logs
-Select **Logs** in the left sidebar to view connection, file-transfer, alarm, and console-operation logs. Use [`audits.py`](#audits-auditspy) to query and export logs. With an API token that has read and write access to audit logs, administrators can also run [`audits.py disconnect`](#disconnect-an-active-connection) to end an active connection.
+Select **Logs** in the left sidebar to view connection, file-transfer, alarm, and console-operation logs. Use [`audits.py`](#audits-auditspy) to query and export logs. On RustDesk Server Pro 1.8.9 or later, administrators can also run [`audits.py disconnect`](#disconnect-an-active-connection) with an API token that has read and write access to audit logs.
 
 Server Pro supports **configurable audit-log retention** under **Settings > Other > Log Retention (Days)**. A value of `0` keeps logs indefinitely; a positive value deletes records older than the specified number of days, with cleanup once per hour. Configure the period for your retention policy and manage exported copies and backups separately. See [log visibility and retention](/docs/en/self-host/rustdesk-server-pro/audit-logs/#log-visibility-and-retention).
 
@@ -659,7 +659,7 @@ view can be replaced with `enable`, `disable`, `delete`, or `assign`.
 
 ##### Disconnect an active connection
 
-Check that `./audits.py -h` lists `disconnect` and that Server Pro supports `POST /api/audits/disconnect`. The administrator’s API token needs **Audit Log Permission** set to **Read and write** (`audits: rw`).
+The `POST /api/audits/disconnect` endpoint requires RustDesk Server Pro 1.8.9 or later. Check that `./audits.py -h` lists `disconnect`. The administrator’s API token needs **Audit Log Permission** set to **Read and write** (`audits: rw`).
 
 In the `view-conn` output, find the target connection with `"running": true`. Pass that record’s `guid` to `--audit-guid` (alias `--guid`).
 

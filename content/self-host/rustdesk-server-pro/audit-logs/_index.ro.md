@@ -65,7 +65,7 @@ După ce conexiunea este deconectată din consola web, partea de control vede un
 
 ![Mesaj deconectat de consolă](/docs/en/self-host/rustdesk-server-pro/audit-logs/images/disconnected-by-console.png)
 
-Administratorii pot închide o conexiune activă și cu [`audits.py disconnect`](/docs/ro/self-host/rustdesk-server-pro/console/#închiderea-unei-conexiuni-active) dacă tokenul API permite citirea și scrierea jurnalelor de audit.
+Începând cu RustDesk Server Pro 1.8.9, administratorii pot închide o conexiune activă și cu [`audits.py disconnect`](/docs/ro/self-host/rustdesk-server-pro/console/#închiderea-unei-conexiuni-active) dacă tokenul API permite citirea și scrierea jurnalelor de audit.
 
 ## Jurnale de transfer fișiere
 

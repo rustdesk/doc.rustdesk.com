@@ -646,7 +646,7 @@ Rollen und Benutzer können auch per GUID angegeben werden. `remove-users` entfe
 
 ##### Aktive Verbindung trennen
 
-Prüfen Sie, ob `./audits.py -h` den Befehl `disconnect` auflistet und Server Pro `POST /api/audits/disconnect` unterstützt. Setzen Sie für das API-Token des Administrators die **Audit-Log-Berechtigung** auf **Read and write** (`audits: rw`).
+Der Endpunkt `POST /api/audits/disconnect` erfordert RustDesk Server Pro 1.8.9 oder höher. Prüfen Sie, ob `./audits.py -h` den Befehl `disconnect` auflistet. Setzen Sie für das API-Token des Administrators die **Audit-Log-Berechtigung** auf **Read and write** (`audits: rw`).
 
 Suchen Sie in der Ausgabe von `view-conn` die gewünschte Verbindung mit `"running": true`. Übergeben Sie die `guid` dieses Eintrags an `--audit-guid` (Alias `--guid`).
 

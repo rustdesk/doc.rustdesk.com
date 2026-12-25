@@ -653,7 +653,7 @@ view는 `enable`, `disable`, `delete` 또는 `assign`로 대체할 수 있습니
 
 ##### 활성 연결 끊기
 
-`./audits.py -h` 출력에 `disconnect` 명령이 표시되고 Server Pro가 `POST /api/audits/disconnect`를 지원하는지 확인하세요. 관리자 API 토큰의 **감사 로그 권한**을 **Read and write**(`audits: rw`)로 설정하세요.
+`POST /api/audits/disconnect` 엔드포인트를 사용하려면 RustDesk Server Pro 1.8.9 이상이 필요합니다. `./audits.py -h` 출력에 `disconnect` 명령이 표시되는지 확인하세요. 관리자 API 토큰의 **감사 로그 권한**을 **Read and write**(`audits: rw`)로 설정하세요.
 
 `view-conn` 출력에서 끊으려는 연결을 찾고 `"running": true`로 표시되는지 확인하세요. 해당 레코드의 `guid`를 `--audit-guid`(별칭 `--guid`)에 전달하세요.
 

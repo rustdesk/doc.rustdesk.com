@@ -677,7 +677,7 @@ I ruoli e gli utenti di destinazione possono essere indicati anche tramite GUID.
 
 ##### Chiudere una connessione attiva
 
-Verifica che `./audits.py -h` mostri il comando `disconnect` e che Server Pro supporti `POST /api/audits/disconnect`. Per il token API dell’amministratore, imposta **Permesso log di audit** su **Read and write** (`audits: rw`).
+L’endpoint `POST /api/audits/disconnect` richiede RustDesk Server Pro 1.8.9 o successivo. Verifica che `./audits.py -h` mostri il comando `disconnect`. Per il token API dell’amministratore, imposta **Permesso log di audit** su **Read and write** (`audits: rw`).
 
 Nell’output di `view-conn`, individua la connessione da chiudere e verifica che nel record compaia `"running": true`. Passa il `guid` del record a `--audit-guid` (alias `--guid`).
 

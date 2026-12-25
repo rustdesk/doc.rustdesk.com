@@ -65,7 +65,7 @@ Web コンソールから接続が切断されると、操作側には Web コ�
 
 ![コンソールによる切断メッセージ](/docs/en/self-host/rustdesk-server-pro/audit-logs/images/disconnected-by-console.png)
 
-管理者は、監査ログの読み書き権限を持つ API トークンを使って、[`audits.py disconnect`](/docs/ja/self-host/rustdesk-server-pro/console/#接続中のセッションを切断する) から接続中のセッションを切断することもできます。
+RustDesk Server Pro 1.8.9 以降では、管理者は、監査ログの読み書き権限を持つ API トークンを使って、[`audits.py disconnect`](/docs/ja/self-host/rustdesk-server-pro/console/#接続中のセッションを切断する) から接続中のセッションを切断することもできます。
 
 ## ファイル転送ログ
 
