@@ -35,7 +35,7 @@ Ketika perangkat ditugaskan ke grup perangkat, perangkat tersebut dapat diakses 
 
 Terdapat tiga cara untuk menugaskan perangkat ke pengguna:
 - Melalui halaman perangkat (**Devices**) di web console.
-- Login ke akun pengguna yang bersangkutan langsung di aplikasi client.
+- Masuk ke akun di klien RustDesk jika penugasan otomatis aktif.
 - Menggunakan parameter baris perintah `--assign`.
 
 Terdapat dua cara untuk menugaskan perangkat ke grup perangkat:
@@ -45,6 +45,14 @@ Terdapat dua cara untuk menugaskan perangkat ke grup perangkat:
 Dua kondisi berikut akan mencegah perangkat agar tidak dapat diakses:
 - Menyetel status perangkat menjadi `disable` di halaman Devices web console.
 - Menyetel status pengguna pemilik menjadi `disable` di halaman Users web console.
+
+### Mempertahankan penugasan perangkat saat pengguna masuk dan keluar
+
+Secara default, saat pengguna masuk ke klien RustDesk atau sesinya diperbarui, server menugaskan perangkat kepada pengguna tersebut. Saat pengguna keluar, server menghapus penugasan itu.
+
+Untuk mempertahankan penugasan, buka **Settings → Others** sebagai administrator di konsol web, aktifkan **Disable automatic device assignment to users on login and unassignment on logout** lalu klik **Submit**.
+
+Misalnya, jika perangkat *Office-PC-01* ditugaskan kepada *morgan* dan opsi ini aktif, penugasan tersebut tidak berubah saat pengguna lain masuk, memperbarui sesi, atau keluar. Jika perangkat belum ditugaskan ke pengguna, kolom pengguna tetap kosong. Administrator masih dapat menugaskan perangkat secara manual atau melalui `preset-user-name` di klien khusus.
 
 ## Pengaturan Akses Antar-Grup Pengguna (Cross-Group)
 

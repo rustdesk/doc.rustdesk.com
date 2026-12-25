@@ -37,7 +37,7 @@ Alege setările în funcție de cine trebuie să aibă acces la dispozitivele ne
 
 ![Formularul de atribuire cu utilizatorul morgan și grupul Office PCs](/docs/en/self-host/rustdesk-server-pro/permissions/images/device-assignment.png)
 
-Un dispozitiv poate avea un singur utilizator și un singur grup de dispozitive. Autentificarea în clientul de pe dispozitivul la distanță poate de asemenea să atribuie dispozitivul utilizatorului. Pentru atribuirea prin script, folosește comanda `--assign` a clientului cu `--user_name` sau `--device_group_name`. Consultă [Atribuire via token din linia de comandă](/docs/ro/self-host/rustdesk-server-pro/console/#atribuire-via-token-din-linia-de-comandă).
+Un dispozitiv poate avea un singur utilizator și un singur grup de dispozitive. Pentru atribuirea prin script, folosește comanda `--assign` a clientului cu `--user_name` sau `--device_group_name`. Consultă [Atribuire via token din linia de comandă](/docs/ro/self-host/rustdesk-server-pro/console/#atribuire-via-token-din-linia-de-comandă).
 
 | Atribuirea dispozitivului la distanță | Cine se poate conecta |
 | --- | --- |
@@ -49,6 +49,14 @@ Un dispozitiv poate avea un singur utilizator și un singur grup de dispozitive.
 Un dispozitiv dezactivat respinge conexiunile. Un utilizator cu contul dezactivat nu poate iniția conexiuni, iar dispozitivele atribuite lui resping la rândul lor conexiunile, chiar dacă o regulă de grup ar permite accesul.
 
 Aceste reguli se aplică la inițierea unei conexiuni. În timpul unei sesiuni, **Setări → Altele → Permite ocolirea controlului accesului la inversarea rolurilor** le permite participanților să inverseze rolurile chiar dacă regulile de autentificare sau de acces ar bloca o conexiune în sens invers. Opțiunea este dezactivată implicit. Un dispozitiv dezactivat respinge în continuare conexiunea.
+
+### Păstrarea utilizatorului atribuit la autentificare și deconectare
+
+În mod implicit, când un utilizator se autentifică în clientul RustDesk sau când sesiunea se reînnoiește, serverul îi atribuie dispozitivul. La deconectare, serverul anulează atribuirea.
+
+Pentru a păstra utilizatorul atribuit, deschide **Setări → Altele** ca administrator, activează **Dezactivează atribuirea automată a dispozitivelor la autentificare și anularea atribuirii la deconectare** (Disable automatic device assignment to users on login and unassignment on logout) și apasă **Trimite**.
+
+Dacă activezi opțiunea, *Office-PC-01* rămâne atribuit utilizatorului *morgan*, chiar dacă alt utilizator se autentifică și apoi se deconectează. Dacă dispozitivul nu avea un utilizator atribuit, câmpul rămâne gol. Administratorii pot atribui în continuare utilizatori manual sau prin `preset-user-name` într-un client personalizat.
 
 ## Accesul între grupuri de utilizatori
 

@@ -37,7 +37,7 @@ Dans **Appareils**, cliquez sur **Modifier** à côté de l’appareil distant. 
 
 ![Formulaire d’attribution avec morgan comme utilisateur et Office PCs comme groupe](/docs/en/self-host/rustdesk-server-pro/permissions/images/device-assignment.png)
 
-Un appareil peut avoir un utilisateur et un groupe d’appareils. L’identification d’un utilisateur dans le client distant peut également lui attribuer cet appareil. Pour une attribution par script, utilisez la commande `--assign` du client avec `--user_name` ou `--device_group_name`. Consultez [Attribution via Jeton depuis la Ligne de Commande](/docs/fr/self-host/rustdesk-server-pro/console/#attribution-via-jeton-depuis-la-ligne-de-commande).
+Un appareil peut avoir un utilisateur et un groupe d’appareils. Pour une attribution par script, utilisez la commande `--assign` du client avec `--user_name` ou `--device_group_name`. Consultez [Attribution via Jeton depuis la Ligne de Commande](/docs/fr/self-host/rustdesk-server-pro/console/#attribution-via-jeton-depuis-la-ligne-de-commande).
 
 | Attribution de l’appareil distant | Personnes autorisées |
 | --- | --- |
@@ -49,6 +49,14 @@ Un appareil peut avoir un utilisateur et un groupe d’appareils. L’identifica
 Un appareil désactivé refuse les connexions. Un utilisateur désactivé ne peut pas établir de connexion et les appareils qui lui sont attribués refusent aussi les connexions, même si une règle de groupe autorise l’accès.
 
 Ces règles s’appliquent à l’ouverture d’une connexion. Pendant une session, **Paramètres → Autres → Autoriser l'inversion des rôles à contourner le contrôle d'accès** permet aux participants d’inverser les rôles même si les règles d’identification ou d’accès bloqueraient la connexion en sens inverse. Cette option est désactivée par défaut. Un appareil désactivé refuse toujours la connexion.
+
+### Conserver l’utilisateur attribué à la connexion et à la déconnexion
+
+Par défaut, lorsqu’un utilisateur se connecte au client RustDesk ou que sa session est renouvelée, le serveur lui attribue l’appareil. Le serveur retire cette attribution à la déconnexion.
+
+Pour conserver l’attribution, ouvrez **Paramètres → Autres** en tant qu’administrateur, activez **Désactiver l’attribution automatique des appareils aux utilisateurs à la connexion et le retrait de cette attribution à la déconnexion** et cliquez sur **Soumettre**.
+
+Quand cette option est activée, *Office-PC-01* reste attribué à *morgan* même si un autre utilisateur se connecte puis se déconnecte. Si aucun utilisateur n’était attribué, le champ reste vide. Les administrateurs peuvent toujours attribuer un utilisateur manuellement ou via `preset-user-name` dans un client personnalisé.
 
 ## Accès entre groupes d’utilisateurs
 

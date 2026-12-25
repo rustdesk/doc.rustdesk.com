@@ -37,7 +37,7 @@ En **Dispositivos**, pulsa **Editar** junto al dispositivo remoto. Selecciona un
 
 ![Formulario de asignación con morgan como usuario y Office PCs como grupo](/docs/en/self-host/rustdesk-server-pro/permissions/images/device-assignment.png)
 
-Un dispositivo puede tener un usuario y un grupo de dispositivos asignados. Si un usuario inicia sesión en el cliente remoto, el dispositivo también puede quedar asignado a ese usuario. Para automatizar la asignación, utiliza el comando `--assign` del cliente con `--user_name` o `--device_group_name`. Consulta [Asignar mediante Token desde la Línea de Comandos](/docs/es/self-host/rustdesk-server-pro/console/#asignar-mediante-token-desde-la-línea-de-comandos).
+Un dispositivo puede tener un usuario y un grupo de dispositivos asignados. Para automatizar la asignación, utiliza el comando `--assign` del cliente con `--user_name` o `--device_group_name`. Consulta [Asignar mediante Token desde la Línea de Comandos](/docs/es/self-host/rustdesk-server-pro/console/#asignar-mediante-token-desde-la-línea-de-comandos).
 
 | Asignación del dispositivo remoto | Quién puede conectarse |
 | --- | --- |
@@ -49,6 +49,14 @@ Un dispositivo puede tener un usuario y un grupo de dispositivos asignados. Si u
 Un dispositivo deshabilitado rechaza las conexiones. Un usuario deshabilitado no puede iniciar una conexión y los dispositivos asignados a ese usuario también rechazan las conexiones, aunque una regla de grupo permita el acceso.
 
 Estas reglas se aplican al iniciar una conexión. Durante una sesión, **Configuración → Otros → Permitir que el cambio de lados omita el control de acceso** permite intercambiar los papeles aunque las reglas de inicio de sesión o de acceso bloqueen la conexión en sentido inverso. La opción está desactivada por defecto. Un dispositivo deshabilitado sigue rechazando la conexión.
+
+### Conservar el usuario asignado al iniciar y cerrar sesión
+
+De forma predeterminada, cuando un usuario inicia sesión en el cliente de RustDesk o renueva la sesión, el servidor le asigna el dispositivo. Al cerrar sesión, el servidor elimina esa asignación.
+
+Para conservar el usuario asignado, abre **Configuración → Otros** como administrador, activa **Desactivar la asignación automática de dispositivos a usuarios al iniciar sesión y la desasignación al cerrarla** y pulsa **Enviar**.
+
+Con esta opción activada, *Office-PC-01* sigue asignado a *morgan* aunque otro usuario inicie y cierre sesión. Si el dispositivo no tenía un usuario asignado, el campo permanece vacío. Los administradores pueden seguir asignando usuarios manualmente o mediante `preset-user-name` en un cliente personalizado.
 
 ## Acceso entre grupos de usuarios
 

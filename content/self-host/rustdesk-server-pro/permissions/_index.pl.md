@@ -37,7 +37,7 @@ W sekcji **Urządzenia** kliknij **Edytuj** obok urządzenia zdalnego. Wypełnij
 
 ![Formularz przypisania urządzenia z użytkownikiem morgan i grupą Office PCs](/docs/en/self-host/rustdesk-server-pro/permissions/images/device-assignment.png)
 
-Urządzenie może być przypisane do jednego użytkownika i jednej grupy urządzeń. Zalogowanie się w kliencie zdalnym również może przypisać to urządzenie do użytkownika. W skryptach użyj polecenia klienta `--assign` z opcją `--user_name` lub `--device_group_name`. Więcej informacji zawiera sekcja [Przypisywanie za pomocą tokenu z wiersza poleceń](/docs/pl/self-host/rustdesk-server-pro/console/#przypisywanie-za-pomocą-tokenu-z-wiersza-poleceń).
+Urządzenie może być przypisane do jednego użytkownika i jednej grupy urządzeń. W skryptach użyj polecenia klienta `--assign` z opcją `--user_name` lub `--device_group_name`. Więcej informacji zawiera sekcja [Przypisywanie za pomocą tokenu z wiersza poleceń](/docs/pl/self-host/rustdesk-server-pro/console/#przypisywanie-za-pomocą-tokenu-z-wiersza-poleceń).
 
 | Przypisanie urządzenia zdalnego | Kto może się połączyć |
 | --- | --- |
@@ -49,6 +49,14 @@ Urządzenie może być przypisane do jednego użytkownika i jednej grupy urządz
 Wyłączone urządzenie odrzuca połączenia. Użytkownik z wyłączonym kontem nie może inicjować połączeń, a przypisane do niego urządzenia również je odrzucają, nawet jeśli reguła grupy zezwalałaby na dostęp.
 
 Reguły te obowiązują podczas nawiązywania połączenia. W trakcie sesji opcja **Ustawienia → Inne → Zezwalaj na pominięcie kontroli dostępu przy zamianie ról** pozwala uczestnikom zamienić się rolami, nawet jeśli wymóg logowania lub reguły dostępu blokowałyby połączenie w przeciwnym kierunku. Opcja jest domyślnie wyłączona. Wyłączone urządzenie nadal odrzuca połączenie.
+
+### Zachowanie przypisania użytkownika przy logowaniu i wylogowywaniu
+
+Domyślnie przy logowaniu do klienta RustDesk i odświeżaniu sesji serwer przypisuje urządzenie zalogowanemu użytkownikowi. Przy wylogowaniu serwer usuwa to przypisanie.
+
+Aby zachować przypisanie, jako administrator otwórz **Ustawienia → Inne**, włącz **Wyłącz automatyczne przypisywanie urządzeń użytkownikom przy logowaniu i usuwanie przypisania przy wylogowaniu** (Disable automatic device assignment to users on login and unassignment on logout) i kliknij **Zatwierdź**.
+
+Po włączeniu tej opcji urządzenie *Office-PC-01* pozostaje przypisane do użytkownika *morgan*, nawet gdy inny użytkownik zaloguje się i wyloguje. Jeśli urządzenie nie miało przypisanego użytkownika, pole pozostaje puste. Administratorzy nadal mogą przypisywać użytkowników ręcznie lub za pomocą opcji `preset-user-name` w niestandardowym kliencie.
 
 ## Ustawienia dostępu między grupami użytkowników
 

@@ -37,7 +37,7 @@ Em **Dispositivos**, clique em **Editar** ao lado do dispositivo remoto. Selecio
 
 ![Formulário de atribuição com morgan como usuário e Office PCs como grupo](/docs/en/self-host/rustdesk-server-pro/permissions/images/device-assignment.png)
 
-Um dispositivo pode ter um usuário e um grupo de dispositivos atribuídos. O login no cliente remoto também pode atribuir esse dispositivo ao usuário. Para fazer a atribuição por script, use o comando `--assign` do cliente com `--user_name` ou `--device_group_name`. Consulte [Atribuição via Token pelo Linha de Comando](/docs/pt/self-host/rustdesk-server-pro/console/#atribuição-via-token-pelo-linha-de-comando).
+Um dispositivo pode ter um usuário e um grupo de dispositivos atribuídos. Para fazer a atribuição por script, use o comando `--assign` do cliente com `--user_name` ou `--device_group_name`. Consulte [Atribuição via Token pelo Linha de Comando](/docs/pt/self-host/rustdesk-server-pro/console/#atribuição-via-token-pelo-linha-de-comando).
 
 | Atribuição do dispositivo remoto | Quem pode se conectar |
 | --- | --- |
@@ -49,6 +49,14 @@ Um dispositivo pode ter um usuário e um grupo de dispositivos atribuídos. O lo
 Um dispositivo desativado rejeita conexões. Um usuário desativado não pode iniciar uma conexão, e os dispositivos atribuídos a ele também rejeitam conexões, mesmo que uma regra de grupo permita o acesso.
 
 Essas regras se aplicam ao iniciar uma conexão. Durante uma sessão, **Configurações → Outros → Permitir que a troca de lados ignore o controle de acesso** permite inverter os papéis mesmo quando as regras de login ou de acesso bloqueariam a conexão no sentido inverso. A opção vem desativada por padrão. Um dispositivo desativado continua rejeitando a conexão.
+
+### Manter o usuário atribuído ao entrar e sair da conta
+
+Por padrão, quando um usuário entra na conta no cliente RustDesk ou a sessão é renovada, o servidor atribui o dispositivo a esse usuário. O servidor remove a atribuição quando o usuário sai da conta.
+
+Para manter o usuário atribuído, abra **Configurações → Outros** como administrador, ative **Desativar a atribuição automática de dispositivos aos usuários ao entrar e a remoção da atribuição ao sair** e clique em **Enviar**.
+
+Com essa opção ativada, *Office-PC-01* continua atribuído a *morgan* mesmo que outro usuário entre e saia da conta. Se o dispositivo não tinha usuário atribuído, o campo permanece vazio. Os administradores ainda podem atribuir usuários manualmente ou por meio de `preset-user-name` em um cliente personalizado.
 
 ## Acesso entre grupos de usuários
 

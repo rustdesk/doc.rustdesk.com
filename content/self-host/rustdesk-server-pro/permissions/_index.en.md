@@ -37,7 +37,7 @@ In **Devices**, click **Edit** next to the remote device. Select a **User**, a *
 
 ![Device assignment form with morgan in User and Office PCs in Group](/docs/en/self-host/rustdesk-server-pro/permissions/images/device-assignment.png)
 
-A device can have one assigned user and one device group. Signing in on the remote client can also assign that device to the user. For scripted assignment, use the client’s `--assign` command with `--user_name` or `--device_group_name`. See [Assign via Token from Command Line](/docs/en/self-host/rustdesk-server-pro/console/#assign-via-token-from-command-line).
+A device can have one assigned user and one device group. For scripted assignment, use the client’s `--assign` command with `--user_name` or `--device_group_name`. See [Assign via Token from Command Line](/docs/en/self-host/rustdesk-server-pro/console/#assign-via-token-from-command-line).
 
 | Remote device assignment | Who can connect |
 | --- | --- |
@@ -49,6 +49,14 @@ A device can have one assigned user and one device group. Signing in on the remo
 A disabled device rejects connections. A disabled user cannot initiate a connection, and devices assigned to a disabled user also reject connections, even when a group rule would otherwise grant access.
 
 These rules apply when starting a connection. During an existing session, **Settings → Others → Allow switch sides to bypass access control** lets the participants switch sides even if login or access rules would normally block the reverse connection. This option is off by default. A disabled device still rejects the connection.
+
+### Keep the assigned user when signing in and out
+
+By default, when a user signs in to the RustDesk client or refreshes the session, the server assigns the device to that user. Signing out clears the assignment.
+
+To keep the assigned user unchanged, open **Settings → Others** as an administrator, select **Disable automatic device assignment to users on login and unassignment on logout**, and click **Submit**.
+
+With this option enabled, *Office-PC-01* stays assigned to *morgan* even if another user signs in, refreshes the session, or signs out. If the **User** field was empty, it stays empty. Administrators can still assign users manually or through `preset-user-name` in a custom client.
 
 ## User Group Access Settings
 
