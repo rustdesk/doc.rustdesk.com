@@ -64,6 +64,16 @@ Windows 클라이언트의 경우 사용자 지정 서버 구성은 생략하고
 
 이 기능은 [client config](/docs/ko/self-host/client-configuration/) 및 [deployment scripts](/docs/ko/self-host/client-deployment/)와 함께 사용하여 클라이언트를 설정하는 데 활용할 수 있습니다.
 
+## 사용자, 장치 및 그룹
+
+### 사용자 목록
+
+![예시 계정과 역할, 사용자 그룹이 표시되고 오른쪽 상단에 만들기 및 초대 버튼이 있는 사용자 목록](/docs/en/self-host/rustdesk-server-pro/console/images/user-list.png)
+
+### 장치 목록
+
+![Office-PC-01이 사용자 morgan과 장치 그룹 Office PCs에 할당되어 있고 작업 열에 편집 링크가 있는 장치 목록](/docs/en/self-host/rustdesk-server-pro/console/images/device-list.png)
+
 ## 기본 `admin` 사용자 외에 새 사용자 생성하기
 
 {{% notice note %}}

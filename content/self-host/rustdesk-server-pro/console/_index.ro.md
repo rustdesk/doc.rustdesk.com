@@ -54,6 +54,16 @@ Pentru clienții Windows poți omite configurația serverului personalizat și p
 
 Poți folosi aceasta în combinație cu [config client](https://rustdesk.com/docs/en/self-host/client-configuration/) și [scripturi de deployment](https://rustdesk.com/docs/en/self-host/client-deployment/) pentru a configura clienții.
 
+## Utilizatori, dispozitive și grupuri
+
+### Lista de utilizatori
+
+![Lista de utilizatori cu exemple de conturi, roluri și grupuri și cu butoanele de creare și invitare în partea de sus](/docs/en/self-host/rustdesk-server-pro/console/images/user-list.png)
+
+### Lista de dispozitive
+
+![Lista de dispozitive cu Office-PC-01 atribuit utilizatorului morgan și grupului Office PCs și opțiunea Editare în coloana Acțiune](/docs/en/self-host/rustdesk-server-pro/console/images/device-list.png)
+
 ## Crearea unui utilizator nou în afară de utilizatorul implicit `admin`
 
 {{% notice note %}}

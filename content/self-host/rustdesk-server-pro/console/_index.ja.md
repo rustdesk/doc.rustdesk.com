@@ -54,6 +54,16 @@ Windowsクライアントの場合、カスタムサーバー設定を省略し�
 
 これを[クライアント設定](https://rustdesk.com/docs/en/self-host/client-configuration/)と[デプロイメントスクリプト](https://rustdesk.com/docs/en/self-host/client-deployment/)と組み合わせて使用し、クライアントを設定できます。
 
+## ユーザー、デバイス、グループ
+
+### ユーザー一覧
+
+![サンプルアカウント、ロール、ユーザーグループを示すユーザー一覧。右上に作成と招待のボタンがある。](/docs/en/self-host/rustdesk-server-pro/console/images/user-list.png)
+
+### デバイス一覧
+
+![デバイス一覧で Office-PC-01 がユーザー morgan とグループ Office PCs に割り当てられ、操作列に編集リンクが表示されている。](/docs/en/self-host/rustdesk-server-pro/console/images/device-list.png)
+
 ## デフォルトの`admin`ユーザー以外の新しいユーザーの作成
 
 {{% notice note %}}

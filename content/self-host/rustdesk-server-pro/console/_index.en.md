@@ -64,6 +64,16 @@ For Windows clients, you can leave out the custom server configuration and put t
 
 You can use this in conjunction with [client config](https://rustdesk.com/docs/en/self-host/client-configuration/) and [deployment scripts](https://rustdesk.com/docs/en/self-host/client-deployment/) to setup your clients.
 
+## Users, devices, and groups
+
+### User List
+
+![User List showing sample accounts, roles, and user groups, with Create and Invite at the top](/docs/en/self-host/rustdesk-server-pro/console/images/user-list.png)
+
+### Device List
+
+![Device List showing Office-PC-01 assigned to morgan and the Office PCs group, with Edit in the Action column](/docs/en/self-host/rustdesk-server-pro/console/images/device-list.png)
+
 ## Creating a new user other than the default `admin` user
 
 {{% notice note %}}

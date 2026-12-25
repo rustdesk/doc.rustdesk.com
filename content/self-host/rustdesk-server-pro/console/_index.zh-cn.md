@@ -54,6 +54,16 @@ RustDesk Server Pro Web 控制台是管理用户、设备、分组、授权、�
 
 您可以结合[客户端配置](https://rustdesk.com/docs/zh-cn/self-host/client-configuration/)和[部署脚本](https://rustdesk.com/docs/zh-cn/self-host/client-deployment/)来设置您的客户端。
 
+## 用户、设备和群组
+
+### 用户列表
+
+![用户列表显示示例账号、角色和用户组，右上方有创建和邀请按钮](/docs/en/self-host/rustdesk-server-pro/console/images/user-list.png)
+
+### 设备列表
+
+![设备列表中的 Office-PC-01 已分配给用户 morgan 和设备组 Office PCs，可在操作列点击编辑](/docs/en/self-host/rustdesk-server-pro/console/images/device-list.png)
+
 ## 创建除默认 `admin` 用户之外的新用户
 
 {{% notice note %}}

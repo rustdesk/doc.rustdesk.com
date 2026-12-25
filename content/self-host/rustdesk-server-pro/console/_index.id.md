@@ -54,6 +54,16 @@ Untuk client Windows, Anda cukup mengubah nama file installer `rustdesk.exe` men
 
 Anda dapat menggabungkan metode ini dengan panduan [Konfigurasi Client](/docs/id/self-host/client-configuration/) dan [Deployment Client](/docs/id/self-host/client-deployment/) untuk menyiapkan aplikasi client Anda.
 
+## Pengguna, perangkat, dan grup
+
+### Daftar pengguna
+
+![Daftar pengguna berisi contoh akun, peran, dan grup pengguna, dengan tombol Create dan Invite di bagian atas](/docs/en/self-host/rustdesk-server-pro/console/images/user-list.png)
+
+### Daftar perangkat
+
+![Daftar perangkat dengan Office-PC-01 yang ditugaskan ke morgan dan grup Office PCs, serta opsi Edit di kolom Action](/docs/en/self-host/rustdesk-server-pro/console/images/device-list.png)
+
 ## Membuat Akun Administrator Baru Selain Akun Default `admin`
 
 {{% notice note %}}

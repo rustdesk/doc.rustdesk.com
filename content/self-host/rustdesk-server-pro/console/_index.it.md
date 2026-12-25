@@ -54,6 +54,16 @@ Per i client Windows, puoi omettere la configurazione personalizzata del server 
 
 Puoi usare questo insieme alla [configurazione del client](https://rustdesk.com/docs/en/self-host/client-configuration/) e agli [script di distribuzione](https://rustdesk.com/docs/en/self-host/client-deployment/) per configurare i tuoi client.
 
+## Utenti, dispositivi e gruppi
+
+### Elenco utenti
+
+![Elenco utenti con account di esempio, ruoli e gruppi di utenti e i pulsanti Crea e Invita in alto](/docs/en/self-host/rustdesk-server-pro/console/images/user-list.png)
+
+### Elenco dispositivi
+
+![Elenco dispositivi con Office-PC-01 assegnato a morgan e al gruppo Office PCs e il comando Modifica nella colonna Azione](/docs/en/self-host/rustdesk-server-pro/console/images/device-list.png)
+
 ## Creare un nuovo utente diverso dall'utente predefinito `admin`
 
 {{% notice note %}}

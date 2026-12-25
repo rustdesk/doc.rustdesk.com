@@ -55,6 +55,16 @@ W przypadku klientów Windows możesz pominąć niestandardową konfigurację se
 
 Możesz użyć tego w połączeniu z [konfiguracją klienta](https://rustdesk.com/docs/pl/self-host/client-configuration/) i [skryptami wdrożeniowymi](https://rustdesk.com/docs/pl/self-host/client-deployment/), aby skonfigurować swoich klientów.
 
+## Użytkownicy, urządzenia i grupy
+
+### Lista użytkowników
+
+![Lista użytkowników z przykładowymi kontami, rolami i grupami oraz przyciskami tworzenia kont i wysyłania zaproszeń](/docs/en/self-host/rustdesk-server-pro/console/images/user-list.png)
+
+### Lista urządzeń
+
+![Lista urządzeń z komputerem Office-PC-01 przypisanym do użytkownika morgan i grupy Office PCs oraz opcją edycji w kolumnie Akcja](/docs/en/self-host/rustdesk-server-pro/console/images/device-list.png)
+
 ## Tworzenie nowego użytkownika innego niż domyślny użytkownik `admin`
 
 {{% notice note %}}

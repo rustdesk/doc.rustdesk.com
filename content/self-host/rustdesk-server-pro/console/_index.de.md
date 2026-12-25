@@ -49,6 +49,16 @@ Bei Windows-Clients können Sie die benutzerdefinierte Serverkonfiguration wegla
 
 Sie können dies in Verbindung mit der [Client-Konfiguration](https://rustdesk.com/docs/de/self-host/client-configuration/) und den [Bereitstellungsskripten](https://rustdesk.com/docs/de/self-host/client-deployment/) zur Einrichtung Ihrer Clients verwenden.
 
+## Benutzer, Geräte und Gruppen
+
+### Benutzerliste
+
+![Benutzerliste mit Beispielkonten, Rollen und Benutzergruppen sowie den Schaltflächen zum Erstellen und Einladen](/docs/en/self-host/rustdesk-server-pro/console/images/user-list.png)
+
+### Geräteliste
+
+![Geräteliste mit Office-PC-01, das dem Benutzer morgan und der Gruppe Office PCs zugewiesen ist. Die Spalte Aktion enthält den Link zum Bearbeiten.](/docs/en/self-host/rustdesk-server-pro/console/images/device-list.png)
+
 ## Neuen Benutzer erstellen, der nicht der Standardbenutzer `admin` ist
 
 {{% notice note %}}
