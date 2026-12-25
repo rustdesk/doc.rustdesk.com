@@ -52,6 +52,8 @@ keywords: ["RustDesk 存取控制", "裝置存取權限", "使用者群組存取
 
 ### 登入和登出時保留裝置的使用者指派
 
+需要 RustDesk Server Pro 1.8.9 或更新版本。
+
 依預設，使用者在 RustDesk 用戶端登入或更新工作階段時，伺服器會將裝置指派給目前登入的使用者。登出時，伺服器會取消指派。
 
 若要保留原本的指派，管理員可在網頁主控台的**設定 → 其他**中啟用**停用登入時自動將裝置指派給使用者及登出時自動解除指派**（Disable automatic device assignment to users on login and unassignment on logout），再按**提交**。

@@ -52,6 +52,8 @@ Estas reglas se aplican al iniciar una conexión. Durante una sesión, **Configu
 
 ### Conservar el usuario asignado al iniciar y cerrar sesión
 
+Requiere RustDesk Server Pro 1.8.9 o posterior.
+
 De forma predeterminada, cuando un usuario inicia sesión en el cliente de RustDesk o renueva la sesión, el servidor le asigna el dispositivo. Al cerrar sesión, el servidor elimina esa asignación.
 
 Para conservar el usuario asignado, abre **Configuración → Otros** como administrador, activa **Desactivar la asignación automática de dispositivos a usuarios al iniciar sesión y la desasignación al cerrarla** y pulsa **Enviar**.

@@ -52,6 +52,8 @@ Ces règles s’appliquent à l’ouverture d’une connexion. Pendant une sessi
 
 ### Conserver l’utilisateur attribué à la connexion et à la déconnexion
 
+Nécessite RustDesk Server Pro 1.8.9 ou une version ultérieure.
+
 Par défaut, lorsqu’un utilisateur se connecte au client RustDesk ou que sa session est renouvelée, le serveur lui attribue l’appareil. Le serveur retire cette attribution à la déconnexion.
 
 Pour conserver l’attribution, ouvrez **Paramètres → Autres** en tant qu’administrateur, activez **Désactiver l’attribution automatique des appareils aux utilisateurs à la connexion et le retrait de cette attribution à la déconnexion** et cliquez sur **Soumettre**.

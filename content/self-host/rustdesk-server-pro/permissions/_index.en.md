@@ -52,6 +52,8 @@ These rules apply when starting a connection. During an existing session, **Sett
 
 ### Keep the assigned user when signing in and out
 
+Requires RustDesk Server Pro 1.8.9 or later.
+
 By default, when a user signs in to the RustDesk client or refreshes the session, the server assigns the device to that user. Signing out clears the assignment.
 
 To keep the assigned user unchanged, open **Settings → Others** as an administrator, select **Disable automatic device assignment to users on login and unassignment on logout**, and click **Submit**.

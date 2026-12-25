@@ -48,6 +48,8 @@ Dua kondisi berikut akan mencegah perangkat agar tidak dapat diakses:
 
 ### Mempertahankan penugasan perangkat saat pengguna masuk dan keluar
 
+Memerlukan RustDesk Server Pro 1.8.9 atau yang lebih baru.
+
 Secara default, saat pengguna masuk ke klien RustDesk atau sesinya diperbarui, server menugaskan perangkat kepada pengguna tersebut. Saat pengguna keluar, server menghapus penugasan itu.
 
 Untuk mempertahankan penugasan, buka **Settings → Others** sebagai administrator di konsol web, aktifkan **Disable automatic device assignment to users on login and unassignment on logout** lalu klik **Submit**.

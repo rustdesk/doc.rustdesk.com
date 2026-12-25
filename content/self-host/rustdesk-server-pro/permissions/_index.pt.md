@@ -52,6 +52,8 @@ Essas regras se aplicam ao iniciar uma conexão. Durante uma sessão, **Configur
 
 ### Manter o usuário atribuído ao entrar e sair da conta
 
+Requer RustDesk Server Pro 1.8.9 ou posterior.
+
 Por padrão, quando um usuário entra na conta no cliente RustDesk ou a sessão é renovada, o servidor atribui o dispositivo a esse usuário. O servidor remove a atribuição quando o usuário sai da conta.
 
 Para manter o usuário atribuído, abra **Configurações → Outros** como administrador, ative **Desativar a atribuição automática de dispositivos aos usuários ao entrar e a remoção da atribuição ao sair** e clique em **Enviar**.

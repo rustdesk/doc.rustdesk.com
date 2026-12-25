@@ -52,6 +52,8 @@ Diese Regeln gelten beim Verbindungsaufbau. Während einer Sitzung ermöglicht *
 
 ### Benutzerzuweisung bei An- und Abmeldung beibehalten
 
+Erfordert RustDesk Server Pro 1.8.9 oder höher.
+
 Standardmäßig weist der Server das Gerät bei der Anmeldung im RustDesk-Client und bei der Aktualisierung der Sitzung dem angemeldeten Benutzer zu. Beim Abmelden hebt der Server die Zuweisung auf.
 
 Um die Zuweisung beizubehalten, aktivieren Sie als Administrator unter **Einstellungen → Sonstiges** die Option **Automatische Gerätezuweisung an Benutzer bei der Anmeldung und Aufhebung der Zuweisung bei der Abmeldung deaktivieren** und klicken Sie auf **Absenden**.

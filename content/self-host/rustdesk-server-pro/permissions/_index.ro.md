@@ -52,6 +52,8 @@ Aceste reguli se aplică la inițierea unei conexiuni. În timpul unei sesiuni, 
 
 ### Păstrarea utilizatorului atribuit la autentificare și deconectare
 
+Necesită RustDesk Server Pro 1.8.9 sau o versiune ulterioară.
+
 În mod implicit, când un utilizator se autentifică în clientul RustDesk sau când sesiunea se reînnoiește, serverul îi atribuie dispozitivul. La deconectare, serverul anulează atribuirea.
 
 Pentru a păstra utilizatorul atribuit, deschide **Setări → Altele** ca administrator, activează **Dezactivează atribuirea automată a dispozitivelor la autentificare și anularea atribuirii la deconectare** (Disable automatic device assignment to users on login and unassignment on logout) și apasă **Trimite**.

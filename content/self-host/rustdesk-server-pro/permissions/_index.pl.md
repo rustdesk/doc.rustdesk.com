@@ -52,6 +52,8 @@ Reguły te obowiązują podczas nawiązywania połączenia. W trakcie sesji opcj
 
 ### Zachowanie przypisania użytkownika przy logowaniu i wylogowywaniu
 
+Wymaga RustDesk Server Pro w wersji 1.8.9 lub nowszej.
+
 Domyślnie przy logowaniu do klienta RustDesk i odświeżaniu sesji serwer przypisuje urządzenie zalogowanemu użytkownikowi. Przy wylogowaniu serwer usuwa to przypisanie.
 
 Aby zachować przypisanie, jako administrator otwórz **Ustawienia → Inne**, włącz **Wyłącz automatyczne przypisywanie urządzeń użytkownikom przy logowaniu i usuwanie przypisania przy wylogowaniu** (Disable automatic device assignment to users on login and unassignment on logout) i kliknij **Zatwierdź**.

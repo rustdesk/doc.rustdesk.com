@@ -52,6 +52,8 @@ Queste regole si applicano all’avvio di una connessione. Durante una sessione,
 
 ### Mantenere l’utente assegnato all’accesso e alla disconnessione
 
+Richiede RustDesk Server Pro 1.8.9 o successivo.
+
 Per impostazione predefinita, quando un utente accede al client RustDesk o la sessione viene aggiornata, il server gli assegna il dispositivo. Alla disconnessione il server revoca l’assegnazione.
 
 Per mantenere l’utente assegnato, apri **Impostazioni → Altro** come amministratore, attiva **Disattiva l’assegnazione automatica dei dispositivi agli utenti all’accesso e la revoca dell’assegnazione alla disconnessione** e fai clic su **Invia**.
