@@ -74,6 +74,18 @@ Windows 클라이언트의 경우 사용자 지정 서버 구성은 생략하고
 
 ![Office-PC-01이 사용자 morgan과 장치 그룹 Office PCs에 할당되어 있고 작업 열에 편집 링크가 있는 장치 목록](/docs/en/self-host/rustdesk-server-pro/console/images/device-list.png)
 
+### 사용자 그룹 목록
+
+사용자 그룹 이름을 클릭하면 해당 그룹의 사용자를 볼 수 있습니다.
+
+![Support 구성원이 Design, Finance, Operations 그룹의 사용자에게 할당된 장치에 연결할 수 있음을 보여 주는 사용자 그룹 목록](/docs/en/self-host/rustdesk-server-pro/console/images/user-groups.png)
+
+### 장치 그룹 목록
+
+장치 그룹 이름을 클릭하면 해당 그룹의 장치를 볼 수 있습니다.
+
+![Support 그룹과 사용자 alex, sam이 Office PCs 그룹의 장치에 접근할 수 있음을 보여 주는 장치 그룹 목록](/docs/en/self-host/rustdesk-server-pro/console/images/device-groups.png)
+
 ## 기본 `admin` 사용자 외에 새 사용자 생성하기
 
 {{% notice note %}}

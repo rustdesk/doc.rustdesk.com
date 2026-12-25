@@ -64,6 +64,18 @@ Windowsクライアントの場合、カスタムサーバー設定を省略し�
 
 ![デバイス一覧で Office-PC-01 がユーザー morgan とグループ Office PCs に割り当てられ、操作列に編集リンクが表示されている。](/docs/en/self-host/rustdesk-server-pro/console/images/device-list.png)
 
+### ユーザーグループ一覧
+
+ユーザーグループ名をクリックすると、グループ内のユーザーが表示されます。
+
+![ユーザーグループ一覧。Support のメンバーは Design、Finance、Operations のユーザーに割り当てられたデバイスに接続できる。](/docs/en/self-host/rustdesk-server-pro/console/images/user-groups.png)
+
+### デバイスグループ一覧
+
+デバイスグループ名をクリックすると、グループ内のデバイスが表示されます。
+
+![デバイスグループ一覧。Support グループとユーザー alex、sam が Office PCs のデバイスにアクセスできる。](/docs/en/self-host/rustdesk-server-pro/console/images/device-groups.png)
+
 ## デフォルトの`admin`ユーザー以外の新しいユーザーの作成
 
 {{% notice note %}}

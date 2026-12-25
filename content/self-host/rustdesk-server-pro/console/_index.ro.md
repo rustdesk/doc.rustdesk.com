@@ -64,6 +64,18 @@ Poți folosi aceasta în combinație cu [config client](https://rustdesk.com/doc
 
 ![Lista de dispozitive cu Office-PC-01 atribuit utilizatorului morgan și grupului Office PCs și opțiunea Editare în coloana Acțiune](/docs/en/self-host/rustdesk-server-pro/console/images/device-list.png)
 
+### Lista grupurilor de utilizatori
+
+Fă clic pe numele unui grup de utilizatori pentru a vedea membrii grupului.
+
+![Membrii grupului Support se pot conecta la dispozitivele atribuite utilizatorilor din grupurile Design, Finance și Operations.](/docs/en/self-host/rustdesk-server-pro/console/images/user-groups.png)
+
+### Lista grupurilor de dispozitive
+
+Fă clic pe numele unui grup de dispozitive pentru a vedea dispozitivele din grup.
+
+![Grupul Support și utilizatorii alex și sam au acces la dispozitivele din grupul Office PCs.](/docs/en/self-host/rustdesk-server-pro/console/images/device-groups.png)
+
 ## Crearea unui utilizator nou în afară de utilizatorul implicit `admin`
 
 {{% notice note %}}

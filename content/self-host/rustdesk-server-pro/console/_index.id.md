@@ -64,6 +64,18 @@ Anda dapat menggabungkan metode ini dengan panduan [Konfigurasi Client](/docs/id
 
 ![Daftar perangkat dengan Office-PC-01 yang ditugaskan ke morgan dan grup Office PCs, serta opsi Edit di kolom Action](/docs/en/self-host/rustdesk-server-pro/console/images/device-list.png)
 
+### Daftar grup pengguna
+
+Klik nama grup pengguna untuk melihat anggota grup tersebut.
+
+![Daftar grup pengguna yang menunjukkan bahwa anggota Support dapat mengakses perangkat milik pengguna di grup Design, Finance, dan Operations](/docs/en/self-host/rustdesk-server-pro/console/images/user-groups.png)
+
+### Daftar grup perangkat
+
+Klik nama grup perangkat untuk melihat perangkat dalam grup tersebut.
+
+![Daftar grup perangkat yang menunjukkan bahwa grup Support serta pengguna alex dan sam dapat mengakses Office PCs](/docs/en/self-host/rustdesk-server-pro/console/images/device-groups.png)
+
 ## Membuat Akun Administrator Baru Selain Akun Default `admin`
 
 {{% notice note %}}

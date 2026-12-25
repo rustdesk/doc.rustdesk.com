@@ -64,6 +64,18 @@ RustDesk Server Pro Web 主控台是管理使用者、裝置、群組、授權�
 
 ![設備列表中的 Office-PC-01 已指派給使用者 morgan 和設備群組 Office PCs，可在操作欄按一下編輯](/docs/en/self-host/rustdesk-server-pro/console/images/device-list.png)
 
+### 使用者群組列表
+
+按一下使用者群組名稱，即可查看群組內的使用者。
+
+![使用者群組列表顯示 Support 成員可以連線到指派給 Design、Finance 及 Operations 群組使用者的裝置](/docs/en/self-host/rustdesk-server-pro/console/images/user-groups.png)
+
+### 裝置群組列表
+
+按一下裝置群組名稱，即可查看群組內的裝置。
+
+![裝置群組列表顯示 Support 使用者群組及使用者 alex 和 sam 可以存取 Office PCs 群組中的裝置](/docs/en/self-host/rustdesk-server-pro/console/images/device-groups.png)
+
 ## 建立除預設 `admin` 使用者之外的新使用者
 
 {{% notice note %}}

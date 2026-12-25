@@ -65,6 +65,18 @@ Możesz użyć tego w połączeniu z [konfiguracją klienta](https://rustdesk.co
 
 ![Lista urządzeń z komputerem Office-PC-01 przypisanym do użytkownika morgan i grupy Office PCs oraz opcją edycji w kolumnie Akcja](/docs/en/self-host/rustdesk-server-pro/console/images/device-list.png)
 
+### Lista grup użytkowników
+
+Kliknij nazwę grupy użytkowników, aby wyświetlić jej członków.
+
+![Członkowie grupy Support mogą łączyć się z urządzeniami przypisanymi użytkownikom z grup Design, Finance i Operations.](/docs/en/self-host/rustdesk-server-pro/console/images/user-groups.png)
+
+### Lista grup urządzeń
+
+Kliknij nazwę grupy urządzeń, aby wyświetlić urządzenia należące do tej grupy.
+
+![Grupa Support oraz użytkownicy alex i sam mają dostęp do urządzeń w grupie Office PCs.](/docs/en/self-host/rustdesk-server-pro/console/images/device-groups.png)
+
 ## Tworzenie nowego użytkownika innego niż domyślny użytkownik `admin`
 
 {{% notice note %}}

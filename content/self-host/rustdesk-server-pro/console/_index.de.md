@@ -59,6 +59,18 @@ Sie können dies in Verbindung mit der [Client-Konfiguration](https://rustdesk.c
 
 ![Geräteliste mit Office-PC-01, das dem Benutzer morgan und der Gruppe Office PCs zugewiesen ist. Die Spalte Aktion enthält den Link zum Bearbeiten.](/docs/en/self-host/rustdesk-server-pro/console/images/device-list.png)
 
+### Liste der Benutzergruppen
+
+Klicken Sie auf den Namen einer Benutzergruppe, um die Benutzer dieser Gruppe anzuzeigen.
+
+![Mitglieder der Benutzergruppe Support können auf Geräte zugreifen, die Benutzern in Design, Finance und Operations zugewiesen sind.](/docs/en/self-host/rustdesk-server-pro/console/images/user-groups.png)
+
+### Liste der Gerätegruppen
+
+Klicken Sie auf den Namen einer Gerätegruppe, um die Geräte dieser Gruppe anzuzeigen.
+
+![Die Gerätegruppe Office PCs erlaubt der Gruppe Support und den Benutzern alex und sam den Zugriff.](/docs/en/self-host/rustdesk-server-pro/console/images/device-groups.png)
+
 ## Neuen Benutzer erstellen, der nicht der Standardbenutzer `admin` ist
 
 {{% notice note %}}

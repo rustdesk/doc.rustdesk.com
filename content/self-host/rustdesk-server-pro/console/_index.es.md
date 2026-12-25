@@ -64,6 +64,18 @@ Puede usar esto junto con [configuración del cliente](https://rustdesk.com/docs
 
 ![Lista de dispositivos con Office-PC-01 asignado al usuario morgan y al grupo Office PCs, y la opción Editar en la columna Acción](/docs/en/self-host/rustdesk-server-pro/console/images/device-list.png)
 
+### Lista de grupos de usuarios
+
+Haga clic en el nombre de un grupo de usuarios para ver sus miembros.
+
+![Lista de grupos de usuarios donde Support puede acceder a los dispositivos asignados a usuarios de Design, Finance y Operations](/docs/en/self-host/rustdesk-server-pro/console/images/user-groups.png)
+
+### Lista de grupos de dispositivos
+
+Haga clic en el nombre de un grupo de dispositivos para ver los dispositivos que contiene.
+
+![Lista de grupos de dispositivos donde el grupo Support y los usuarios alex y sam tienen acceso a Office PCs](/docs/en/self-host/rustdesk-server-pro/console/images/device-groups.png)
+
 ## Crear un nuevo usuario diferente del usuario predeterminado `admin`
 
 {{% notice note %}}

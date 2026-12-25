@@ -74,6 +74,18 @@ You can use this in conjunction with [client config](https://rustdesk.com/docs/e
 
 ![Device List showing Office-PC-01 assigned to morgan and the Office PCs group, with Edit in the Action column](/docs/en/self-host/rustdesk-server-pro/console/images/device-list.png)
 
+### User Group List
+
+Click a user group’s name to see the users in that group.
+
+![User groups showing that Support members can connect to devices assigned to users in Design, Finance, and Operations](/docs/en/self-host/rustdesk-server-pro/console/images/user-groups.png)
+
+### Device Group List
+
+Click a device group’s name to see the devices in that group.
+
+![Device groups showing that the Support group and the users alex and sam can access Office PCs](/docs/en/self-host/rustdesk-server-pro/console/images/device-groups.png)
+
 ## Creating a new user other than the default `admin` user
 
 {{% notice note %}}

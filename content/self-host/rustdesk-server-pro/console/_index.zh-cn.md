@@ -64,6 +64,18 @@ RustDesk Server Pro Web 控制台是管理用户、设备、分组、授权、�
 
 ![设备列表中的 Office-PC-01 已分配给用户 morgan 和设备组 Office PCs，可在操作列点击编辑](/docs/en/self-host/rustdesk-server-pro/console/images/device-list.png)
 
+### 用户组列表
+
+点击用户组名称，查看组内的用户。
+
+![用户组列表显示 Support 成员可以连接分配给 Design、Finance 和 Operations 组中用户的设备](/docs/en/self-host/rustdesk-server-pro/console/images/user-groups.png)
+
+### 设备组列表
+
+点击设备组名称，查看组内的设备。
+
+![设备组列表显示 Support 用户组以及用户 alex 和 sam 可以访问 Office PCs 组中的设备](/docs/en/self-host/rustdesk-server-pro/console/images/device-groups.png)
+
 ## 创建除默认 `admin` 用户之外的新用户
 
 {{% notice note %}}
