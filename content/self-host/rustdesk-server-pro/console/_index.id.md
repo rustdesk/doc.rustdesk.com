@@ -54,6 +54,28 @@ Untuk client Windows, Anda cukup mengubah nama file installer `rustdesk.exe` men
 
 Anda dapat menggabungkan metode ini dengan panduan [Konfigurasi Client](/docs/id/self-host/client-configuration/) dan [Deployment Client](/docs/id/self-host/client-deployment/) untuk menyiapkan aplikasi client Anda.
 
+## Pengguna, perangkat, dan grup
+
+### Daftar pengguna
+
+![Daftar pengguna berisi contoh akun, peran, dan grup pengguna, dengan tombol Create dan Invite di bagian atas](/docs/en/self-host/rustdesk-server-pro/console/images/user-list.png)
+
+### Daftar perangkat
+
+![Daftar perangkat dengan Office-PC-01 yang ditugaskan ke morgan dan grup Office PCs, serta opsi Edit di kolom Action](/docs/en/self-host/rustdesk-server-pro/console/images/device-list.png)
+
+### Daftar grup pengguna
+
+Klik nama grup pengguna untuk melihat anggota grup tersebut.
+
+![Daftar grup pengguna yang menunjukkan bahwa anggota Support dapat mengakses perangkat milik pengguna di grup Design, Finance, dan Operations](/docs/en/self-host/rustdesk-server-pro/console/images/user-groups.png)
+
+### Daftar grup perangkat
+
+Klik nama grup perangkat untuk melihat perangkat dalam grup tersebut.
+
+![Daftar grup perangkat yang menunjukkan bahwa grup Support serta pengguna alex dan sam dapat mengakses Office PCs](/docs/en/self-host/rustdesk-server-pro/console/images/device-groups.png)
+
 ## Membuat Akun Administrator Baru Selain Akun Default `admin`
 
 {{% notice note %}}
@@ -554,6 +576,16 @@ Kata `view` dapat diganti dengan `enable`, `disable`, `delete`, atau `assign`.
 
 **Contoh:**  
 `./audits.py --url https://example.com --token <token> view-conn --remote 123456789 --days-ago 7`
+
+##### Memutus koneksi aktif
+
+Endpoint `POST /api/audits/disconnect` memerlukan RustDesk Server Pro 1.8.9 atau yang lebih baru. Pastikan `./audits.py -h` menampilkan perintah `disconnect`. Untuk token API administrator, atur **Audit Log Permission** ke **Read and write** (`audits: rw`).
+
+Di keluaran `view-conn`, cari koneksi yang ingin diputus dan pastikan entri tersebut menunjukkan `"running": true`. Gunakan nilai `guid` dari entri itu sebagai argumen `--audit-guid` (alias `--guid`).
+
+`./audits.py --url <url> --token <token> disconnect --audit-guid <guid>`
+
+Skrip mengirim `{"audit_guid": "<guid>"}` dan hanya melaporkan keberhasilan jika server mengembalikan `{"succ": true}`.
 
 ## Mencari Perangkat di Web Console
 1. Buka menu **Devices**.

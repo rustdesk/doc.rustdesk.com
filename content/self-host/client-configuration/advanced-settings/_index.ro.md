@@ -257,6 +257,21 @@ Portul pentru acces direct prin IP.
 | :------: | :------: | :------: | :------: |
 | N |  | 21118 | `direct-access-port=21118` |
 
+### ip-blacklist
+
+Clientul controlat blochează conexiunile primite dacă adresa IP sursă corespunde unei intrări din lista de blocare, chiar dacă `whitelist` o permite.
+
+Dispozitivul controlat necesită clientul RustDesk 1.5.6 sau o versiune ulterioară. Clienții mai vechi ignoră fără avertisment regulile `ip-blacklist` din strategiile Server Pro.
+
+**Locație**
+
+1. **Desktop** Setări → Securitate → Securitate → Folosește lista de adrese IP blocate
+2. **Mobile** Setări → Partajează ecran → Folosește lista de adrese IP blocate
+
+| Necesită instalare | Valori | Implicit | Exemplu |
+| :------: | :------: | :------: | :------: |
+| N | Adrese IPv4/IPv6 sau intervale CIDR separate prin virgule | Gol sau `,` (dezactivat) | `ip-blacklist=192.0.2.7,203.0.113.0/24,2001:db8::/64` |
+
 ### whitelist
 
 Folosește whitelist pentru IP-uri.
@@ -501,6 +516,16 @@ Controlează afișarea unui dialog de confirmare înainte de a închide toate ta
 | Install required | Values | Default | Example |
 | :------: | :------: | :------: | :------: |
 | N | Y, N | Y | `enable-confirm-closing-tabs=Y` |
+
+### allow-close-other-connections-on-remote-desktop-window-close
+
+Setează această opțiune locală la `Y` în clientul Flutter nativ de pe dispozitivul de control. Când închizi manual ultima filă sau fereastră de desktop la distanță pentru un dispozitiv, clientul închide și transferurile de fișiere, sesiunile camerei, terminalele, tunelurile TCP și conexiunile RDP cu acel dispozitiv. Conexiunile cu alte dispozitive rămân deschise.
+
+Opțiunea nu se activează dacă mai este deschisă o altă vizualizare a desktopului aceluiași dispozitiv sau dacă se întrerupe temporar conexiunea la desktop. [PR #17447](https://github.com/rustdesk/rustdesk/pull/17447)
+
+| Necesită instalare | Valori | Implicit | Exemplu |
+| :------: | :------: | :------: | :------: |
+| N | Y, N | N | `allow-close-other-connections-on-remote-desktop-window-close=Y` |
 
 ### enable-abr
 
@@ -1346,9 +1371,21 @@ Disponibil din RustDesk 1.5.4
 | :------: | :------: | :------: |
 | Y, N | N | `hide-account-password-login=Y` |
 
+### Vizibilitatea meniului pentru conexiuni de ieșire
+
+Pe clientul de control, setează o opțiune la `Y` pentru a ascunde comanda corespunzătoare din meniul cardului dispozitivului, meniul de lângă câmpul ID la distanță, submeniurile de solicitare a aprobării și bara de instrumente a sesiunii. Valoarea implicită `N` păstrează setările obișnuite ale meniurilor și ale barei de instrumente.
+
+| Opțiune | Comenzi ascunse la valoarea `Y` |
+| --- | --- |
+| `hide-view-camera-menu` | Vezi camera |
+| `hide-terminal-menu` | Terminal și Terminal (Executare ca administrator) |
+| `hide-tcp-tunneling-menu` | Tunel TCP și RDP |
+
+Poți iniția în continuare conexiuni din linia de comandă sau prin linkuri `rustdesk://` cu aceleași permisiuni pe dispozitivul la distanță. [PR #17442](https://github.com/rustdesk/rustdesk/pull/17442)
+
 ### Vizibilitatea comenzilor din bara de instrumente a sesiunii
 
-Pe clientul de pe care controlezi sesiunea, setează o opțiune la `Y` pentru a ascunde comanda corespunzătoare din bara de instrumente. Valoarea implicită `N` afișează comanda dacă platforma și dispozitivul la distanță o acceptă. De exemplu, `hide-toolbar-terminal=Y` ascunde terminalul din bara de instrumente. Utilizatorii pot porni în continuare sesiuni din ecranul principal sau de pe cardul dispozitivului.
+Pe clientul de pe care controlezi sesiunea, setează o opțiune la `Y` pentru a ascunde comanda corespunzătoare din bara de instrumente. Fiecare opțiune are valoarea implicită `N`. De exemplu, dacă setezi doar `hide-toolbar-terminal=Y`, terminalul dispare din bara de instrumente. Pe sistemele compatibile îl poți deschide în continuare din ecranul principal sau de pe cardul dispozitivului.
 
 Disponibil din RustDesk 1.5.4
 

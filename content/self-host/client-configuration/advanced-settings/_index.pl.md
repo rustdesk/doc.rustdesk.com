@@ -257,6 +257,21 @@ Port bezpośredniego dostępu poprzez IP.
 | :------: | :------: | :------: | :------: |
 | N |  | 21118 | `direct-access-port=21118` |
 
+### ip-blacklist
+
+Klient na sterowanym urządzeniu blokuje połączenia przychodzące, gdy źródłowy adres IP pasuje do wpisu na liście blokowanych adresów, nawet jeśli `whitelist` go dopuszcza.
+
+Na sterowanym urządzeniu wymagany jest klient RustDesk w wersji 1.5.6 lub nowszej. Starsze wersje ignorują reguły `ip-blacklist` ze strategii Server Pro bez ostrzeżenia.
+
+**Lokalizacja**
+
+1. **K. stacjonarny** Ustawienia → Zabezpieczenia → Zabezpieczenia → Użyj listy blokowanych adresów IP
+2. **Smartfon** Ustawienia → Udostępnianie ekranu → Użyj listy blokowanych adresów IP
+
+| Wymagana instalacja | Wartości | Domyślne | Przykład |
+| :------: | :------: | :------: | :------: |
+| N | Adresy IPv4/IPv6 lub zakresy CIDR oddzielone przecinkami | Puste pole lub `,` (wyłączone) | `ip-blacklist=192.0.2.7,203.0.113.0/24,2001:db8::/64` |
+
 ### whitelist
 
 Użyj białej listy adresów IP.
@@ -501,6 +516,16 @@ Kontroluje, czy przed zamknięciem wszystkich zdalnych kart ma być wyświetlane
 | Wymagana instalacja | Wartości | Domyślne | Przykład |
 | :------: | :------: | :------: | :------: |
 | N | Y, N | Y | `enable-confirm-closing-tabs=Y` |
+
+### allow-close-other-connections-on-remote-desktop-window-close
+
+Ustaw tę opcję lokalną na `Y` w natywnym kliencie Flutter na urządzeniu sterującym. Gdy ręcznie zamkniesz ostatnią kartę lub okno pulpitu zdalnego danego urządzenia, klient zakończy też transfery plików, sesje kamery, terminale, tunele TCP i połączenia RDP z tym urządzeniem. Połączenia z innymi urządzeniami pozostaną otwarte.
+
+Opcja nie zadziała, jeśli inny widok pulpitu tego samego urządzenia pozostaje otwarty lub połączenie z pulpitem zostanie chwilowo przerwane. [PR #17447](https://github.com/rustdesk/rustdesk/pull/17447)
+
+| Wymagana instalacja | Wartości | Domyślne | Przykład |
+| :------: | :------: | :------: | :------: |
+| N | Y, N | N | `allow-close-other-connections-on-remote-desktop-window-close=Y` |
 
 ### enable-abr
 
@@ -1346,9 +1371,21 @@ Dostępne od wersji RustDesk 1.5.4
 | :------: | :------: | :------: |
 | Y, N | N | `hide-account-password-login=Y` |
 
+### Widoczność menu połączeń wychodzących
+
+Na urządzeniu sterującym ustaw opcję na `Y`, aby ukryć odpowiednie polecenie w menu karty urządzenia, w menu obok pola zdalnego ID, w podmenu próśb o zatwierdzenie i na pasku narzędzi sesji. Domyślna wartość `N` zachowuje zwykłe ustawienia menu i paska narzędzi.
+
+| Opcja | Pozycje ukrywane przy wartości `Y` |
+| --- | --- |
+| `hide-view-camera-menu` | Podgląd kamery |
+| `hide-terminal-menu` | Terminal i Terminal (Uruchom jako administrator) |
+| `hide-tcp-tunneling-menu` | Tunelowanie TCP i RDP |
+
+Nadal można nawiązywać połączenia z wiersza poleceń lub przez łącza `rustdesk://`. Obowiązują te same uprawnienia na urządzeniu zdalnym. [PR #17442](https://github.com/rustdesk/rustdesk/pull/17442)
+
 ### Widoczność elementów paska narzędzi sesji
 
-Ustaw wartość `Y` po stronie sterującej, aby ukryć odpowiedni element paska narzędzi sesji. Domyślna wartość `N` powoduje wyświetlenie elementu, jeśli platforma i urządzenie zdalne go obsługują. Na przykład `hide-toolbar-terminal=Y` ukrywa terminal na pasku narzędzi. Użytkownicy nadal mogą uruchamiać sesje z ekranu głównego lub z karty urządzenia.
+Ustaw wartość `Y` po stronie sterującej, aby ukryć odpowiedni element paska narzędzi sesji. Każda opcja ma domyślną wartość `N`. Na przykład ustawienie wyłącznie `hide-toolbar-terminal=Y` ukrywa terminal na pasku narzędzi. W obsługiwanych systemach można go nadal otworzyć z ekranu głównego lub karty urządzenia.
 
 Dostępne od wersji RustDesk 1.5.4
 

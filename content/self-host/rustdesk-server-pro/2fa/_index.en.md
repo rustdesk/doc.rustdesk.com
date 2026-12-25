@@ -1,9 +1,13 @@
 ---
 title: 2FA
 weight: 16
-description: "Enable two-factor authentication in RustDesk Server Pro with email verification or TOTP apps such as Authy, Microsoft Authenticator, or Google Authenticator."
+description: "RustDesk Server Pro account login and incoming remote connections use separate two-factor authentication (2FA) settings. Enabling one leaves the other unchanged."
 keywords: ["rustdesk 2fa", "rustdesk totp", "rustdesk email verification", "rustdesk authenticator", "rustdesk server pro 2fa"]
 ---
+
+RustDesk Server Pro account login and incoming remote connections use separate two-factor authentication (2FA) settings. Enabling one leaves the other unchanged.
+
+## Set up 2FA for your account
 
 Use this guide to enable two-factor authentication in RustDesk Server Pro for stronger account security.
 
@@ -115,3 +119,14 @@ When 2FA is enabled, modifying account settings requires additional 2FA verifica
 {{% notice note %}}
 2FA can still be used normally after it expires. It just means that the 2FA settings haven't been changed for a long time (default 180 days). For security reasons, we recommend re-enabling 2FA, so the secret data can been updated.
 {{% /notice %}}
+
+## Enforce 2FA for account login
+
+- For existing accounts, open **Users** in the web console, select one or more users, choose **More → Enable 2FA Enforcement** and confirm.
+- For new accounts, enable **Settings → Others → Enforce 2FA for new users** and save. This setting only applies to accounts created while it is on. Turning it off leaves existing requirements in place.
+
+Enforcement requires an authenticator app (TOTP). Email verification alone is insufficient. Users who have yet to set up TOTP must sign in to the web console at their next login, scan the QR code and confirm the code before signing in to the client. To make 2FA optional again, choose **More → Disable 2FA Enforcement**. This keeps the user's existing authenticator setup.
+
+## 2FA for remote connections
+
+On the desktop receiving connections, open **Settings → Security → 2FA → Enable two-factor authentication**. Scan the QR code with an authenticator app and enter the six-digit code to finish setup. When the connecting client asks for a code, use the entry for the remote device in your app. The Server Pro account has a separate entry.

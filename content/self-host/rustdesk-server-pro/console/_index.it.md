@@ -54,6 +54,28 @@ Per i client Windows, puoi omettere la configurazione personalizzata del server 
 
 Puoi usare questo insieme alla [configurazione del client](https://rustdesk.com/docs/en/self-host/client-configuration/) e agli [script di distribuzione](https://rustdesk.com/docs/en/self-host/client-deployment/) per configurare i tuoi client.
 
+## Utenti, dispositivi e gruppi
+
+### Elenco utenti
+
+![Elenco utenti con account di esempio, ruoli e gruppi di utenti e i pulsanti Crea e Invita in alto](/docs/en/self-host/rustdesk-server-pro/console/images/user-list.png)
+
+### Elenco dispositivi
+
+![Elenco dispositivi con Office-PC-01 assegnato a morgan e al gruppo Office PCs e il comando Modifica nella colonna Azione](/docs/en/self-host/rustdesk-server-pro/console/images/device-list.png)
+
+### Elenco gruppi di utenti
+
+Fai clic sul nome di un gruppo di utenti per visualizzarne i membri.
+
+![I membri del gruppo Support possono connettersi ai dispositivi assegnati agli utenti dei gruppi Design, Finance e Operations.](/docs/en/self-host/rustdesk-server-pro/console/images/user-groups.png)
+
+### Elenco gruppi di dispositivi
+
+Fai clic sul nome di un gruppo di dispositivi per visualizzare i dispositivi del gruppo.
+
+![Il gruppo Support e gli utenti alex e sam hanno accesso ai dispositivi del gruppo Office PCs.](/docs/en/self-host/rustdesk-server-pro/console/images/device-groups.png)
+
 ## Creare un nuovo utente diverso dall'utente predefinito `admin`
 
 {{% notice note %}}
@@ -652,6 +674,16 @@ I ruoli e gli utenti di destinazione possono essere indicati anche tramite GUID.
 **Esempio:**
 
     ./audits.py --url https://example.com --token <token> view-conn --remote 123456789 --days-ago 7
+
+##### Chiudere una connessione attiva
+
+L’endpoint `POST /api/audits/disconnect` richiede RustDesk Server Pro 1.8.9 o successivo. Verifica che `./audits.py -h` mostri il comando `disconnect`. Per il token API dell’amministratore, imposta **Permesso log di audit** su **Read and write** (`audits: rw`).
+
+Nell’output di `view-conn`, individua la connessione da chiudere e verifica che nel record compaia `"running": true`. Passa il `guid` del record a `--audit-guid` (alias `--guid`).
+
+    ./audits.py --url <url> --token <token> disconnect --audit-guid <guid>
+
+Lo script invia `{"audit_guid": "<guid>"}` e segnala il successo dell’operazione solo se il server restituisce `{"succ": true}`.
 
 ## Cercare un dispositivo
 1. Vai su Dispositivi.

@@ -1,9 +1,13 @@
 ---
 title: 2FA
 weight: 16
-description: "Documentación de RustDesk sobre 2FA. Consulta guías de instalación, configuración, despliegue y solución de problemas."
+description: "La autenticación en dos pasos (2FA) para iniciar sesión en RustDesk Server Pro y para recibir conexiones remotas se configura por separado."
 keywords: ["rustdesk 2fa", "rustdesk totp", "rustdesk email verification", "rustdesk authenticator", "rustdesk server pro 2fa"]
 ---
+
+La autenticación en dos pasos (2FA) para iniciar sesión en RustDesk Server Pro y para recibir conexiones remotas se configura por separado.
+
+## Configurar la verificación de tu cuenta
 
 <!-- GEO-LOCALIZED-INTRO:START -->
 
@@ -112,3 +116,14 @@ Cuando 2FA está habilitado, modificar la configuración de la cuenta requiere v
 {{% notice note %}}
 2FA aún puede usarse normalmente después de expirar. Simplemente significa que la configuración 2FA no ha sido cambiada por mucho tiempo (por defecto 180 días). Por razones de seguridad, recomendamos volver a habilitar 2FA, para que los datos secretos puedan ser actualizados.
 {{% /notice %}}
+
+## Exigir 2FA al iniciar sesión
+
+- En la consola web, selecciona uno o varios usuarios en **Usuarios**, elige **Más → Habilitar obligatoriedad de 2FA** y confirma.
+- Activa **Configuración → Otros → Obligatoriedad de 2FA para nuevos usuarios** y guarda los cambios. Solo afecta a las cuentas creadas mientras la opción está activa. Desactivarla conserva los requisitos de las cuentas existentes.
+
+La verificación por correo no basta cuando se exige 2FA. Quienes aún no hayan configurado TOTP deben acceder primero a la consola web, escanear el código QR y confirmar el código antes de iniciar sesión en el cliente.
+
+## 2FA para conexiones remotas
+
+En el cliente de escritorio del equipo que recibe la conexión, selecciona **Ajustes → Seguridad → 2FA → Habilitar autenticación en dos pasos**. Escanea el código QR con una aplicación de autenticación e introduce el código de seis dígitos. Cuando te conectes, usa el código de ese equipo. La cuenta de Server Pro tiene su propio código.

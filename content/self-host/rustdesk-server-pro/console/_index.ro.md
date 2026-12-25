@@ -54,6 +54,28 @@ Pentru clienții Windows poți omite configurația serverului personalizat și p
 
 Poți folosi aceasta în combinație cu [config client](https://rustdesk.com/docs/en/self-host/client-configuration/) și [scripturi de deployment](https://rustdesk.com/docs/en/self-host/client-deployment/) pentru a configura clienții.
 
+## Utilizatori, dispozitive și grupuri
+
+### Lista de utilizatori
+
+![Lista de utilizatori cu exemple de conturi, roluri și grupuri și cu butoanele de creare și invitare în partea de sus](/docs/en/self-host/rustdesk-server-pro/console/images/user-list.png)
+
+### Lista de dispozitive
+
+![Lista de dispozitive cu Office-PC-01 atribuit utilizatorului morgan și grupului Office PCs și opțiunea Editare în coloana Acțiune](/docs/en/self-host/rustdesk-server-pro/console/images/device-list.png)
+
+### Lista grupurilor de utilizatori
+
+Fă clic pe numele unui grup de utilizatori pentru a vedea membrii grupului.
+
+![Membrii grupului Support se pot conecta la dispozitivele atribuite utilizatorilor din grupurile Design, Finance și Operations.](/docs/en/self-host/rustdesk-server-pro/console/images/user-groups.png)
+
+### Lista grupurilor de dispozitive
+
+Fă clic pe numele unui grup de dispozitive pentru a vedea dispozitivele din grup.
+
+![Grupul Support și utilizatorii alex și sam au acces la dispozitivele din grupul Office PCs.](/docs/en/self-host/rustdesk-server-pro/console/images/device-groups.png)
+
 ## Crearea unui utilizator nou în afară de utilizatorul implicit `admin`
 
 {{% notice note %}}
@@ -625,6 +647,15 @@ Rolurile țintă și utilizatorii pot fi specificați și prin GUID. `remove-use
 **Exemplu:**  
 `./audits.py --url https://example.com --token <token> view-conn --remote 123456789 --days-ago 7`
 
+##### Închiderea unei conexiuni active
+
+Endpointul `POST /api/audits/disconnect` necesită RustDesk Server Pro 1.8.9 sau o versiune ulterioară. Verifică dacă `./audits.py -h` afișează comanda `disconnect`. Pentru tokenul API al administratorului, setează permisiunea pentru jurnalele de audit (**Audit Log Permission**) la **Read and write** (`audits: rw`).
+
+În rezultatele comenzii `view-conn`, caută conexiunea pe care vrei să o închizi și verifică dacă înregistrarea conține `"running": true`. Transmite valoarea `guid` a înregistrării prin `--audit-guid` (alias `--guid`).
+
+`./audits.py --url <url> --token <token> disconnect --audit-guid <guid>`
+
+Scriptul trimite `{"audit_guid": "<guid>"}` și raportează succesul numai dacă serverul returnează `{"succ": true}`.
 
 ## Căutarea unui dispozitiv
 1. Mergi la Devices.

@@ -54,6 +54,28 @@ RustDesk Server Pro Web 主控台是管理使用者、裝置、群組、授權�
 
 您可以結合[客戶端設定](https://rustdesk.com/docs/zh-tw/self-host/client-configuration/)和[部署腳本](https://rustdesk.com/docs/zh-tw/self-host/client-deployment/)來設定您的客戶端。
 
+## 使用者、裝置與群組
+
+### 使用者列表
+
+![使用者列表顯示範例帳號、角色及使用者群組，右上方有建立及邀請按鈕](/docs/en/self-host/rustdesk-server-pro/console/images/user-list.png)
+
+### 裝置列表
+
+![設備列表中的 Office-PC-01 已指派給使用者 morgan 和設備群組 Office PCs，可在操作欄按一下編輯](/docs/en/self-host/rustdesk-server-pro/console/images/device-list.png)
+
+### 使用者群組列表
+
+按一下使用者群組名稱，即可查看群組內的使用者。
+
+![使用者群組列表顯示 Support 成員可以連線到指派給 Design、Finance 及 Operations 群組使用者的裝置](/docs/en/self-host/rustdesk-server-pro/console/images/user-groups.png)
+
+### 裝置群組列表
+
+按一下裝置群組名稱，即可查看群組內的裝置。
+
+![裝置群組列表顯示 Support 使用者群組及使用者 alex 和 sam 可以存取 Office PCs 群組中的裝置](/docs/en/self-host/rustdesk-server-pro/console/images/device-groups.png)
+
 ## 建立除預設 `admin` 使用者之外的新使用者
 
 {{% notice note %}}
@@ -645,6 +667,16 @@ Windows 命令列預設不會輸出結果。若要查看輸出，可使用：
 **範例：**
 
     ./audits.py --url https://example.com --token <token> view-conn --remote 123456789 --days-ago 7
+
+##### 中斷進行中的連線
+
+`POST /api/audits/disconnect` 介面需要 RustDesk Server Pro 1.8.9 或更新版本。請確認 `./audits.py -h` 的輸出中有 `disconnect` 指令。管理員建立 API 權杖時，須將**稽核日誌權限**設為 **Read and write**（讀寫，`audits: rw`）。
+
+在 `view-conn` 的輸出中找出要中斷的連線，確認該筆記錄顯示 `"running": true`，再將該筆記錄的 `guid` 傳給 `--audit-guid`（別名為 `--guid`）。
+
+    ./audits.py --url <url> --token <token> disconnect --audit-guid <guid>
+
+指令碼會送出 `{"audit_guid": "<guid>"}`。只有伺服器傳回 `{"succ": true}` 時，指令碼才會回報成功。
 
 ## 搜尋裝置
 1. 進入裝置頁面。

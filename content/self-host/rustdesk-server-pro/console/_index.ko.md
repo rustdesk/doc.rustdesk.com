@@ -64,6 +64,28 @@ Windows 클라이언트의 경우 사용자 지정 서버 구성은 생략하고
 
 이 기능은 [client config](/docs/ko/self-host/client-configuration/) 및 [deployment scripts](/docs/ko/self-host/client-deployment/)와 함께 사용하여 클라이언트를 설정하는 데 활용할 수 있습니다.
 
+## 사용자, 장치 및 그룹
+
+### 사용자 목록
+
+![예시 계정과 역할, 사용자 그룹이 표시되고 오른쪽 상단에 만들기 및 초대 버튼이 있는 사용자 목록](/docs/en/self-host/rustdesk-server-pro/console/images/user-list.png)
+
+### 장치 목록
+
+![Office-PC-01이 사용자 morgan과 장치 그룹 Office PCs에 할당되어 있고 작업 열에 편집 링크가 있는 장치 목록](/docs/en/self-host/rustdesk-server-pro/console/images/device-list.png)
+
+### 사용자 그룹 목록
+
+사용자 그룹 이름을 클릭하면 해당 그룹의 사용자를 볼 수 있습니다.
+
+![Support 구성원이 Design, Finance, Operations 그룹의 사용자에게 할당된 장치에 연결할 수 있음을 보여 주는 사용자 그룹 목록](/docs/en/self-host/rustdesk-server-pro/console/images/user-groups.png)
+
+### 장치 그룹 목록
+
+장치 그룹 이름을 클릭하면 해당 그룹의 장치를 볼 수 있습니다.
+
+![Support 그룹과 사용자 alex, sam이 Office PCs 그룹의 장치에 접근할 수 있음을 보여 주는 장치 그룹 목록](/docs/en/self-host/rustdesk-server-pro/console/images/device-groups.png)
+
 ## 기본 `admin` 사용자 외에 새 사용자 생성하기
 
 {{% notice note %}}
@@ -628,6 +650,16 @@ view는 `enable`, `disable`, `delete` 또는 `assign`로 대체할 수 있습니
 
 **예제:**  
 `./audits.py --url https://example.com --token <token> view-conn --remote 123456789 --days-ago 7`
+
+##### 활성 연결 끊기
+
+`POST /api/audits/disconnect` 엔드포인트를 사용하려면 RustDesk Server Pro 1.8.9 이상이 필요합니다. `./audits.py -h` 출력에 `disconnect` 명령이 표시되는지 확인하세요. 관리자 API 토큰의 **감사 로그 권한**을 **Read and write**(`audits: rw`)로 설정하세요.
+
+`view-conn` 출력에서 끊으려는 연결을 찾고 `"running": true`로 표시되는지 확인하세요. 해당 레코드의 `guid`를 `--audit-guid`(별칭 `--guid`)에 전달하세요.
+
+`./audits.py --url <url> --token <token> disconnect --audit-guid <guid>`
+
+스크립트는 `{"audit_guid": "<guid>"}`를 전송하며 서버가 `{"succ": true}`를 반환할 때만 성공으로 처리합니다.
 
 ## 장치 검색
 1. 장치로 이동하세요.

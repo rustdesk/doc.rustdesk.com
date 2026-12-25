@@ -37,7 +37,7 @@ In **Dispositivi**, fai clic su **Modifica** accanto al dispositivo remoto. Sele
 
 ![Assegnazione del dispositivo con morgan come utente e Office PCs come gruppo](/docs/en/self-host/rustdesk-server-pro/permissions/images/device-assignment.png)
 
-Un dispositivo può avere un utente e un gruppo di dispositivi assegnati. Anche il login sul client remoto può assegnare il dispositivo all’utente. Per l’assegnazione tramite script, usa il comando `--assign` del client con `--user_name` o `--device_group_name`. Consulta [Assegnazione tramite Token dalla Linea di Comando](/docs/it/self-host/rustdesk-server-pro/console/#assegnazione-tramite-token-dalla-linea-di-comando).
+Un dispositivo può avere un utente e un gruppo di dispositivi assegnati. Per l’assegnazione tramite script, usa il comando `--assign` del client con `--user_name` o `--device_group_name`. Consulta [Assegnazione tramite Token dalla Linea di Comando](/docs/it/self-host/rustdesk-server-pro/console/#assegnazione-tramite-token-dalla-linea-di-comando).
 
 | Assegnazione del dispositivo remoto | Chi può connettersi |
 | --- | --- |
@@ -49,6 +49,16 @@ Un dispositivo può avere un utente e un gruppo di dispositivi assegnati. Anche 
 Un dispositivo disabilitato rifiuta le connessioni. Un utente disabilitato non può avviare connessioni e anche i dispositivi a lui assegnati le rifiutano, persino quando una regola di gruppo consentirebbe l’accesso.
 
 Queste regole si applicano all’avvio di una connessione. Durante una sessione, **Impostazioni → Altro → Consenti allo scambio ruoli di ignorare il controllo degli accessi** consente di invertire i ruoli anche quando le regole di login o di accesso bloccherebbero la connessione in senso inverso. L’opzione è disattivata per impostazione predefinita. Un dispositivo disabilitato continua a rifiutare la connessione.
+
+### Mantenere l’utente assegnato all’accesso e alla disconnessione
+
+Richiede RustDesk Server Pro 1.8.9 o successivo.
+
+Per impostazione predefinita, quando un utente accede al client RustDesk o la sessione viene aggiornata, il server gli assegna il dispositivo. Alla disconnessione il server revoca l’assegnazione.
+
+Per mantenere l’utente assegnato, apri **Impostazioni → Altro** come amministratore, attiva **Disattiva l’assegnazione automatica dei dispositivi agli utenti all’accesso e la revoca dell’assegnazione alla disconnessione** e fai clic su **Invia**.
+
+Con questa opzione attiva, *Office-PC-01* rimane assegnato a *morgan* anche se un altro utente accede e poi si disconnette. Se il dispositivo non ha un utente assegnato, il campo rimane vuoto. Gli amministratori possono ancora assegnare gli utenti manualmente o tramite `preset-user-name` in un client personalizzato.
 
 ## Accesso tra gruppi di utenti
 

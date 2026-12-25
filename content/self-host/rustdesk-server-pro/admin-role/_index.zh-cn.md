@@ -98,7 +98,7 @@ keywords: ["rustdesk admin role", "rustdesk delegated admin", "rustdesk server p
 
 ## 在一台服务器上管理多个部门
 
-多个部门可以共用一套 RustDesk Server Pro。中央 IT 团队保留完整的管理员权限，各部门负责本部门的日常管理。下面以一所大学的化学系和物理系为例。
+在多租户场景下，多个部门可以共用一套 RustDesk Server Pro，各自独立管理本部门的用户和设备。以一所大学为例，中央 IT 团队保留完整的管理员权限，并通过组范围角色将化学系和物理系管理员的权限分别限定在各自的用户组和设备组内。
 
 ### 配置部门访问权限
 

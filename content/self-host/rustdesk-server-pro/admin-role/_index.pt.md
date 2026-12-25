@@ -94,7 +94,7 @@ Há duas formas de atribuir Funções de Administrador a usuários:
 
 ## Gerenciar vários departamentos em um único servidor
 
-Vários departamentos podem compartilhar uma instalação do RustDesk Server Pro. A equipe central de TI mantém os privilégios de administrador e delega a gestão diária a cada departamento. O exemplo a seguir usa os departamentos de química e física de uma universidade.
+Em um ambiente multilocatário, vários departamentos compartilham uma instalação do RustDesk Server Pro e cada um gerencia seus próprios usuários e dispositivos de forma independente. Neste exemplo de uma universidade, a equipe central de TI mantém todos os privilégios de administrador e usa funções com escopo de grupo para limitar as permissões dos administradores de química e física aos grupos de usuários e dispositivos dos respectivos departamentos.
 
 ### Configurar o acesso de cada departamento
 

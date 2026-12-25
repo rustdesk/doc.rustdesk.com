@@ -94,7 +94,7 @@ Există două moduri de a atribui Roluri de Administrator utilizatorilor:
 
 ## Gestionarea mai multor departamente pe un singur server
 
-Mai multe departamente pot folosi aceeași instalare RustDesk Server Pro. Echipa IT centrală păstrează drepturile complete de administrator și deleagă fiecărui departament administrarea curentă. Exemplul de mai jos prezintă departamentele de chimie și fizică ale unei universități.
+Într-un mediu multi-tenant, mai multe departamente folosesc aceeași instalare RustDesk Server Pro și fiecare își administrează independent utilizatorii și dispozitivele. În exemplul universității, echipa IT centrală păstrează toate drepturile de administrator și folosește roluri limitate la grupuri pentru a restrânge drepturile administratorilor de chimie și fizică la grupurile de utilizatori și dispozitive ale propriului departament.
 
 ### Configurarea accesului pentru fiecare departament
 

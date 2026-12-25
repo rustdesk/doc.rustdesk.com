@@ -256,6 +256,21 @@ Puerto de acceso directo por IP.
 | :------: | :------: | :------: | :------: |
 | N |  | 21118 | `direct-access-port=21118` |
 
+### ip-blacklist
+
+El cliente controlado bloquea las conexiones entrantes cuya IP de origen coincide con una entrada, aunque `whitelist` también la permita.
+
+El dispositivo controlado requiere el cliente RustDesk 1.5.6 o posterior. Los clientes anteriores ignoran sin avisar las reglas de `ip-blacklist` de las estrategias de Server Pro.
+
+**Ubicación**
+
+1. **Escritorio** Ajustes → Seguridad → Seguridad → Usar la lista de bloqueo de IP
+2. **Móvil** Ajustes → Compartir pantalla → Usar la lista de bloqueo de IP
+
+| Instalación requerida | Valores | Predeterminado | Ejemplo |
+| :------: | :------: | :------: | :------: |
+| N | Direcciones IPv4/IPv6 o rangos CIDR separados por comas | Vacío o `,` (desactivado) | `ip-blacklist=192.0.2.7,203.0.113.0/24,2001:db8::/64` |
+
 ### whitelist
 
 Usar lista blanca de IP.
@@ -500,6 +515,16 @@ Controla si mostrar un diálogo de confirmación antes de cerrar todas las pesta
 | Instalación requerida | Valores | Predeterminado | Ejemplo |
 | :------: | :------: | :------: | :------: |
 | N | Y, N | Y | `enable-confirm-closing-tabs=Y` |
+
+### allow-close-other-connections-on-remote-desktop-window-close
+
+Establezca esta opción local en `Y` en el cliente Flutter nativo del dispositivo de control. Al cerrar manualmente la última pestaña o ventana de escritorio remoto de un equipo, el cliente también cierra las transferencias de archivos, sesiones de cámara, terminales, túneles TCP y conexiones RDP con ese equipo. Las conexiones con otros equipos siguen abiertas.
+
+La opción no se activa si queda abierta otra vista del escritorio del mismo equipo o si la conexión se interrumpe temporalmente. [PR #17447](https://github.com/rustdesk/rustdesk/pull/17447)
+
+| Instalación requerida | Valores | Predeterminado | Ejemplo |
+| :------: | :------: | :------: | :------: |
+| N | Y, N | N | `allow-close-other-connections-on-remote-desktop-window-close=Y` |
 
 ### enable-abr
 
@@ -1334,9 +1359,21 @@ Disponible desde RustDesk 1.5.4
 | :------: | :------: | :------: |
 | Y, N | N | `hide-account-password-login=Y` |
 
+### Visibilidad del menú de conexiones salientes
+
+En el cliente de control, establezca una opción en `Y` para ocultar la acción correspondiente en el menú de la tarjeta del equipo, el menú junto al ID remoto, los submenús de solicitud de aprobación y la barra de herramientas de la sesión. El valor predeterminado `N` conserva los ajustes habituales de los menús y la barra.
+
+| Opción | Entradas ocultas con `Y` |
+| --- | --- |
+| `hide-view-camera-menu` | Ver cámara |
+| `hide-terminal-menu` | Terminal y Terminal (Ejecutar como administrador) |
+| `hide-tcp-tunneling-menu` | Túnel TCP y RDP |
+
+Puede seguir iniciando conexiones desde la línea de comandos o con enlaces `rustdesk://`. Se mantienen los permisos del equipo remoto. [PR #17442](https://github.com/rustdesk/rustdesk/pull/17442)
+
 ### Visibilidad de la barra de herramientas de la sesión
 
-Establezca una opción en `Y` en el cliente que controla la sesión para ocultar la entrada correspondiente en la barra de herramientas. El valor predeterminado es `N`, que muestra la entrada si la plataforma y el equipo remoto la admiten. Por ejemplo, `hide-toolbar-terminal=Y` oculta la entrada Terminal. Los usuarios pueden seguir iniciando sesiones desde la pantalla de inicio o la tarjeta del equipo remoto.
+Establezca una opción en `Y` en el cliente que controla la sesión para ocultar la entrada correspondiente en la barra de herramientas. El valor predeterminado es `N`. Por ejemplo, si solo establece `hide-toolbar-terminal=Y`, Terminal se oculta en la barra y sigue disponible en la pantalla de inicio y en la tarjeta del equipo cuando sea compatible.
 
 Disponible desde RustDesk 1.5.4
 

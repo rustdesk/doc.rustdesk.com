@@ -54,6 +54,28 @@ Para clientes de Windows, puede omitir la configuración personalizada del servi
 
 Puede usar esto junto con [configuración del cliente](https://rustdesk.com/docs/en/self-host/client-configuration/) y [scripts de implementación](https://rustdesk.com/docs/en/self-host/client-deployment/) para configurar sus clientes.
 
+## Usuarios, dispositivos y grupos
+
+### Lista de usuarios
+
+![Lista de usuarios con cuentas de ejemplo, roles y grupos de usuarios, y los botones Crear e Invitar en la parte superior](/docs/en/self-host/rustdesk-server-pro/console/images/user-list.png)
+
+### Lista de dispositivos
+
+![Lista de dispositivos con Office-PC-01 asignado al usuario morgan y al grupo Office PCs, y la opción Editar en la columna Acción](/docs/en/self-host/rustdesk-server-pro/console/images/device-list.png)
+
+### Lista de grupos de usuarios
+
+Haga clic en el nombre de un grupo de usuarios para ver sus miembros.
+
+![Lista de grupos de usuarios donde Support puede acceder a los dispositivos asignados a usuarios de Design, Finance y Operations](/docs/en/self-host/rustdesk-server-pro/console/images/user-groups.png)
+
+### Lista de grupos de dispositivos
+
+Haga clic en el nombre de un grupo de dispositivos para ver los dispositivos que contiene.
+
+![Lista de grupos de dispositivos donde el grupo Support y los usuarios alex y sam tienen acceso a Office PCs](/docs/en/self-host/rustdesk-server-pro/console/images/device-groups.png)
+
 ## Crear un nuevo usuario diferente del usuario predeterminado `admin`
 
 {{% notice note %}}
@@ -643,6 +665,16 @@ Los roles y usuarios también pueden indicarse mediante GUID. `remove-users` bor
 **Ejemplo:**
 
     ./audits.py --url https://example.com --token <token> view-conn --remote 123456789 --days-ago 7
+
+##### Desconectar una sesión activa
+
+El endpoint `POST /api/audits/disconnect` requiere RustDesk Server Pro 1.8.9 o posterior. Compruebe que `./audits.py -h` muestre el comando `disconnect`. En el token de API del administrador, establezca **Permiso de registro de auditoría** en **Read and write** (`audits: rw`).
+
+En la salida de `view-conn`, busque la conexión que desea cerrar y compruebe que tenga `"running": true`. Pase el `guid` de ese registro a `--audit-guid` (alias `--guid`).
+
+    ./audits.py --url <url> --token <token> disconnect --audit-guid <guid>
+
+El script envía `{"audit_guid": "<guid>"}` y solo indica que la operación se ha completado correctamente si el servidor devuelve `{"succ": true}`.
 
 ## Buscar un dispositivo
 1. Vaya a Dispositivos.

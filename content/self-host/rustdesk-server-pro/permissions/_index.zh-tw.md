@@ -37,7 +37,7 @@ keywords: ["RustDesk 存取控制", "裝置存取權限", "使用者群組存取
 
 ![裝置編輯視窗中，使用者為 morgan，裝置群組為 Office PCs](/docs/en/self-host/rustdesk-server-pro/permissions/images/device-assignment.png)
 
-一台裝置最多可指派給一位使用者及一個裝置群組。使用者在遠端用戶端登入，也可以將該裝置指派給自己。若要透過指令碼指派，請使用用戶端的 `--assign` 指令搭配 `--user_name` 或 `--device_group_name`。請參閱[透過命令列使用Token分配](/docs/zh-tw/self-host/rustdesk-server-pro/console/#透過命令列使用token分配)。
+一台裝置最多可指派給一位使用者及一個裝置群組。若要透過指令碼指派，請使用用戶端的 `--assign` 指令搭配 `--user_name` 或 `--device_group_name`。請參閱[透過命令列使用Token分配](/docs/zh-tw/self-host/rustdesk-server-pro/console/#透過命令列使用token分配)。
 
 | 遠端裝置的指派狀態 | 誰可以連線 |
 | --- | --- |
@@ -49,6 +49,16 @@ keywords: ["RustDesk 存取控制", "裝置存取權限", "使用者群組存取
 已停用的裝置會拒絕連線。已停用的使用者無法發起連線，指派給該使用者的裝置也會拒絕連線，即使群組規則原本允許存取。
 
 上述規則適用於建立新連線時。在既有的工作階段中，若啟用**設定 → 其他 → 允許互換控制端時略過存取控制**，即使登入要求或存取規則原本會封鎖反向連線，雙方仍可互換控制端。此選項預設關閉。已停用的裝置仍會拒絕連線。
+
+### 登入和登出時保留裝置的使用者指派
+
+需要 RustDesk Server Pro 1.8.9 或更新版本。
+
+依預設，使用者在 RustDesk 用戶端登入或更新工作階段時，伺服器會將裝置指派給目前登入的使用者。登出時，伺服器會取消指派。
+
+若要保留原本的指派，管理員可在網頁主控台的**設定 → 其他**中啟用**停用登入時自動將裝置指派給使用者及登出時自動解除指派**（Disable automatic device assignment to users on login and unassignment on logout），再按**提交**。
+
+啟用後，即使其他使用者在 *Office-PC-01* 上登入、更新工作階段或登出，裝置仍指派給 *morgan*。原本未指派使用者的裝置也會維持原狀。管理員仍可手動指派使用者，或透過自訂用戶端的 `preset-user-name` 預先指派。
 
 ## 使用者群組存取設定
 

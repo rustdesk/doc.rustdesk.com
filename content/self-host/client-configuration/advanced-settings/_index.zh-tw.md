@@ -257,6 +257,21 @@ RustDesk 自訂客戶端中的進階設定允許管理員在發佈前預先定�
 | :------: | :------: | :------: | :------: |
 | 否 |  | 21118 | `direct-access-port=21118` |
 
+### ip-blacklist
+
+如果來源 IP 在黑名單中，即使白名單（`whitelist`）也包含該位址，受控端仍會拒絕連線。
+
+受控端需使用 RustDesk 用戶端 1.5.6 或更新版本。舊版用戶端會忽略 Server Pro 策略中的 `ip-blacklist` 規則，且不會顯示警告。
+
+**位置**
+
+1. **桌面** 設定 → 安全 → 安全 → 封鎖黑名單上的 IP 連線
+2. **行動裝置** 設定 → 螢幕分享 → 封鎖黑名單上的 IP 連線
+
+| 安裝需要 | 值 | 預設值 | 範例 |
+| :------: | :------: | :------: | :------: |
+| 否 | IPv4、IPv6 位址或 CIDR 網段，以半形逗號分隔 | 留空或填入 `,`（停用） | `ip-blacklist=192.0.2.7,203.0.113.0/24,2001:db8::/64` |
+
 ### whitelist
 
 使用IP白名單。
@@ -501,6 +516,16 @@ ar, bg, ca, cs, da, de, el, en, eo, es, et, fa, fr, he, hr, hu, id, it, ja, ko, 
 | 安裝需要 | 值 | 預設值 | 範例 |
 | :------: | :------: | :------: | :------: |
 | 否 | Y, N | Y | `enable-confirm-closing-tabs=Y` |
+
+### allow-close-other-connections-on-remote-desktop-window-close
+
+在控制端的原生 Flutter 用戶端將此本機選項設為 `Y`。手動關閉某台裝置的最後一個遠端桌面分頁或視窗時，用戶端也會關閉與該裝置之間的檔案傳輸、相機工作階段、終端機、TCP 通道和 RDP 連線。其他裝置的連線不受影響。
+
+若同一裝置仍有其他桌面檢視開啟，或桌面連線只是暫時中斷，則不會觸發此選項。 [PR #17447](https://github.com/rustdesk/rustdesk/pull/17447)
+
+| 安裝需要 | 值 | 預設值 | 範例 |
+| :------: | :------: | :------: | :------: |
+| 否 | Y, N | N | `allow-close-other-connections-on-remote-desktop-window-close=Y` |
 
 ### enable-abr
 
@@ -1346,9 +1371,21 @@ https://github.com/rustdesk/rustdesk-server-pro/issues/276
 | :------: | :------: | :------: |
 | Y, N | N | `hide-account-password-login=Y` |
 
+### 連出連線選單的可見性
+
+在控制端將任一選項設為 `Y`，即可在裝置卡片選單、遠端 ID 欄位旁的選單、請求核准子選單及工作階段工具列中隱藏對應項目。預設值為 `N`，沿用原有的選單和工具列設定。
+
+| 選項 | 設為 `Y` 時隱藏的選單項目 |
+| --- | --- |
+| `hide-view-camera-menu` | 檢視相機 |
+| `hide-terminal-menu` | 終端機、終端機（以系統管理員身分執行） |
+| `hide-tcp-tunneling-menu` | TCP 通道和 RDP |
+
+仍可透過命令列或 `rustdesk://` 連結發起連線，受控端的權限要求維持不變。 [PR #17442](https://github.com/rustdesk/rustdesk/pull/17442)
+
 ### 工作階段工具列的顯示選項
 
-在控制端將任一選項設為 `Y`，即可隱藏工作階段工具列的對應項目。各選項預設為 `N`，在平台與遠端裝置支援該功能時顯示對應項目。例如，`hide-toolbar-terminal=Y` 會隱藏工具列上的終端機。使用者仍可從主畫面或裝置卡片啟動工作階段。
+在控制端將任一選項設為 `Y`，即可隱藏工作階段工具列的對應項目。各選項預設為 `N`。例如，僅設定 `hide-toolbar-terminal=Y` 會隱藏工具列上的終端機。在支援終端機的環境中，仍可從主畫面或裝置卡片開啟終端機。
 
 自 RustDesk 1.5.4 起可用
 

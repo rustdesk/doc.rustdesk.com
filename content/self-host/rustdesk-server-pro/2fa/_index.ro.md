@@ -1,9 +1,13 @@
 ---
 title: 2FA
 weight: 16
-description: "Documentație RustDesk pentru 2FA. Găsiți ghiduri de instalare, configurare, implementare și depanare."
+description: "Autentificarea în doi pași (2FA) pentru accesul la contul RustDesk Server Pro și pentru conexiunile la distanță primite se configurează separat."
 keywords: ["rustdesk 2fa", "rustdesk totp", "rustdesk email verification", "rustdesk authenticator", "rustdesk server pro 2fa"]
 ---
+
+Autentificarea în doi pași (2FA) pentru accesul la contul RustDesk Server Pro și pentru conexiunile la distanță primite se configurează separat.
+
+## Configurați verificarea contului propriu
 
 <!-- GEO-LOCALIZED-INTRO:START -->
 
@@ -111,3 +115,14 @@ După ce 2FA este activat, modificarea setărilor contului va necesita verificar
 {{% notice note %}}
 2FA poate fi folosit în continuare chiar și după ce apare ca "expirat". Aceasta înseamnă doar că setările 2FA nu au fost actualizate o perioadă (implicit 180 de zile). Din motive de securitate, recomandăm reactivarea 2FA pentru a regenera secretul.
 {{% /notice %}}
+
+## Impuneți 2FA la autentificarea în cont
+
+- În consola web, deschideți **Users**, selectați unul sau mai mulți utilizatori, alegeți **More → Enable 2FA Enforcement** și confirmați.
+- Activați **Settings → Others → Enforce 2FA for new users** și salvați. Opțiunea se aplică doar conturilor create cât timp este activă. Dezactivarea ei păstrează cerințele pentru conturile existente.
+
+Când 2FA este obligatorie, verificarea prin e-mail nu este suficientă. Utilizatorii care nu au configurat TOTP trebuie mai întâi să scaneze codul QR și să confirme codul în consola web înainte de a se autentifica în client.
+
+## 2FA pentru conexiunile la distanță
+
+În clientul desktop de pe calculatorul care primește conexiunea, alegeți **Setări → Securitate → 2FA → Activează autentificarea în doi pași (2FA)**. Scanați codul QR cu aplicația de autentificare și introduceți codul de șase cifre. La conectare, folosiți codul calculatorului la distanță când vi se solicită. Contul Server Pro are un cod separat.

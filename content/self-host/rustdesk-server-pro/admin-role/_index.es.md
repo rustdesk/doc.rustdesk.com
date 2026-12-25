@@ -98,7 +98,7 @@ Hay dos formas de asignar Roles de Administrador a usuarios:
 
 ## Gestionar varios departamentos en un mismo servidor
 
-Varios departamentos pueden compartir una instalación de RustDesk Server Pro. El equipo central de TI conserva todos los privilegios de administración y delega la gestión diaria en cada departamento. En este ejemplo se usan los departamentos de química y física de una universidad.
+En un entorno multiinquilino, varios departamentos comparten una instalación de RustDesk Server Pro y cada uno administra sus propios usuarios y dispositivos de forma independiente. En este ejemplo universitario, el equipo central de TI conserva todos los privilegios de administración y usa roles con alcance de grupo para limitar a los administradores de química y física a los grupos de usuarios y dispositivos de su departamento.
 
 ### Configurar el acceso de los departamentos
 

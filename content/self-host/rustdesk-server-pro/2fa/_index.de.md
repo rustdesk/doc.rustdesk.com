@@ -1,9 +1,13 @@
 ---
 title: 2FA
 weight: 16
-description: "RustDesk-Dokumentation zu 2FA. Hier finden Sie Anleitungen zur Installation, Konfiguration, Bereitstellung und Fehlerbehebung."
+description: "Die Zwei-Faktor-Authentifizierung (2FA) für die Anmeldung bei RustDesk Server Pro und für eingehende Fernverbindungen wird getrennt eingerichtet."
 keywords: ["rustdesk 2fa", "rustdesk totp", "rustdesk email verification", "rustdesk authenticator", "rustdesk server pro 2fa"]
 ---
+
+Die Zwei-Faktor-Authentifizierung (2FA) für die Anmeldung bei RustDesk Server Pro und für eingehende Fernverbindungen wird getrennt eingerichtet.
+
+## Anmeldung für das eigene Konto einrichten
 
 <!-- GEO-LOCALIZED-INTRO:START -->
 
@@ -112,3 +116,14 @@ Wenn 2FA aktiviert ist, erfordert die Änderung von Kontoeinstellungen eine zus�
 {{% notice note %}}
 2FA kann auch nach Ablauf der Gültigkeit noch normal verwendet werden. Es bedeutet nur, dass die 2FA-Einstellungen über einen längeren Zeitraum nicht geändert wurden (Standardwert 180 Tage). Aus Sicherheitsgründen empfehlen wir, 2FA erneut zu aktivieren, damit die geheimen Daten aktualisiert werden können.
 {{% /notice %}}
+
+## 2FA für die Kontoanmeldung vorschreiben
+
+- Wählen Sie in der Webkonsole unter **Benutzer** einen oder mehrere Benutzer aus. Klicken Sie auf **Mehr → 2FA-Pflicht aktivieren** und bestätigen Sie die Auswahl.
+- Aktivieren Sie **Einstellungen → Sonstiges → 2FA-Pflicht für neue Benutzer** und speichern Sie die Einstellung. Sie gilt nur für Konten, die während dieser Zeit angelegt werden. Eine spätere Deaktivierung ändert bestehende Konten nicht.
+
+Die 2FA-Pflicht erfordert TOTP. Eine E-Mail-Bestätigung allein reicht nicht aus. Wer TOTP noch nicht eingerichtet hat, muss bei der nächsten Anmeldung zuerst in der Webkonsole den QR-Code scannen und den Code bestätigen, bevor die Anmeldung im Client möglich ist.
+
+## 2FA für Fernverbindungen
+
+Wählen Sie auf dem Zielrechner im Desktop-Client **Einstellungen → Sicherheit → 2FA → Zwei-Faktor-Authentifizierung aktivieren**. Scannen Sie den QR-Code mit einer Authenticator-App und geben Sie den sechsstelligen Code ein. Verwenden Sie bei einer Verbindungsanfrage den Code für den Zielrechner. Das Server-Pro-Konto hat einen eigenen Code.

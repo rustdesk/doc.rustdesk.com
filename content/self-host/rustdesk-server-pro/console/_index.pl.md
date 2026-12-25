@@ -55,6 +55,28 @@ W przypadku klientów Windows możesz pominąć niestandardową konfigurację se
 
 Możesz użyć tego w połączeniu z [konfiguracją klienta](https://rustdesk.com/docs/pl/self-host/client-configuration/) i [skryptami wdrożeniowymi](https://rustdesk.com/docs/pl/self-host/client-deployment/), aby skonfigurować swoich klientów.
 
+## Użytkownicy, urządzenia i grupy
+
+### Lista użytkowników
+
+![Lista użytkowników z przykładowymi kontami, rolami i grupami oraz przyciskami tworzenia kont i wysyłania zaproszeń](/docs/en/self-host/rustdesk-server-pro/console/images/user-list.png)
+
+### Lista urządzeń
+
+![Lista urządzeń z komputerem Office-PC-01 przypisanym do użytkownika morgan i grupy Office PCs oraz opcją edycji w kolumnie Akcja](/docs/en/self-host/rustdesk-server-pro/console/images/device-list.png)
+
+### Lista grup użytkowników
+
+Kliknij nazwę grupy użytkowników, aby wyświetlić jej członków.
+
+![Członkowie grupy Support mogą łączyć się z urządzeniami przypisanymi użytkownikom z grup Design, Finance i Operations.](/docs/en/self-host/rustdesk-server-pro/console/images/user-groups.png)
+
+### Lista grup urządzeń
+
+Kliknij nazwę grupy urządzeń, aby wyświetlić urządzenia należące do tej grupy.
+
+![Grupa Support oraz użytkownicy alex i sam mają dostęp do urządzeń w grupie Office PCs.](/docs/en/self-host/rustdesk-server-pro/console/images/device-groups.png)
+
 ## Tworzenie nowego użytkownika innego niż domyślny użytkownik `admin`
 
 {{% notice note %}}
@@ -652,6 +674,17 @@ Role docelowe i użytkowników można również podawać za pomocą GUID. `remov
 **Przykład:**
 
     ./audits.py --url https://example.com --token <token> view-conn --remote 123456789 --days-ago 7
+
+##### Rozłączanie aktywnego połączenia
+
+Punkt końcowy `POST /api/audits/disconnect` wymaga RustDesk Server Pro w wersji 1.8.9 lub nowszej. Sprawdź, czy `./audits.py -h` wyświetla polecenie `disconnect`. Dla tokenu API administratora ustaw uprawnienia do dziennika audytu (**Audit Log Permission**) na **Read and write** (`audits: rw`).
+
+W wynikach `view-conn` znajdź połączenie, które chcesz zakończyć, i sprawdź, czy wpis zawiera `"running": true`. Przekaż wartość `guid` tego wpisu jako argument `--audit-guid` (alias `--guid`).
+
+    ./audits.py --url <url> --token <token> disconnect --audit-guid <guid>
+
+Skrypt wysyła `{"audit_guid": "<guid>"}` i potwierdza powodzenie operacji tylko wtedy, gdy serwer zwróci `{"succ": true}`.
+
 ## Przypisywanie użytkowników/strategii/grup urządzeń do urządzeń przez konsolę webową
 
 Użytkownik to użytkownik RustDesk zalogowany na urządzeniu lub przypisany do urządzenia poprzez kliknięcie **Edytuj** obok urządzenia, kliknięcie w pole **Użytkownik** i wybranie swojego użytkownika z rozwijanego menu.  
@@ -854,6 +887,8 @@ zobacz [tutaj](https://github.com/rustdesk/rustdesk/discussions/6377#discussionc
 **Przykład:**
 
     ./audits.py --url https://example.com --token <token> view-conn --remote 123456789 --days-ago 7
+
+[Rozłączanie aktywnego połączenia](#rozłączanie-aktywnego-połączenia) (`audits.py disconnect`)
 
 ## Wyszukiwanie urządzenia
 1. Przejdź do sekcji Urządzenia.

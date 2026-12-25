@@ -1,9 +1,13 @@
 ---
 title: 2FA
 weight: 16
-description: "Documentazione RustDesk su 2FA. Consulta le guide per installazione, configurazione, distribuzione e risoluzione dei problemi."
+description: "L’autenticazione a due fattori (2FA) per l’accesso all’account RustDesk Server Pro e per le connessioni remote in ingresso si configura separatamente."
 keywords: ["rustdesk 2fa", "rustdesk totp", "rustdesk email verification", "rustdesk authenticator", "rustdesk server pro 2fa"]
 ---
+
+L’autenticazione a due fattori (2FA) per l’accesso all’account RustDesk Server Pro e per le connessioni remote in ingresso si configura separatamente.
+
+## Configurare la verifica del proprio account
 
 <!-- GEO-LOCALIZED-INTRO:START -->
 
@@ -112,3 +116,14 @@ Quando 2FA è abilitato, modificare le impostazioni dell'account richiede verifi
 {{% notice note %}}
 2FA può ancora essere usato normalmente dopo la scadenza. Significa solo che le impostazioni 2FA non sono state cambiate per molto tempo (default 180 giorni). Per motivi di sicurezza, raccomandiamo di riabilitare 2FA, così i dati segreti possono essere aggiornati.
 {{% /notice %}}
+
+## Richiedere la 2FA per accedere all’account
+
+- Nella console web, apri **Utenti**, seleziona uno o più utenti, scegli **Più → Abilita obbligo 2FA** e conferma.
+- Attiva **Impostazioni → Altro → Obbligo 2FA per nuovi utenti** e salva. L’opzione si applica solo agli account creati mentre è attiva. Disattivarla lascia invariati gli obblighi degli account esistenti.
+
+Quando la 2FA è obbligatoria, la verifica via email da sola non basta. Chi non ha ancora configurato TOTP deve prima accedere alla console web, scansionare il codice QR e confermare il codice per poter accedere dal client.
+
+## 2FA per le connessioni remote
+
+Nel client desktop del computer che riceve la connessione, scegli **Impostazioni → Sicurezza → 2FA → Abilita autenticazione a due fattori**. Scansiona il codice QR con un’app di autenticazione e inserisci il codice a sei cifre. Quando ti connetti, usa il codice associato al computer remoto. L’account Server Pro ha un codice distinto.

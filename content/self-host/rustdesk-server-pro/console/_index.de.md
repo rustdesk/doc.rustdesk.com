@@ -49,6 +49,28 @@ Bei Windows-Clients können Sie die benutzerdefinierte Serverkonfiguration wegla
 
 Sie können dies in Verbindung mit der [Client-Konfiguration](https://rustdesk.com/docs/de/self-host/client-configuration/) und den [Bereitstellungsskripten](https://rustdesk.com/docs/de/self-host/client-deployment/) zur Einrichtung Ihrer Clients verwenden.
 
+## Benutzer, Geräte und Gruppen
+
+### Benutzerliste
+
+![Benutzerliste mit Beispielkonten, Rollen und Benutzergruppen sowie den Schaltflächen zum Erstellen und Einladen](/docs/en/self-host/rustdesk-server-pro/console/images/user-list.png)
+
+### Geräteliste
+
+![Geräteliste mit Office-PC-01, das dem Benutzer morgan und der Gruppe Office PCs zugewiesen ist. Die Spalte Aktion enthält den Link zum Bearbeiten.](/docs/en/self-host/rustdesk-server-pro/console/images/device-list.png)
+
+### Liste der Benutzergruppen
+
+Klicken Sie auf den Namen einer Benutzergruppe, um die Benutzer dieser Gruppe anzuzeigen.
+
+![Mitglieder der Benutzergruppe Support können auf Geräte zugreifen, die Benutzern in Design, Finance und Operations zugewiesen sind.](/docs/en/self-host/rustdesk-server-pro/console/images/user-groups.png)
+
+### Liste der Gerätegruppen
+
+Klicken Sie auf den Namen einer Gerätegruppe, um die Geräte dieser Gruppe anzuzeigen.
+
+![Die Gerätegruppe Office PCs erlaubt der Gruppe Support und den Benutzern alex und sam den Zugriff.](/docs/en/self-host/rustdesk-server-pro/console/images/device-groups.png)
+
 ## Neuen Benutzer erstellen, der nicht der Standardbenutzer `admin` ist
 
 {{% notice note %}}
@@ -622,6 +644,15 @@ Rollen und Benutzer können auch per GUID angegeben werden. `remove-users` entfe
 **Beispiel:**  
     ./audits.py --url https://example.com --token <token> view-conn --remote 123456789 --days-ago 7
 
+##### Aktive Verbindung trennen
+
+Der Endpunkt `POST /api/audits/disconnect` erfordert RustDesk Server Pro 1.8.9 oder höher. Prüfen Sie, ob `./audits.py -h` den Befehl `disconnect` auflistet. Setzen Sie für das API-Token des Administrators die **Audit-Log-Berechtigung** auf **Read and write** (`audits: rw`).
+
+Suchen Sie in der Ausgabe von `view-conn` die gewünschte Verbindung mit `"running": true`. Übergeben Sie die `guid` dieses Eintrags an `--audit-guid` (Alias `--guid`).
+
+    ./audits.py --url <url> --token <token> disconnect --audit-guid <guid>
+
+Das Skript sendet `{"audit_guid": "<guid>"}` und meldet nur dann Erfolg, wenn der Server `{"succ": true}` zurückgibt.
 
 ## Suche nach einem Gerät
 1. Gehen Sie zu Geräte.

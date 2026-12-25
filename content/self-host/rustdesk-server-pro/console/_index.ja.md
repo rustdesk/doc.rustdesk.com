@@ -54,6 +54,28 @@ Windowsクライアントの場合、カスタムサーバー設定を省略し�
 
 これを[クライアント設定](https://rustdesk.com/docs/en/self-host/client-configuration/)と[デプロイメントスクリプト](https://rustdesk.com/docs/en/self-host/client-deployment/)と組み合わせて使用し、クライアントを設定できます。
 
+## ユーザー、デバイス、グループ
+
+### ユーザー一覧
+
+![サンプルアカウント、ロール、ユーザーグループを示すユーザー一覧。右上に作成と招待のボタンがある。](/docs/en/self-host/rustdesk-server-pro/console/images/user-list.png)
+
+### デバイス一覧
+
+![デバイス一覧で Office-PC-01 がユーザー morgan とグループ Office PCs に割り当てられ、操作列に編集リンクが表示されている。](/docs/en/self-host/rustdesk-server-pro/console/images/device-list.png)
+
+### ユーザーグループ一覧
+
+ユーザーグループ名をクリックすると、グループ内のユーザーが表示されます。
+
+![ユーザーグループ一覧。Support のメンバーは Design、Finance、Operations のユーザーに割り当てられたデバイスに接続できる。](/docs/en/self-host/rustdesk-server-pro/console/images/user-groups.png)
+
+### デバイスグループ一覧
+
+デバイスグループ名をクリックすると、グループ内のデバイスが表示されます。
+
+![デバイスグループ一覧。Support グループとユーザー alex、sam が Office PCs のデバイスにアクセスできる。](/docs/en/self-host/rustdesk-server-pro/console/images/device-groups.png)
+
 ## デフォルトの`admin`ユーザー以外の新しいユーザーの作成
 
 {{% notice note %}}
@@ -643,6 +665,16 @@ Windowsのコマンドラインはデフォルトでは出力を表示しませ�
 **例：**
 
     ./audits.py --url https://example.com --token <token> view-conn --remote 123456789 --days-ago 7
+
+##### 接続中のセッションを切断する
+
+`POST /api/audits/disconnect` を使用するには RustDesk Server Pro 1.8.9 以降が必要です。`./audits.py -h` の出力に `disconnect` コマンドが表示されることを確認してください。管理者の API トークンの **監査ログ権限** を **Read and write**（`audits: rw`）に設定してください。
+
+`view-conn` の出力から切断する接続を探し、`"running": true` と表示されていることを確認します。そのレコードの `guid` を `--audit-guid`（別名 `--guid`）に指定します。
+
+    ./audits.py --url <url> --token <token> disconnect --audit-guid <guid>
+
+スクリプトは `{"audit_guid": "<guid>"}` を送信し、サーバーが `{"succ": true}` を返した場合にのみ成功を報告します。
 
 ## デバイスの検索
 1. デバイスに移動します。

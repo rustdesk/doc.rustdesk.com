@@ -54,6 +54,28 @@ RustDesk Server Pro Web 控制台是管理用户、设备、分组、授权、�
 
 您可以结合[客户端配置](https://rustdesk.com/docs/zh-cn/self-host/client-configuration/)和[部署脚本](https://rustdesk.com/docs/zh-cn/self-host/client-deployment/)来设置您的客户端。
 
+## 用户、设备和群组
+
+### 用户列表
+
+![用户列表显示示例账号、角色和用户组，右上方有创建和邀请按钮](/docs/en/self-host/rustdesk-server-pro/console/images/user-list.png)
+
+### 设备列表
+
+![设备列表中的 Office-PC-01 已分配给用户 morgan 和设备组 Office PCs，可在操作列点击编辑](/docs/en/self-host/rustdesk-server-pro/console/images/device-list.png)
+
+### 用户组列表
+
+点击用户组名称，查看组内的用户。
+
+![用户组列表显示 Support 成员可以连接分配给 Design、Finance 和 Operations 组中用户的设备](/docs/en/self-host/rustdesk-server-pro/console/images/user-groups.png)
+
+### 设备组列表
+
+点击设备组名称，查看组内的设备。
+
+![设备组列表显示 Support 用户组以及用户 alex 和 sam 可以访问 Office PCs 组中的设备](/docs/en/self-host/rustdesk-server-pro/console/images/device-groups.png)
+
 ## 创建除默认 `admin` 用户之外的新用户
 
 {{% notice note %}}
@@ -648,6 +670,15 @@ Windows 命令行默认无输出，如需查看输出，可使用如下方式运
 
     ./audits.py --url https://example.com --token <token> view-conn --remote 123456789 --days-ago 7
 
+##### 断开活动连接
+
+`POST /api/audits/disconnect` 接口需要 RustDesk Server Pro 1.8.9 或更高版本。请确认 `./audits.py -h` 的输出中有 `disconnect` 命令。管理员创建 API 令牌时，需将**审计日志权限**设为 **Read and write**（读写，`audits: rw`）。
+
+在 `view-conn` 的输出中找到要断开的连接，确认记录中有 `"running": true`。将这条记录的 `guid` 传给 `--audit-guid`（别名 `--guid`）。
+
+    ./audits.py --url <url> --token <token> disconnect --audit-guid <guid>
+
+脚本发送的请求体为 `{"audit_guid": "<guid>"}`。只有服务器返回 `{"succ": true}` 时，脚本才会报告成功。
 
 ## 搜索设备
 1. 进入设备页面。
