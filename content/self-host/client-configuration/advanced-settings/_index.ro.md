@@ -261,7 +261,7 @@ Portul pentru acces direct prin IP.
 
 Clientul controlat blochează conexiunile primite dacă adresa IP sursă corespunde unei intrări din lista de blocare, chiar dacă `whitelist` o permite.
 
-Pentru a aplica `ip-blacklist` printr-o strategie Server Pro, clientul controlat trebuie să includă modificările din [PR #17759](https://github.com/rustdesk/rustdesk/pull/17759). Clienții mai vechi ignoră regula fără avertisment.
+Dispozitivul controlat necesită clientul RustDesk 1.5.6 sau o versiune ulterioară. Clienții mai vechi ignoră fără avertisment regulile `ip-blacklist` din strategiile Server Pro.
 
 **Locație**
 

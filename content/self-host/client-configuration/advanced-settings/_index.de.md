@@ -260,7 +260,7 @@ Port für direkten IP-Zugriff.
 
 Der gesteuerte Client blockiert eingehende Verbindungen, deren Quell-IP auf der Sperrliste steht, selbst wenn `whitelist` sie zulässt.
 
-Damit eine Server-Pro-Strategie mit `ip-blacklist` greift, muss der gesteuerte Client die Änderungen aus [PR #17759](https://github.com/rustdesk/rustdesk/pull/17759) enthalten. Ältere Clients ignorieren die Regel ohne Warnung.
+Auf dem gesteuerten Gerät muss der RustDesk-Client in Version 1.5.6 oder höher laufen. Ältere Clients ignorieren `ip-blacklist` aus Server-Pro-Strategien ohne Warnung.
 
 **Ort**
 

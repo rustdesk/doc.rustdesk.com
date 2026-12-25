@@ -269,7 +269,7 @@ LAN 검색 후, 로컬에서 지원된다면 [WOL](https://en.wikipedia.org/wiki
 
 제어받는 클라이언트는 출발지 IP가 차단 목록에 있으면 `whitelist`에서 허용한 주소라도 연결을 거부합니다.
 
-Server Pro 정책으로 `ip-blacklist`를 적용하려면 제어받는 클라이언트에 [PR #17759](https://github.com/rustdesk/rustdesk/pull/17759) 변경 사항이 포함되어 있어야 합니다. 이전 클라이언트는 경고 없이 규칙을 무시합니다.
+제어받는 장치에는 RustDesk 클라이언트 1.5.6 이상이 필요합니다. 이전 클라이언트는 Server Pro 정책의 `ip-blacklist` 규칙을 경고 없이 무시합니다.
 
 **위치**
 

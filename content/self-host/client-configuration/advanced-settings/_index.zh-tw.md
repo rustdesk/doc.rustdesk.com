@@ -261,7 +261,7 @@ RustDesk 自訂客戶端中的進階設定允許管理員在發佈前預先定�
 
 如果來源 IP 在黑名單中，即使白名單（`whitelist`）也包含該位址，受控端仍會拒絕連線。
 
-透過 Server Pro 策略設定 `ip-blacklist` 時，受控端必須包含 [PR #17759](https://github.com/rustdesk/rustdesk/pull/17759) 的變更。舊版用戶端會忽略此規則，且不會顯示警告。
+受控端需使用 RustDesk 用戶端 1.5.6 或更新版本。舊版用戶端會忽略 Server Pro 策略中的 `ip-blacklist` 規則，且不會顯示警告。
 
 **位置**
 

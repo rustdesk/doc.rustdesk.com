@@ -270,7 +270,7 @@ Direct IP access port.
 
 The controlled client rejects incoming connections from listed IP addresses and subnets, even if `whitelist` allows them.
 
-To enforce `ip-blacklist` from a Server Pro strategy, the controlled client must include [PR #17759](https://github.com/rustdesk/rustdesk/pull/17759). Older clients ignore the rule without warning.
+The controlled device must run RustDesk client 1.5.6 or later. Older clients silently ignore `ip-blacklist` rules from Server Pro strategies.
 
 **Location**
 

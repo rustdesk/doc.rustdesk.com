@@ -261,7 +261,7 @@ Port bezpośredniego dostępu poprzez IP.
 
 Klient na sterowanym urządzeniu blokuje połączenia przychodzące, gdy źródłowy adres IP pasuje do wpisu na liście blokowanych adresów, nawet jeśli `whitelist` go dopuszcza.
 
-Aby zastosować `ip-blacklist` w ramach strategii Server Pro, klient na sterowanym urządzeniu musi zawierać zmiany z [PR #17759](https://github.com/rustdesk/rustdesk/pull/17759). Starsze wersje ignorują regułę bez ostrzeżenia.
+Na sterowanym urządzeniu wymagany jest klient RustDesk w wersji 1.5.6 lub nowszej. Starsze wersje ignorują reguły `ip-blacklist` ze strategii Server Pro bez ostrzeżenia.
 
 **Lokalizacja**
 

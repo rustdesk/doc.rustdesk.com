@@ -260,7 +260,7 @@ Porta di accesso IP diretto.
 
 Il client controllato blocca le connessioni in ingresso se l’IP di origine rientra nell’elenco di blocco, anche quando `whitelist` lo consente.
 
-Per applicare `ip-blacklist` tramite una strategia di Server Pro, il client controllato deve includere le modifiche della [PR #17759](https://github.com/rustdesk/rustdesk/pull/17759). I client meno recenti ignorano la regola senza avviso.
+Il dispositivo controllato richiede il client RustDesk 1.5.6 o successivo. I client precedenti ignorano senza avviso le regole `ip-blacklist` delle strategie di Server Pro.
 
 **Posizione**
 

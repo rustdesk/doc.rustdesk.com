@@ -270,7 +270,7 @@ Nomor port yang digunakan untuk akses langsung via IP.
 
 Klien yang dikendalikan memblokir koneksi masuk jika IP sumber cocok dengan entri dalam daftar blokir, meskipun `whitelist` mengizinkannya.
 
-Untuk menerapkan `ip-blacklist` melalui strategi Server Pro, klien yang dikendalikan harus menyertakan perubahan dari [PR #17759](https://github.com/rustdesk/rustdesk/pull/17759). Klien lama mengabaikan aturan ini tanpa peringatan.
+Perangkat yang dikendalikan memerlukan klien RustDesk 1.5.6 atau yang lebih baru. Klien lama mengabaikan aturan `ip-blacklist` dari strategi Server Pro tanpa peringatan.
 
 **Lokasi**
 

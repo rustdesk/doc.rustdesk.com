@@ -261,7 +261,7 @@ RustDesk 自定义客户端中的高级设置允许管理员在发布前预定�
 
 如果源 IP 在黑名单中，即使白名单（`whitelist`）也包含该地址，被控端仍会拒绝连接。
 
-通过 Server Pro 策略下发 `ip-blacklist` 时，被控端必须包含 [PR #17759](https://github.com/rustdesk/rustdesk/pull/17759) 的改动。旧版客户端会忽略该规则，且不会提示。
+被控端需要使用 RustDesk 客户端 1.5.6 或更高版本。旧版客户端会忽略 Server Pro 策略下发的 `ip-blacklist` 规则，且不会提示。
 
 **位置**
 
