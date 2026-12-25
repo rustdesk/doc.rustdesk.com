@@ -644,6 +644,16 @@ Los roles y usuarios también pueden indicarse mediante GUID. `remove-users` bor
 
     ./audits.py --url https://example.com --token <token> view-conn --remote 123456789 --days-ago 7
 
+##### Desconectar una sesión activa
+
+Compruebe que `./audits.py -h` muestre el comando `disconnect` y que Server Pro admita `POST /api/audits/disconnect`. En el token de API del administrador, establezca **Permiso de registro de auditoría** en **Read and write** (`audits: rw`).
+
+En la salida de `view-conn`, busque la conexión que desea cerrar y compruebe que tenga `"running": true`. Pase el `guid` de ese registro a `--audit-guid` (alias `--guid`).
+
+    ./audits.py --url <url> --token <token> disconnect --audit-guid <guid>
+
+El script envía `{"audit_guid": "<guid>"}` y solo indica que la operación se ha completado correctamente si el servidor devuelve `{"succ": true}`.
+
 ## Buscar un dispositivo
 1. Vaya a Dispositivos.
 2. En el Campo de Búsqueda de Nombre de Dispositivo escriba el nombre y haga clic en `Consultar` o presione <kbd>Enter</kbd>.

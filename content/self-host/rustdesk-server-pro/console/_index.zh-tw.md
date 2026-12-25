@@ -646,6 +646,16 @@ Windows 命令列預設不會輸出結果。若要查看輸出，可使用：
 
     ./audits.py --url https://example.com --token <token> view-conn --remote 123456789 --days-ago 7
 
+##### 中斷進行中的連線
+
+請確認 `./audits.py -h` 的輸出中有 `disconnect` 指令，且 Server Pro 支援 `POST /api/audits/disconnect`。管理員建立 API 權杖時，須將**稽核日誌權限**設為 **Read and write**（讀寫，`audits: rw`）。
+
+在 `view-conn` 的輸出中找出要中斷的連線，確認該筆記錄顯示 `"running": true`，再將該筆記錄的 `guid` 傳給 `--audit-guid`（別名為 `--guid`）。
+
+    ./audits.py --url <url> --token <token> disconnect --audit-guid <guid>
+
+指令碼會送出 `{"audit_guid": "<guid>"}`。只有伺服器傳回 `{"succ": true}` 時，指令碼才會回報成功。
+
 ## 搜尋裝置
 1. 進入裝置頁面。
 2. 在裝置名稱搜尋欄位中輸入名稱並點選 `查詢` 或按 <kbd>Enter</kbd>。

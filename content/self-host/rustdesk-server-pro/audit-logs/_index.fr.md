@@ -65,6 +65,8 @@ Après la déconnexion depuis la console web, le côté contrôleur voit un mess
 
 ![Message déconnecté par la console](/docs/en/self-host/rustdesk-server-pro/audit-logs/images/disconnected-by-console.png)
 
+Les administrateurs peuvent aussi fermer une connexion active avec [`audits.py disconnect`](/docs/fr/self-host/rustdesk-server-pro/console/#fermer-une-connexion-active) si leur jeton d’API autorise la lecture et l’écriture des journaux d’audit.
+
 ## Journaux des transferts de fichiers
 
 Allez dans **Journaux > Fichier** pour consulter l’activité de transfert de fichiers.

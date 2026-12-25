@@ -555,6 +555,16 @@ Kata `view` dapat diganti dengan `enable`, `disable`, `delete`, atau `assign`.
 **Contoh:**  
 `./audits.py --url https://example.com --token <token> view-conn --remote 123456789 --days-ago 7`
 
+##### Memutus koneksi aktif
+
+Pastikan `./audits.py -h` menampilkan perintah `disconnect` dan Server Pro mendukung `POST /api/audits/disconnect`. Untuk token API administrator, atur **Audit Log Permission** ke **Read and write** (`audits: rw`).
+
+Di keluaran `view-conn`, cari koneksi yang ingin diputus dan pastikan entri tersebut menunjukkan `"running": true`. Gunakan nilai `guid` dari entri itu sebagai argumen `--audit-guid` (alias `--guid`).
+
+`./audits.py --url <url> --token <token> disconnect --audit-guid <guid>`
+
+Skrip mengirim `{"audit_guid": "<guid>"}` dan hanya melaporkan keberhasilan jika server mengembalikan `{"succ": true}`.
+
 ## Mencari Perangkat di Web Console
 1. Buka menu **Devices**.
 2. Masukkan ID atau nama perangkat pada kolom pencarian dan klik **Query** atau tekan <kbd>Enter</kbd>.

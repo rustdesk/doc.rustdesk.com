@@ -65,6 +65,8 @@ RustDesk Server Pro 웹 콘솔의 감사 로그는 관리자가 원격 액세스
 
 ![콘솔에서 연결 끊김 메시지](/docs/en/self-host/rustdesk-server-pro/audit-logs/images/disconnected-by-console.png)
 
+관리자는 감사 로그 읽기 및 쓰기 권한이 있는 API 토큰으로 [`audits.py disconnect`](/docs/ko/self-host/rustdesk-server-pro/console/#활성-연결-끊기) 명령을 실행해 활성 연결을 끊을 수도 있습니다.
+
 ## 파일 전송 로그
 
 파일 전송 활동을 검토하려면 **로그 > 파일** 로 이동합니다.

@@ -653,6 +653,16 @@ As funções e os usuários de destino também podem ser informados por GUID. `r
 
     ./audits.py --url https://example.com --token <token> view-conn --remote 123456789 --days-ago 7
 
+##### Encerrar uma conexão ativa
+
+Verifique se `./audits.py -h` lista o comando `disconnect` e se o Server Pro é compatível com `POST /api/audits/disconnect`. No token de API do administrador, defina **Permissão de log de auditoria** como **Read and write** (`audits: rw`).
+
+Na saída de `view-conn`, localize a conexão que deseja encerrar e confirme que o registro contém `"running": true`. Passe o `guid` desse registro para `--audit-guid` (alias `--guid`).
+
+    ./audits.py --url <url> --token <token> disconnect --audit-guid <guid>
+
+O script envia `{"audit_guid": "<guid>"}` e só informa que a operação foi bem-sucedida quando o servidor retorna `{"succ": true}`.
+
 ## Procurando por um dispositivo
 1. Vá para Dispositivos.
 2. No Campo de Pesquisa de Nome do Dispositivo, digite o nome e clique em `Consultar` ou pressione <kbd>Enter</kbd>.

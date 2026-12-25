@@ -65,6 +65,8 @@ Nachdem die Verbindung über die Webkonsole getrennt wurde, sieht die steuernde 
 
 ![Von der Konsole getrennt](/docs/en/self-host/rustdesk-server-pro/audit-logs/images/disconnected-by-console.png)
 
+Administratoren können eine aktive Verbindung auch mit [`audits.py disconnect`](/docs/de/self-host/rustdesk-server-pro/console/#aktive-verbindung-trennen) trennen. Das API-Token benötigt Lese- und Schreibzugriff auf die Audit-Protokolle.
+
 ## Dateiübertragungsprotokolle
 
 Gehen Sie zu **Protokolle > Datei**, um Dateiübertragungen zu prüfen.

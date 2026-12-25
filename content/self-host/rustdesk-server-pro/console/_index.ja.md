@@ -644,6 +644,16 @@ Windowsのコマンドラインはデフォルトでは出力を表示しませ�
 
     ./audits.py --url https://example.com --token <token> view-conn --remote 123456789 --days-ago 7
 
+##### 接続中のセッションを切断する
+
+`./audits.py -h` の出力に `disconnect` コマンドが表示され、Server Pro が `POST /api/audits/disconnect` に対応していることを確認してください。管理者の API トークンの **監査ログ権限** を **Read and write**（`audits: rw`）に設定してください。
+
+`view-conn` の出力から切断する接続を探し、`"running": true` と表示されていることを確認します。そのレコードの `guid` を `--audit-guid`（別名 `--guid`）に指定します。
+
+    ./audits.py --url <url> --token <token> disconnect --audit-guid <guid>
+
+スクリプトは `{"audit_guid": "<guid>"}` を送信し、サーバーが `{"succ": true}` を返した場合にのみ成功を報告します。
+
 ## デバイスの検索
 1. デバイスに移動します。
 2. デバイス名検索フィールドに名前を入力し、`クエリ`をクリックするか<kbd>Enter</kbd>を押します。

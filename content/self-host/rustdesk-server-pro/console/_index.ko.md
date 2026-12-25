@@ -629,6 +629,16 @@ view는 `enable`, `disable`, `delete` 또는 `assign`로 대체할 수 있습니
 **예제:**  
 `./audits.py --url https://example.com --token <token> view-conn --remote 123456789 --days-ago 7`
 
+##### 활성 연결 끊기
+
+`./audits.py -h` 출력에 `disconnect` 명령이 표시되고 Server Pro가 `POST /api/audits/disconnect`를 지원하는지 확인하세요. 관리자 API 토큰의 **감사 로그 권한**을 **Read and write**(`audits: rw`)로 설정하세요.
+
+`view-conn` 출력에서 끊으려는 연결을 찾고 `"running": true`로 표시되는지 확인하세요. 해당 레코드의 `guid`를 `--audit-guid`(별칭 `--guid`)에 전달하세요.
+
+`./audits.py --url <url> --token <token> disconnect --audit-guid <guid>`
+
+스크립트는 `{"audit_guid": "<guid>"}`를 전송하며 서버가 `{"succ": true}`를 반환할 때만 성공으로 처리합니다.
+
 ## 장치 검색
 1. 장치로 이동하세요.
 2. 장치 이름 검색 필드에 이름을 입력하고 `Query`를 클릭하거나 <kbd>Enter</kbd> 키를 누르세요.

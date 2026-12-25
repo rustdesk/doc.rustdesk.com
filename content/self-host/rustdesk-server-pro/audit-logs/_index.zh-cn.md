@@ -65,6 +65,8 @@ RustDesk Server Pro Web 控制台中的审计日志可帮助管理员查看远�
 
 ![被控制台断开消息](/docs/en/self-host/rustdesk-server-pro/audit-logs/images/disconnected-by-console.png)
 
+管理员也可以使用具有审计日志读写权限的 API 令牌，通过 [`audits.py disconnect`](/docs/zh-cn/self-host/rustdesk-server-pro/console/#断开活动连接) 断开活动连接。
+
 ## 文件传输日志
 
 进入 **日志 > 文件**，查看文件传输活动。

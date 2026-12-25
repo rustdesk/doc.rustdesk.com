@@ -622,6 +622,15 @@ Rollen und Benutzer können auch per GUID angegeben werden. `remove-users` entfe
 **Beispiel:**  
     ./audits.py --url https://example.com --token <token> view-conn --remote 123456789 --days-ago 7
 
+##### Aktive Verbindung trennen
+
+Prüfen Sie, ob `./audits.py -h` den Befehl `disconnect` auflistet und Server Pro `POST /api/audits/disconnect` unterstützt. Setzen Sie für das API-Token des Administrators die **Audit-Log-Berechtigung** auf **Read and write** (`audits: rw`).
+
+Suchen Sie in der Ausgabe von `view-conn` die gewünschte Verbindung mit `"running": true`. Übergeben Sie die `guid` dieses Eintrags an `--audit-guid` (Alias `--guid`).
+
+    ./audits.py --url <url> --token <token> disconnect --audit-guid <guid>
+
+Das Skript sendet `{"audit_guid": "<guid>"}` und meldet nur dann Erfolg, wenn der Server `{"succ": true}` zurückgibt.
 
 ## Suche nach einem Gerät
 1. Gehen Sie zu Geräte.

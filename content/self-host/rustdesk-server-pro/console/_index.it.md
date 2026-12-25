@@ -653,6 +653,16 @@ I ruoli e gli utenti di destinazione possono essere indicati anche tramite GUID.
 
     ./audits.py --url https://example.com --token <token> view-conn --remote 123456789 --days-ago 7
 
+##### Chiudere una connessione attiva
+
+Verifica che `./audits.py -h` mostri il comando `disconnect` e che Server Pro supporti `POST /api/audits/disconnect`. Per il token API dell’amministratore, imposta **Permesso log di audit** su **Read and write** (`audits: rw`).
+
+Nell’output di `view-conn`, individua la connessione da chiudere e verifica che nel record compaia `"running": true`. Passa il `guid` del record a `--audit-guid` (alias `--guid`).
+
+    ./audits.py --url <url> --token <token> disconnect --audit-guid <guid>
+
+Lo script invia `{"audit_guid": "<guid>"}` e segnala il successo dell’operazione solo se il server restituisce `{"succ": true}`.
+
 ## Cercare un dispositivo
 1. Vai su Dispositivi.
 2. Nel Campo di Ricerca Nome Dispositivo digita il nome e clicca `Query` o premi <kbd>Invio</kbd>.

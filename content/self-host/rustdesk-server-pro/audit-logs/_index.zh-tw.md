@@ -65,6 +65,8 @@ RustDesk Server Pro Web 主控台中的稽核日誌可協助管理員檢視遠�
 
 ![被主控台中斷訊息](/docs/en/self-host/rustdesk-server-pro/audit-logs/images/disconnected-by-console.png)
 
+管理員也可以使用具有稽核日誌讀寫權限的 API 權杖，透過 [`audits.py disconnect`](/docs/zh-tw/self-host/rustdesk-server-pro/console/#中斷進行中的連線) 中斷進行中的連線。
+
 ## 檔案傳輸日誌
 
 進入 **日誌 > 檔案**，檢視檔案傳輸活動。

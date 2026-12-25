@@ -625,6 +625,15 @@ Rolurile țintă și utilizatorii pot fi specificați și prin GUID. `remove-use
 **Exemplu:**  
 `./audits.py --url https://example.com --token <token> view-conn --remote 123456789 --days-ago 7`
 
+##### Închiderea unei conexiuni active
+
+Verifică dacă `./audits.py -h` afișează comanda `disconnect` și dacă Server Pro acceptă `POST /api/audits/disconnect`. Pentru tokenul API al administratorului, setează permisiunea pentru jurnalele de audit (**Audit Log Permission**) la **Read and write** (`audits: rw`).
+
+În rezultatele comenzii `view-conn`, caută conexiunea pe care vrei să o închizi și verifică dacă înregistrarea conține `"running": true`. Transmite valoarea `guid` a înregistrării prin `--audit-guid` (alias `--guid`).
+
+`./audits.py --url <url> --token <token> disconnect --audit-guid <guid>`
+
+Scriptul trimite `{"audit_guid": "<guid>"}` și raportează succesul numai dacă serverul returnează `{"succ": true}`.
 
 ## Căutarea unui dispozitiv
 1. Mergi la Devices.

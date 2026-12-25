@@ -643,6 +643,16 @@ Les rôles et les utilisateurs peuvent également être indiqués par GUID. `rem
 
     ./audits.py --url https://example.com --token <token> view-conn --remote 123456789 --days-ago 7
 
+##### Fermer une connexion active
+
+Vérifiez que `./audits.py -h` affiche la commande `disconnect` et que Server Pro prend en charge `POST /api/audits/disconnect`. Pour le jeton d’API de l’administrateur, réglez **Permission de journal d’audit** sur **Read and write** (`audits: rw`).
+
+Dans la sortie de `view-conn`, repérez la connexion à fermer et vérifiez que son entrée indique `"running": true`. Passez le `guid` de cette entrée à `--audit-guid` (alias `--guid`).
+
+    ./audits.py --url <url> --token <token> disconnect --audit-guid <guid>
+
+Le script envoie `{"audit_guid": "<guid>"}` et ne signale la réussite de l’opération que si le serveur renvoie `{"succ": true}`.
+
 ## Rechercher un appareil
 1. Allez dans Appareils.
 2. Dans le Champ de Recherche de Nom d'Appareil, tapez le nom et cliquez `Requête` ou appuyez sur <kbd>Entrée</kbd>.

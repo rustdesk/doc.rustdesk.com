@@ -652,6 +652,17 @@ Role docelowe i użytkowników można również podawać za pomocą GUID. `remov
 **Przykład:**
 
     ./audits.py --url https://example.com --token <token> view-conn --remote 123456789 --days-ago 7
+
+##### Rozłączanie aktywnego połączenia
+
+Sprawdź, czy `./audits.py -h` wyświetla polecenie `disconnect` i czy Server Pro obsługuje `POST /api/audits/disconnect`. Dla tokenu API administratora ustaw uprawnienia do dziennika audytu (**Audit Log Permission**) na **Read and write** (`audits: rw`).
+
+W wynikach `view-conn` znajdź połączenie, które chcesz zakończyć, i sprawdź, czy wpis zawiera `"running": true`. Przekaż wartość `guid` tego wpisu jako argument `--audit-guid` (alias `--guid`).
+
+    ./audits.py --url <url> --token <token> disconnect --audit-guid <guid>
+
+Skrypt wysyła `{"audit_guid": "<guid>"}` i potwierdza powodzenie operacji tylko wtedy, gdy serwer zwróci `{"succ": true}`.
+
 ## Przypisywanie użytkowników/strategii/grup urządzeń do urządzeń przez konsolę webową
 
 Użytkownik to użytkownik RustDesk zalogowany na urządzeniu lub przypisany do urządzenia poprzez kliknięcie **Edytuj** obok urządzenia, kliknięcie w pole **Użytkownik** i wybranie swojego użytkownika z rozwijanego menu.  
@@ -854,6 +865,8 @@ zobacz [tutaj](https://github.com/rustdesk/rustdesk/discussions/6377#discussionc
 **Przykład:**
 
     ./audits.py --url https://example.com --token <token> view-conn --remote 123456789 --days-ago 7
+
+[Rozłączanie aktywnego połączenia](#rozłączanie-aktywnego-połączenia) (`audits.py disconnect`)
 
 ## Wyszukiwanie urządzenia
 1. Przejdź do sekcji Urządzenia.

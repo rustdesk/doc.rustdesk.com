@@ -100,7 +100,7 @@ The `Individual` plan does not have this feature.
 4. Click `OK`.
 
 ## Viewing Logs
-On the left hand side click on `Logs`. The console lists the connection, file-transfer, alarm, and console-operation (audit) logs; you can also query and export them through the `audits.py` API.
+Select **Logs** in the left sidebar to view connection, file-transfer, alarm, and console-operation logs. Use [`audits.py`](#audits-auditspy) to query and export logs. With an API token that has read and write access to audit logs, administrators can also run [`audits.py disconnect`](#disconnect-an-active-connection) to end an active connection.
 
 Server Pro supports **configurable audit-log retention** under **Settings > Other > Log Retention (Days)**. A value of `0` keeps logs indefinitely; a positive value deletes records older than the specified number of days, with cleanup once per hour. Configure the period for your retention policy and manage exported copies and backups separately. See [log visibility and retention](/docs/en/self-host/rustdesk-server-pro/audit-logs/#log-visibility-and-retention).
 
@@ -610,6 +610,10 @@ view can be replaced with `enable`, `disable`, `delete`, or `assign`.
 **View connection audits:**  
 `./audits.py --url <url> --token <token> view-conn [--remote <peer_id>] [--conn-type <type>] [--page-size <n>] [--current <n>] [--created-at <"YYYY-MM-DD HH:MM:SS">] [--days-ago <n>]`
 
+**[Disconnect an active connection](#disconnect-an-active-connection)**
+
+`./audits.py --url <url> --token <token> disconnect --audit-guid <guid>`
+
 **View file audits:**  
 `./audits.py --url <url> --token <token> view-file [--remote <peer_id>] [--page-size <n>] [--current <n>] [--created-at <"YYYY-MM-DD HH:MM:SS">] [--days-ago <n>]`
 
@@ -631,6 +635,15 @@ view can be replaced with `enable`, `disable`, `delete`, or `assign`.
 **Example:**  
 `./audits.py --url https://example.com --token <token> view-conn --remote 123456789 --days-ago 7`
 
+##### Disconnect an active connection
+
+Check that `./audits.py -h` lists `disconnect` and that Server Pro supports `POST /api/audits/disconnect`. The administrator’s API token needs **Audit Log Permission** set to **Read and write** (`audits: rw`).
+
+In the `view-conn` output, find the target connection with `"running": true`. Pass that record’s `guid` to `--audit-guid` (alias `--guid`).
+
+`./audits.py --url https://example.com --token <token> disconnect --audit-guid <guid>`
+
+The script sends `{"audit_guid": "<guid>"}` and reports success only when the server returns `{"succ": true}`.
 
 ## Searching for a device
 1. Go to Devices.
