@@ -7,13 +7,13 @@ keywords: ["rustdesk synology dsm 6", "rustdesk synology docker", "rustdesk nas 
 
 ## Wann sollten Sie den DSM-6-Leitfaden verwenden?
 
-Verwenden Sie diesen Leitfaden nur, wenn Ihr Synology-NAS noch auf DSM 6 lauft und Sie RustDesk Server OSS uber das alte Docker-Paket bereitstellen. Wenn Ihr Gerat bereits auf DSM 7.2 aktualisiert wurde, verwenden Sie stattdessen den [Container-Manager-Leitfaden](/docs/de/self-host/rustdesk-server-oss/synology/dsm-7/).
+Verwenden Sie diesen Leitfaden nur, wenn Ihr Synology-NAS noch auf DSM 6 läuft und Sie RustDesk Server OSS über das alte Docker-Paket bereitstellen. Wenn Ihr Gerät bereits auf DSM 7.2 aktualisiert wurde, verwenden Sie stattdessen den [Container-Manager-Leitfaden](/docs/de/self-host/rustdesk-server-oss/synology/dsm-7/).
 
 ## DSM-6-Bereitstellungs-Checkliste
 
-- Bestatigen Sie, dass Ihr NAS noch DSM 6 verwendet.
-- Installieren Sie `Docker` uber das Package Center.
-- Erstellen Sie ein persistentes Host-Verzeichnis fur RustDesk-Daten und Schlussel.
+- Bestätigen Sie, dass Ihr NAS noch DSM 6 verwendet.
+- Installieren Sie `Docker` über das Package Center.
+- Erstellen Sie ein persistentes Host-Verzeichnis für RustDesk-Daten und Schlüssel.
 - Lassen Sie `hbbs` und `hbbr` mit Host-Netzwerk und automatischem Neustart laufen.
 - Holen Sie `id_ed25519.pub` ab, nachdem die Container gestartet wurden.
 
