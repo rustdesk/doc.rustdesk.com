@@ -70,7 +70,7 @@ You can also configure it by scanning a QR Code. To generate the QR Code, use th
 config={"host": "xxx", "key": "xxx"}
 ```
 
-Then go to an [Online QR Code Generator](https://www.qr-code-generator.com/) and paste in the code above.
+Then paste the code above into a QR code generator that works offline. Avoid online generators, because they can store your server address and key.
 
 The picture below is a screenshot of Android. If it is iOS, please check top-right menu on the home page.
 
