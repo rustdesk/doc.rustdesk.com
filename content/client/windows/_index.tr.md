@@ -10,9 +10,9 @@ weight: 4
 | İhtiyaç | Rehber |
 | --- | --- |
 | Standart kurulum | [Windows istemcisini kurma](/docs/tr/client/#windows) |
-| Sessiz kurulum, paketleme veya toplu dağıtım | [MSI (İngilizce)](/docs/en/client/windows/msi/) |
-| Taşınabilir sürümde yönetici yetkisi | [Yetki yükseltme (İngilizce)](/docs/en/client/windows/windows-portable-elevation/) |
+| Sessiz kurulum, paketleme veya toplu dağıtım | [MSI](/docs/tr/client/windows/msi/) |
+| Taşınabilir sürümde yönetici yetkisi | [Yetki yükseltme](/docs/tr/client/windows/windows-portable-elevation/) |
 
-Kendi sunucunuzu kullanıyorsanız sunucu tarafındaki dağıtım ayarları için [istemci dağıtım rehberine (İngilizce)](/docs/en/self-host/client-deployment/) bakın.
+Kendi sunucunuzu kullanıyorsanız sunucu tarafındaki dağıtım ayarları için [istemci dağıtım rehberine](/docs/tr/self-host/client-deployment/) bakın.
 
 {{% children depth="3" showhidden="true" %}}

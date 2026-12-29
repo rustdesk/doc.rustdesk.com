@@ -13,9 +13,9 @@ Her rehberde gerekli bağımlılıkların kurulumunu, `vcpkg` ve Rust araçları
 
 | Platform | Rehber |
 | --- | --- |
-| Linux | [Linux için derleme (İngilizce)](/docs/en/dev/build/linux/) |
-| Windows | [Windows için derleme (İngilizce)](/docs/en/dev/build/windows/) |
-| macOS | [macOS için derleme (İngilizce)](/docs/en/dev/build/osx/) |
-| Windows'ta sorun giderme | [Sık sorulan sorular (İngilizce)](/docs/en/dev/build/faq/) |
+| Linux | [Linux için derleme](/docs/tr/dev/build/linux/) |
+| Windows | [Windows için derleme](/docs/tr/dev/build/windows/) |
+| macOS | [macOS için derleme](/docs/tr/dev/build/osx/) |
+| Windows'ta sorun giderme | [Sık sorulan sorular](/docs/tr/dev/build/faq/) |
 
 {{% children depth="3" showhidden="true" %}}

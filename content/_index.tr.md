@@ -15,7 +15,7 @@ RustDesk, kendi sunucunuzda da çalıştırabileceğiniz açık kaynaklı bir uz
 | --- | --- |
 | RustDesk'i kurmak ve başka bir cihaza bağlanmak | [İstemci](/docs/tr/client/) |
 | Ücretsiz ve açık kaynaklı sunucuyu kurmak | [RustDesk Server OSS](/docs/tr/self-host/rustdesk-server-oss/) |
-| Web konsolu, tek oturum açma (SSO) ve merkezi yönetim kullanmak | [RustDesk Server Pro (İngilizce)](/docs/en/self-host/rustdesk-server-pro/) |
+| Web konsolu, tek oturum açma (SSO) ve merkezi yönetim kullanmak | [RustDesk Server Pro](/docs/tr/self-host/rustdesk-server-pro/) |
 | RustDesk'i kaynak koddan derlemek veya paketlemek | [Geliştirme](/docs/tr/dev/) |
 
 ## Özellikler

@@ -58,6 +58,8 @@ sudo zypper install --allow-unsigned-rpm ./rustdesk-<version>-suse.rpm
 
 #### Nix ve NixOS 22.05 ve üzeri
 
+Aşağıdaki iki komut için Nix ayarlarında `nix-command` ve `flakes` özelliklerini etkinleştirin.
+
 RustDesk'i geçici bir kabukta kullanmak için şu komutu çalıştırın.
 
 ```sh
@@ -70,7 +72,7 @@ Geçerli kullanıcının profiline kurmak için şu komutu çalıştırın.
 nix profile install nixpkgs#rustdesk
 ```
 
-NixOS'ta tüm kullanıcılar için kurulum yapacaksanız `configuration.nix` dosyasındaki paket listesine `rustdesk` ekleyin ve `nixos-rebuild switch --flake /etc/nixos` komutunu çalıştırın.
+NixOS'ta tüm kullanıcılar için kurulum yapacaksanız `configuration.nix` dosyasındaki paket listesine `rustdesk` ekleyin ve `sudo nixos-rebuild switch` komutunu çalıştırın. Yapılandırmanız `/etc/nixos/flake.nix` dosyasını kullanıyorsa bunun yerine `sudo nixos-rebuild switch --flake /etc/nixos` komutunu çalıştırın.
 
 ```nix
 environment.systemPackages = with pkgs; [
@@ -81,7 +83,7 @@ environment.systemPackages = with pkgs; [
 
 ### Android
 
-GitHub'dan APK dosyasını indirip kurun. Ayrıntılar için [Android rehberine (İngilizce)](/docs/en/client/android/) bakın.
+GitHub'dan APK dosyasını indirip kurun. Ayrıntılar için [Android rehberine](/docs/tr/client/android/) bakın.
 
 ### iOS ve iPadOS
 

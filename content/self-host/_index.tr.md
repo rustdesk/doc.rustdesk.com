@@ -19,7 +19,7 @@ OSS için [Discord](https://discord.com/invite/nDceKgxnkV), Pro için [e-posta](
 | Sürüm | Kimler için uygun? | Neler sunar? |
 | --- | --- | --- |
 | [RustDesk Server OSS](/docs/tr/self-host/rustdesk-server-oss/) | Ücretsiz, açık kaynaklı bir sunucu isteyen bireyler ve ekipler | `hbbs`, `hbbr`, topluluk desteği, elle kurulum ve yapılandırma |
-| [RustDesk Server Pro (İngilizce)](/docs/en/self-host/rustdesk-server-pro/) | Merkezi yönetim gerektiren işletmeler | Web konsolu, API, OIDC, LDAP, iki faktörlü kimlik doğrulama, cihaz yönetimi, erişim denetimi ve birden çok aktarma sunucusunu yönetme |
+| [RustDesk Server Pro](/docs/tr/self-host/rustdesk-server-pro/) | Merkezi yönetim gerektiren işletmeler | Web konsolu, API, OIDC, LDAP, iki faktörlü kimlik doğrulama, cihaz yönetimi, erişim denetimi ve birden çok aktarma sunucusunu yönetme |
 
 ## Bağlantı nasıl kurulur?
 
@@ -46,7 +46,7 @@ Standart bağlantı için TCP üzerinden `21115–21117` ve UDP üzerinden `2111
 | TCP `21118` | `hbbs` | Kimlik sunucusu için WebSocket |
 | TCP `21119` | `hbbr` | Aktarma sunucusu için WebSocket |
 
-WebSocket kullanmıyorsanız `21118` ve `21119` bağlantı noktalarını kapalı tutun. Güvenli WebSocket (WSS) kullanırken bu bağlantı noktalarına yalnızca Nginx gibi bir ters vekil sunucunun erişmesi yeterlidir. [Örnek Nginx yapılandırmasına (İngilizce)](/docs/en/self-host/rustdesk-server-pro/faq/#8-add-websocket-secure-wss-support-for-the-id-server-and-relay-server-to-enable-secure-communication-for-all-platforms) bakın.
+WebSocket kullanmıyorsanız `21118` ve `21119` bağlantı noktalarını kapalı tutun. Güvenli WebSocket (WSS) kullanırken bu bağlantı noktalarına yalnızca Nginx gibi bir ters vekil sunucunun erişmesi yeterlidir. [Örnek Nginx yapılandırmasına](/docs/tr/self-host/rustdesk-server-pro/faq/#8-tüm-platformlar-için-güvenli-iletişimi-etkinleştirmek-üzere-kimlik-sunucusu-ve-aktarma-sunucusuna-websocket-secure-wss-desteği-ekleyin) bakın.
 
 Pro sürümünde SSL vekil sunucusu kullanmıyorsanız API için TCP `21114` gerekir. Sunucuda HTTPS (`443`) yapılandırdıysanız `21114` bağlantı noktasını internete açmanız gerekmez.
 

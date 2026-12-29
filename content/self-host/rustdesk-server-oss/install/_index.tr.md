@@ -34,7 +34,7 @@ sudo ufw enable
 {{% notice warning %}}
 [Web istemcisi](https://rustdesk.com/web/) için WebSocket kullanıldığında `hbbs` ve `hbbr`, istemcinin IP adresini belirlemek için `X-Real-IP` ve `X-Forwarded-For` başlıklarına güvenir. Sunucu bu başlıkları doğrulamaz. Bu nedenle doğrudan erişime açık WebSocket bağlantı noktaları, IP tabanlı hız sınırlamalarının ve engellemelerin etkisiz kalmasına, ayrıca kayıtlarda yanlış IP adreslerinin görünmesine yol açabilir.
 
-Web istemcisini kullanıyorsanız `X-Real-IP` başlığını kendisi ayarlayan bir ters vekil sunucu kullanın. Güvenlik duvarında TCP `21118` ve `21119` bağlantı noktalarına yalnızca bu sunucunun erişmesine izin verin. [WSS yapılandırması (İngilizce)](/docs/en/self-host/rustdesk-server-pro/faq/#8-add-websocket-secure-wss-support-for-the-id-server-and-relay-server-to-enable-secure-communication-for-all-platforms) örneğini inceleyin. Web istemcisini kullanmıyorsanız bu iki bağlantı noktasını kapalı tutun.
+Web istemcisini kullanıyorsanız `X-Real-IP` başlığını kendisi ayarlayan bir ters vekil sunucu kullanın. Güvenlik duvarında TCP `21118` ve `21119` bağlantı noktalarına yalnızca bu sunucunun erişmesine izin verin. [WSS yapılandırması](/docs/tr/self-host/rustdesk-server-pro/faq/#8-tüm-platformlar-için-güvenli-iletişimi-etkinleştirmek-üzere-kimlik-sunucusu-ve-aktarma-sunucusuna-websocket-secure-wss-desteği-ekleyin) örneğini inceleyin. Web istemcisini kullanmıyorsanız bu iki bağlantı noktasını kapalı tutun.
 {{% /notice %}}
 
 ## Kurulum
@@ -47,7 +47,7 @@ wget https://rustdesk.com/oss.yml -O compose.yml
 sudo docker compose up -d
 ```
 
-Ayrıntılar için [Docker rehberine (İngilizce)](/docs/en/self-host/rustdesk-server-oss/docker/) bakın.
+Ayrıntılar için [Docker rehberine](/docs/tr/self-host/rustdesk-server-oss/docker/) bakın.
 
 ### 2. Linux'ta kurulum betiğiyle systemd hizmetlerini kurma
 
@@ -67,4 +67,4 @@ Kurulum sonunda gösterilen IP adresini veya DNS adını ve ortak anahtarı kayd
 
 ## İstemcileri bağlama
 
-Sunucu çalışmaya başladığında istemciler genellikle yalnızca kimlik sunucusunun adresine ve sunucunun ortak anahtarına ihtiyaç duyar. Pro sürümünde API sunucusunun adresi de gerekebilir. [İstemci ayarlarını](/docs/tr/client/#kendi-sunucunuza-bağlanma) veya [ayrıntılı yapılandırma rehberini (İngilizce)](/docs/en/self-host/client-configuration/#2-manual-config) inceleyin.
+Sunucu çalışmaya başladığında istemciler genellikle yalnızca kimlik sunucusunun adresine ve sunucunun ortak anahtarına ihtiyaç duyar. Pro sürümünde API sunucusunun adresi de gerekebilir. [İstemci ayarlarını](/docs/tr/client/#kendi-sunucunuza-bağlanma) veya [ayrıntılı yapılandırma rehberini](/docs/tr/self-host/client-configuration/#2-manuel-yapılandırma) inceleyin.
