@@ -15,7 +15,7 @@ Farklı bölgelerdeki kullanıcılar NAT üzerinden doğrudan bağlantı (hole p
 
 1. Hedef bölgede ek bir `hbbr` aktarma sunucusu kurun.
 2. `hbbr` üzerinde `KEY` ortam değişkenini `id_ed25519.pub` içindeki genel anahtara ayarlayın veya `id_ed25519` ile `id_ed25519.pub` dosyalarını aktarma sunucusuna kopyalayın.
-3. TCP `21117` ve `21119` bağlantı noktalarını açın.
+3. TCP `21117` bağlantı noktasını açın. TCP `21119` erişimini yalnızca web istemcisi kullanıyorsanız ters vekil sunucuyla sınırlayın.
 4. Yeni aktarma ana bilgisayar adlarını veya IP adreslerini RustDesk Pro web konsolunda ekleyin.
 5. MaxMind GeoLite2 City veritabanını `hbbs` üzerine kurun.
 6. Coğrafi konum ayarlarını yeniden yükleyin ve yeni aktarma sunucusunun günlüklerde göründüğünü doğrulayın.
@@ -68,7 +68,7 @@ services:
 `KEY` değerini `id_ed25519.pub` içeriği olarak ayarlayın.
 
 ```bash
-# sudo docker run --name hbbr -e KEY="<PUBLIC_KEY>" -td --net=host rustdesk/rustdesk-server-pro hbbr
+sudo docker run --name hbbr -e KEY="<PUBLIC_KEY>" -td --net=host rustdesk/rustdesk-server-pro hbbr
 ```
 
 #### Anahtar dosyalarını kullanma
@@ -78,7 +78,7 @@ Aşağıdaki Docker örneği anahtar dosyası yöntemini kullanır.
 1 - Docker zaten kuruluysa, SSH ile sunucunuza bağlanın ve hbbr için bir volume oluşturun.
 
 ```
-# docker volume create hbbr
+docker volume create hbbr
 ```
 
 hbbr volume'ü `/var/lib/docker/volumes/hbbr/_data` konumunda olmalıdır.
@@ -88,20 +88,20 @@ hbbr volume'ü `/var/lib/docker/volumes/hbbr/_data` konumunda olmalıdır.
 Komut sözdizimi `scp <path/filename> username@server:</destination/path>` şeklindedir.
 
 ```
-# scp id_ed25519 root@100.100.100.100:/var/lib/docker/volumes/hbbr/_data
-# scp id_ed25519.pub root@100.100.100.100:/var/lib/docker/volumes/hbbr/_data
+scp id_ed25519 root@100.100.100.100:/var/lib/docker/volumes/hbbr/_data
+scp id_ed25519.pub root@100.100.100.100:/var/lib/docker/volumes/hbbr/_data
 ```
 
 3 - hbbr konteynerini önceden oluşturduğunuz volume'ü kullanarak dağıtın. Bu volume, özel aktarma sunucunuzu çalıştırmak için gereken özel anahtar çiftini içerir.
 
 ```
-# sudo docker run --name hbbr -v hbbr:/root -td --net=host rustdesk/rustdesk-server-pro hbbr
+sudo docker run --name hbbr -v hbbr:/root -td --net=host rustdesk/rustdesk-server-pro hbbr
 ```
 
 `rustdesk/rustdesk-server` görüntüsü hâlâ `-k <KEY>` değerini kabul eder. Bağlanan anahtar dosyasını kullanmak için `-k _` ile çalıştırın:
 
 ```bash
-# sudo docker run --name hbbr -v hbbr:/root -td --net=host rustdesk/rustdesk-server hbbr -k _
+sudo docker run --name hbbr -v hbbr:/root -td --net=host rustdesk/rustdesk-server hbbr -k _
 ```
 
 Burada `_`, anahtarın kendisi yerine özel bir değerdir. `hbbr`'ye `id_ed25519` dosyasını yüklemesini veya oluşturmasını, genel anahtarını türetmesini ve bu anahtarı aktarma isteklerini doğrulamak için kullanmasını söyler. 1.8.6'dan önceki RustDesk Server Pro sürümleri ayrıca `id_ed25519` yüklemek için `-k _` değerini de kabul ederdi.
@@ -111,8 +111,10 @@ RustDesk Server Pro 1.8.6 ile birlikte `hbbr` için `-k` seçeneği kullanımdan
 4 - hbbr'nin anahtar çiftinizi kullanarak çalıştığını doğrulamak için çalışan günlükleri kontrol edin.
 
 ```
-# docker logs hbbr
+docker logs hbbr
+```
 
+```text
 INFO [src/common.rs:121] **Private key comes from id_ed25519**
 NFO [src/relay_server.rs:581] Key: XXXXXXXXXXXXXXXXXXXXX
 INFO [src/relay_server.rs:60] #blacklist(blacklist.txt): 0
@@ -120,29 +122,23 @@ INFO [src/relay_server.rs:75] #blocklist(blocklist.txt): 0
 INFO [src/relay_server.rs:81] Listening on tcp :21117
 ```
 
-İşletim sisteminize göre bir güvenlik duvarı kullanarak IP'leri engellemek/izin vermek isteyebilirsiniz.
+Ubuntu'da UFW ile aktarma trafiğine izin verin.
 
-Bizim durumumuzda Ubuntu çalıştırıyoruz ve 21117 ile 21119 bağlantı noktalarına herhangi bir TCP bağlantısına izin vermek istiyoruz.
-
-```
-# sudo ufw allow proto tcp from any to any port 21117,21119
+```sh
+sudo ufw allow 21117/tcp
 ```
 
-**Güvenlik duvarını etkinleştirme**
-```
-# sudo ufw enable
+Web istemcisi kullanmıyorsanız TCP `21119` kapalı kalmalıdır. Kullanıyorsanız yalnızca gerçek istemci IP adresini ayarlayan ters vekil sunucudan erişime izin verin. Aşağıdaki örnekte `192.0.2.10` yerine ters vekil sunucunuzun IP adresini yazın. Daha önce herkese erişim veren bir kural eklediyseniz kaldırın.
+
+```sh
+sudo ufw allow proto tcp from 192.0.2.10 to any port 21119
 ```
 
-**Durumu kontrol etme**
-```
-# ufw status
+UFW'yi etkinleştirmeden önce SSH ve diğer gerekli hizmetler için erişim kurallarını ekleyin ve `sudo ufw show added` ile kontrol edin.
 
-Status: active
-
-To                         Action      From
---                         ------      ----
-21117,21119/tcp            ALLOW       Anywhere
-21117,21119/tcp (v6)       ALLOW       Anywhere (v6)
+```sh
+sudo ufw enable
+sudo ufw status
 ```
 
 ## Web konsolunda coğrafi konumlandırma nasıl yapılandırılır
@@ -169,10 +165,16 @@ Bu dosyayı düzenli olarak güncellemeniz gerekir ve bunu bir cron job ile yapa
 <br>
 <img width="500" alt="image" src="https://github.com/rustdesk/doc.rustdesk.com/assets/642149/3e178174-5fbf-46b7-a335-01f77125dfad">
 
-[İndirme işlemini](https://dev.maxmind.com/geoip/updating-databases) birkaç farklı şekilde otomatikleştirebilirsiniz, ancak aşağıdaki komutu crontab'ınıza ekleyin ve {Your Access Key} kısmını önceki adımda aldığınız API anahtarıyla değiştirin.
+[MaxMind güncelleme kılavuzuna](https://dev.maxmind.com/geoip/updating-databases/) göre `geoipupdate` aracını kurun. Yapılandırma dosyasında hesap kimliğinizi, lisans anahtarınızı ve `EditionIDs GeoLite2-City` ayarını belirtin. Önce aşağıdaki komutu elle çalıştırarak veritabanının doğru dizine indirildiğini doğrulayın.
 
+```sh
+sudo /usr/local/bin/geoipupdate -d /var/lib/rustdesk-server
 ```
-/usr/bin/curl -L --silent 'https://download.maxmind.com/app/geoip_download?edition_id=GeoLite2-City&license_key={Your Access Key}&suffix=tar.gz' | /bin/tar -C '/var/lib/rustdesk-server/' -xvz --keep-newer-files --strip-components=1 --wildcards '*GeoLite2-City.mmdb'
+
+Her gün saat 03.17'de güncellemeleri denetlemek için `sudo crontab -e` ile açtığınız dosyaya aşağıdaki satırı ekleyin. Programın yolu farklıysa `command -v geoipupdate` çıktısını kullanın. Docker kullanıyorsanız hedef dizini ana makinede bağladığınız veri diziniyle değiştirin.
+
+```cron
+17 3 * * * /usr/local/bin/geoipupdate -d /var/lib/rustdesk-server
 ```
 
 ### RustDesk Pro web konsolunda ayarları değiştirme
@@ -205,8 +207,10 @@ NFO [src/rendezvous_server.rs:1467] parsed relay servers: [("1xx.xxxx.xxx.xx7", 
 Aktarma isteklerini ayrıca hbbr örneklerinizde de doğrudan, yalnızca konteyner günlüklerini kontrol ederek doğrulayabilirsiniz.
 
 ```
-# docker logs hbbr
+docker logs hbbr
+```
 
+```text
 INFO [src/relay_server.rs:436] Relayrequest 0593e64e-4fe8-4a59-a94f-b3420ab043eb from [::ffff:100.100.123.233]:52038 got paired
 INFO [src/relay_server.rs:442] Both are raw
 ```

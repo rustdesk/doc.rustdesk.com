@@ -17,7 +17,7 @@ Etkinleştirilmiş bir cihaz **atanmış** veya **atanmamış** olabilir. Atanm�
 
 1. Web konsolunda yönetici olarak oturum açın ve **Ayarlar → Diğer** bölümünü açın.
 2. **Erişimden önce kontrol ucunda oturum açma gereklidir** seçeneğini etkinleştirin ve **Gönder** düğmesine tıklayın.
-3. **Bağlandığınız** cihazda istemcide RustDesk hesabınızda oturum açın. Oturumunuzun süresi dolarsa, yeni bir bağlantı başlatmadan önce yeniden oturum açın.
+3. **Bağlantıyı başlattığınız cihazda** RustDesk hesabınızla oturum açın. Oturumunuzun süresi dolarsa, yeni bir bağlantı başlatmadan önce yeniden oturum açın.
 
 ![Kontrol eden tarafta oturum açma zorunluluğu etkin. Altta yalnızca yöneticilere izin veren ayrı bir seçenek var.](/docs/en/self-host/rustdesk-server-pro/permissions/images/require-login.png)
 
@@ -48,7 +48,7 @@ Bir cihazda bir atanmış kullanıcı ve bir cihaz grubu bulunabilir. Uzak istem
 
 Devre dışı bırakılmış bir cihaz bağlantıları reddeder. Devre dışı bırakılmış bir kullanıcı bağlantı başlatamaz ve devre dışı bırakılmış bir kullanıcıya atanmış cihazlar, bir grup kuralı aksi halde erişim verse bile bağlantıları reddeder.
 
-Bu kurallar bir bağlantı başlatılırken geçerlidir. Sürekli bir oturum sırasında **Settings → Others → Allow switch sides to bypass access control** seçeneği, oturum açma veya erişim kuralları ters yöndeki bağlantıyı normalde engellemese bile katılımcıların taraflar değiştirmesine olanak tanır. Bu seçenek varsayılan olarak kapalıdır. Devre dışı bırakılmış bir cihaz yine de bağlantıyı reddeder.
+Bu kurallar bir bağlantı başlatılırken geçerlidir. Sürekli bir oturum sırasında **Settings → Others → Allow switch sides to bypass access control** seçeneği, oturum açma veya erişim kuralları ters yöndeki bağlantıyı normalde engellese bile katılımcıların taraf değiştirmesine olanak tanır. Bu seçenek varsayılan olarak kapalıdır. Devre dışı bırakılmış bir cihaz yine de bağlantıyı reddeder.
 
 ## Kullanıcı Grubu Erişim Ayarları
 

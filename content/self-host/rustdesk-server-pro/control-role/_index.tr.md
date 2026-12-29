@@ -42,7 +42,7 @@ Bir operatörün uzak bir cihaza bağlandıktan sonra neler yapabileceğini kıs
 
 ### İzinler Nasıl Çalışır
 
-Kısacası: Kontrol izinleri yerel ayarlar önceliklidir.
+Kontrol izinleri yerel ayarlardan önceliklidir.
 
 İzin ayarlarının iki kaynağı vardır:
 

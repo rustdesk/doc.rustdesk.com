@@ -32,9 +32,12 @@ Bu kılavuzu yalnızca RustDesk Server Pro ana makineniz Windows'ta kalmak zorun
 RustDesk'i Windows'ta çalıştırmak için Microsoft Visual C++ Redistributable gereklidir. [Buradan](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) indirebilirsiniz.
 
 1. Lisansınızı [https://rustdesk.com/pricing.html](https://rustdesk.com/pricing.html) adresinden alın, daha fazla ayrıntı için [lisans](/docs/tr/self-host/rustdesk-server-pro/license/) sayfasını kontrol edin.
+
+   Elle kurulum için [Server Pro sürüm sayfasından](https://github.com/rustdesk/rustdesk-server-pro/releases/latest) `rustdesk-server-windows-x86_64.zip` arşivini indirip açın. [PM2 veya NSSM kılavuzundaki](/docs/tr/self-host/rustdesk-server-oss/windows/) OSS indirme adımını atlayın. Hizmetleri Pro arşivindeki `hbbs.exe` ve `hbbr.exe` dosyalarıyla yapılandırıp başlatın. Ardından 8. adıma geçin.
+
 2. Windows yükleyicisini [GitHub](https://github.com/rustdesk/rustdesk-server-pro/releases/latest) adresinden indirin.
 3. Windows yükleyicisini açın.
-4. Yükleyiciyi çalıştırın ve ekrandaki adımları izleyin. Ya da [PM2 veya NSSM](/docs/tr/self-host/rustdesk-server-oss/windows/) ile manuel olarak kurun.
+4. Yükleyiciyi çalıştırın ve ekrandaki adımları izleyin.
 5. Tamamlandığında RustDesk Server'ı açın.
 6. Kurulum sırasında sizi yönlendiren istemleri izleyin.
 7. `Services` öğesine, ardından `Start` öğesine tıklayın.

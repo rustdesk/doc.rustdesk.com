@@ -61,7 +61,7 @@ Hizmeti başlattıktan sonra NSSM dosyasını taşıyamazsınız. Bu nedenle dos
 
 Bu örnekte `C:\Program Files\NSSM` kullanacağız.
 
-Komut istemini açın ve `nssm` komutunu çalıştırın; bir yardım sayfası görürseniz bir sonraki adıma geçmeye hazırsınız demektir.
+Komut İstemi’ni yönetici olarak açın ve `nssm` komutunu çalıştırın; bir yardım sayfası görürseniz bir sonraki adıma geçmeye hazırsınız demektir.
 
 ### hbbr ve hbbs'yi çalıştırma
 [RustDesk Server](https://github.com/rustdesk/rustdesk-server/releases) Windows sürümünü indirin.
@@ -90,10 +90,10 @@ nssm install <Desired hbbr servicename> <RustDesk hbbr binary path> <RustDesk hb
 
 **Hizmetleri başlatma**
 
-Hizmetler başarıyla kurulduktan sonra başlatılmaları gerekir.
+Hizmetleri başlatmak için kurulumda verdiğiniz adları tırnak içinde kullanın.
 ```cmd
-nssm start <Desired hbbs servicename>
-nssm start <Desired hbbr servicename>
+nssm start "RustDesk hbbs service"
+nssm start "RustDesk hbbr service"
 ```
 
 **Tamamlandı!**

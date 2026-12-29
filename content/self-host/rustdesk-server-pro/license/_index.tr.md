@@ -31,11 +31,14 @@ Lisansınızı [https://rustdesk.com/pricing.html](https://rustdesk.com/pricing.
 
 ## Lisans ayarlama
 
-Web Konsolu'nda (`http://<rustdesk-server-pro-ip>:21114`) lisans girmeniz veya daha sonra lisansı değiştirmeniz gerekecektir.
+Web Konsolu'nda (`http://<rustdesk-server-pro-ip>:21114`) yönetici olarak oturum açın.
+
+- İlk kurulumda **Enter License** penceresindeki **License** alanına e-postayla aldığınız kodu girin ve **OK** düğmesine tıklayın.
+- Lisansı değiştirmek için **Settings → License → Edit** yolunu izleyin. Yeni kodu girin ve **OK** düğmesine tıklayın.
 
 | Lisans ayarlama | Lisans değiştirme |
 | --- | --- |
-| ![](/docs/en/self-host/rustdesk-server-pro/license/images/set.png) | ![](/docs/en/self-host/rustdesk-server-pro/license/images/change.png) |
+| ![İlk kurulumda lisans kodunu girme](/docs/en/self-host/rustdesk-server-pro/license/images/set.png) | ![Ayarlar üzerinden lisans kodunu değiştirme](/docs/en/self-host/rustdesk-server-pro/license/images/change.png) |
 
 ## Lisans yenileme/yükseltme
 

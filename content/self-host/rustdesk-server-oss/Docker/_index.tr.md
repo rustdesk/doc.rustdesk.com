@@ -63,10 +63,15 @@ sudo docker run --name hbbr -v ./data:/root -td --net=host --restart unless-stop
 
 {{% notice note %}}
 `--net=host` yalnızca **Linux** üzerinde çalışır ve bu da `hbbs`/`hbbr`'ün konteyner IP'si (172.17.0.1) yerine gerçek gelen IP adresini görmesini sağlar.
-`--net=host` düzgün çalışıyorsa `-p` seçenekleri kullanılmaz. Windows'ta iseniz `sudo` ve `--net=host`'ı çıkarın.
-
-**Platformunuzda bağlantı sorunları yaşıyorsanız lütfen `--net=host` değerini kaldırın.**
+`--net=host` kullanırken `-p` seçeneklerini eklemeyin.
 {{% /notice %}}
+
+Ana makine ağını kullanamıyorsanız yukarıdaki iki `docker run` komutu yerine aşağıdakileri çalıştırın. Windows'ta `sudo` önekini kaldırın. Bu örnek web istemcisi için kullanılan bağlantı noktalarını dışarıya açmaz.
+
+```sh
+sudo docker run --name hbbs -v ./data:/root -td -p 21115:21115/tcp -p 21116:21116/tcp -p 21116:21116/udp --restart unless-stopped rustdesk/rustdesk-server hbbs
+sudo docker run --name hbbr -v ./data:/root -td -p 21117:21117/tcp --restart unless-stopped rustdesk/rustdesk-server hbbr
+```
 
 {{% notice note %}}
 `-td` ile günlükleri göremiyorsanız, `docker logs hbbs` aracılığıyla günlükleri görüntüleyebilirsiniz. Ya da `-it` ile çalıştırabilirsiniz, bu durumda `hbbs/hbbr` daemon modunda çalışmaz.

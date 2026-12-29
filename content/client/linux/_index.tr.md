@@ -27,7 +27,7 @@ Ayrıca genel bakış kılavuzuna da göz atın: [RustDesk for Linux](https://ru
 - Mümkünse dağıtımınıza özgü paketi kullanın.
 - Wayland desteği RustDesk `1.2.0` sürümünden beri deneyseldir. KDE Plasma 6.8 ve GNOME 50 ve sonraki sürümlerde artık X11 oturumu sunulmadığından Wayland tek seçenektir.
 - Gözetimsiz erişim ve Wayland'de oturum açma ekranı için RustDesk `1.5.4` veya sonraki sürümde, yerel paketten kurulu ve hizmeti çalışan durumda iken ekran, DRM ile yakalanabilir (Ayarlar → Genel → **DRM ekran yakalamayı kullan**); aksi halde masaüstünüzde hâlâ sunulan X11'i kullanın.
-- SELinux zorunlu kılınmışsa ve `avc: denied` görüyorsanız, RustDesk SELinux ilkesi yönergelerini uygulayın.
+- SELinux etkinse ve `avc: denied` hatası alıyorsanız sorunu yeniden oluşturun. `sudo ausearch -m AVC,USER_AVC -ts recent -i` ile son kayıtları inceleyin. RustDesk işlemiyle ilgili kayıtlarda engellenen dosyayı ve izni belirleyin. SELinux'u kapatmadan önce [Red Hat'in sorun giderme kılavuzuna](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/using_selinux/troubleshooting-problems-related-to-selinux_using-selinux) göre dosya etiketlerini ve ilke ayarlarını kontrol edin.
 
 ## Kurulum
 
@@ -65,16 +65,22 @@ sudo zypper install --allow-unsigned-rpm ./rustdesk-<version>-suse.rpm
 
 ### AppImage
 
-```sh
-# For Fedora
-sudo yum install libnsl
-./rustdesk-<version>.AppImage
-```
+İndirdiğiniz dosyanın bulunduğu dizinde çalışın. Aşağıdaki örneklerde dosya adını indirdiğiniz sürüme göre değiştirin.
+
+Fedora:
 
 ```sh
-# For Ubuntu
-sudo yum install libfuse2
-./rustdesk-<version>.AppImage
+sudo yum install libnsl
+chmod +x rustdesk.AppImage
+./rustdesk.AppImage
+```
+
+Ubuntu 22.04 (Ubuntu 24.04 ve sonrasında `libfuse2` yerine `libfuse2t64` kullanın):
+
+```sh
+sudo apt install libfuse2
+chmod +x rustdesk.AppImage
+./rustdesk.AppImage
 ```
 
 ### Flatpak

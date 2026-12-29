@@ -50,7 +50,7 @@ Uzun basın veya sağdaki menüye dokunarak `File Transfer` seçeneğini belirle
 
 ### Dosyaları nasıl aktarırım?
 
-1. Listede bir dosyaya veya klasöre **uzak basarak** hızlıca **çoklu seçim moduna** girin; böylece birden fazla öge seçebilirsiniz.
+1. Listede bir dosyaya veya klasöre **uzun basarak** hızlıca **çoklu seçim moduna** girin; böylece birden fazla öge seçebilirsiniz.
 2. Dosya(ları) seçtikten sonra `Local` / `Remote` sayfası arasında geçiş yapın. Geçiş yaptıktan sonra ekranın altında `Paste here?` uyarısını göreceksiniz.
 3. Görseldeki dosya yapıştır simgesine tıklayarak seçilen öge(leri) hedef dizine aktarın.
 

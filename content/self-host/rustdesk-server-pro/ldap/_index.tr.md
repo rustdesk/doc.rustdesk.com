@@ -37,7 +37,7 @@ Lütfen aşağıda belirtildiği gibi `LDAP` ayarlar sayfasına gidin.
 
 - **Base DN:** LDAP aramasının başlangıç noktasıdır. Örneğin, dc=example,dc=com.
 
-- **Scope:** LDAP dizinindeki arama kapsamını belirler. one (temel DN'nin hemen altındaki girdiler) veya sub (temel DN'nin hemen altındaki girdiler) olabilir.
+- **Scope:** `one` yalnızca temel DN'nin doğrudan altındaki girdileri arar. `sub` temel DN'nin kendisini ve altındaki tüm düzeyleri kapsar.
 
 - **Bind DN / Password:** Hizmet hesabınızın yönetici kullanıcı adı ve parolasıdır. Bu hesap, diğer kullanıcıları kimlik doğrulamak için LDAP'a bağlanmak amacıyla kullanılır. Genellikle `cn=admin,dc=example,dc=com` gibi bir kullanıcı DN'sidir.
 

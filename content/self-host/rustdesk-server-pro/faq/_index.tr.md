@@ -60,16 +60,10 @@ sudo docker compose up -d
 ```
 Ancak bu, docker sürümünüze bağlıdır; daha fazla ayrıntı için [bu](https://stackoverflow.com/questions/37685581/how-to-get-docker-compose-to-use-the-latest-image-from-repository).
 - ### Docker
-```
-sudo docker ps
-## you can also use <CONTAINER NAME>, e.g. `hbbs` and `hbbr` if you follow our manual.
-sudo docker stop <CONTAINER ID>
-sudo docker rm <CONTAINER ID>
-sudo docker rmi <IMAGE ID>
-sudo docker run ..... # same as you installed it before
-```
 
-e.g.
+Önce `sudo docker ps` ile konteyner adlarını ve kullandıkları görüntüleri belirleyin. Verilerin kalıcı bir birimde olduğunu ve kurulum komutunuzu kaydettiğinizi doğrulayın. İlgili konteynerleri `sudo docker stop` ile durdurup `sudo docker rm` ile kaldırın. Eski görüntüyü kaldırmak için `sudo docker rmi` komutuna görüntü kimliğini verin. Ardından ilk kurulumdaki `sudo docker run` komutunu aynı veri birimi ve ayarlarla yeniden çalıştırın.
+
+Örnek:
 
 ```
 root@hz:~# sudo docker ps
@@ -211,26 +205,23 @@ sudo apt remove nginx
 Devre dışı bırakma ve ardından silme artık kullanılabilir olacaktır.
 
 ## RustDesk'i PowerShell ile nasıl güncelleyebilirim?
-```ps
-$ErrorActionPreference= 'silentlycontinue'
+Bu örneği 64 bit Windows'ta yönetici olarak çalıştırın. Betik, kurulu sürümü GitHub'daki son kararlı sürümle karşılaştırır ve yalnızca daha yeni bir sürüm varsa yükleyiciyi çalıştırır.
 
-$rdver = ((Get-ItemProperty  "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\RustDesk\").Version)
-
-if ($rdver -eq "1.2.6")
-{
-    Write-Output "RustDesk $rdver is the newest version."
-    Exit
+```powershell
+$installed = Get-ItemPropertyValue -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\RustDesk' -Name Version -ErrorAction Stop
+$release = Invoke-RestMethod 'https://api.github.com/repos/rustdesk/rustdesk/releases/latest' -ErrorAction Stop
+$latest = $release.tag_name.TrimStart('v')
+if ([version]$installed -lt [version]$latest) {
+    $asset = $release.assets | Where-Object { $_.name -eq "rustdesk-$latest-x86_64.exe" }
+    if (!$asset) { throw "Windows x64 yükleyicisi bulunamadı." }
+    $installer = Join-Path $env:TEMP "rustdesk-$(New-Guid).exe"
+    try {
+        Invoke-WebRequest -Uri $asset.browser_download_url -OutFile $installer -UseBasicParsing -ErrorAction Stop
+        Start-Process -FilePath $installer -ArgumentList '--silent-install' -Wait -ErrorAction Stop
+    } finally {
+        Remove-Item $installer -ErrorAction SilentlyContinue
+    }
 }
-
-if (!(Test-Path C:\Temp))
-{
-    New-Item -ItemType Directory -Force -Path C:\Temp > null
-}
-
-cd C:\Temp
-
-Invoke-WebRequest "https://github.com/rustdesk/rustdesk/releases/download/1.2.6/rustdesk-1.2.6-x86_64.exe" -Outfile "rustdesk.exe"
-Start-Process .\rustdesk.exe --silent-install -wait
 ```
 
 ## `Key mismatch` hatası
@@ -278,7 +269,7 @@ Başarıyla yüklenip yüklenmediğini kontrol etmek için `certbot -h` komutunu
 İki yöntem vardır:
 * `/etc/nginx/sites-available` ve `/etc/nginx/sites-enabled` dizinleri mevcutysa, aşağıdaki komuttaki `YOUR_DOMAIN` değerini alan adınızla değiştirin ve çalıştırın.
 ```sh
-cat > /etc/nginx/sites-available/rustdesk.conf << EOF
+sudo tee /etc/nginx/sites-available/rustdesk.conf > /dev/null << EOF
 server {
     server_name YOUR_DOMAIN;
     location / {
@@ -295,7 +286,7 @@ Ardından `sudo ln -s /etc/nginx/sites-available/rustdesk.conf /etc/nginx/sites-
 
 * `/etc/nginx/sites-available` ve `/etc/nginx/sites-enabled` dizinleri mevcut değilse ve `/etc/nginx/conf.d` dizini mevcutysa, aşağıdaki komuttaki `YOUR_DOMAIN` değerini alan adınızla değiştirin ve çalıştırın.
 ```sh
-cat > /etc/nginx/conf.d/rustdesk.conf << EOF
+sudo tee /etc/nginx/conf.d/rustdesk.conf > /dev/null << EOF
 server {
     server_name YOUR_DOMAIN;
     location / {
@@ -309,13 +300,14 @@ EOF
 İçeriğinin doğru olduğundan emin olmak için `cat /etc/nginx/conf.d/rustdesk.conf` komutunu çalıştırın.
 
 ### 5. Alan adı için güvenlik duvarı kurallarını etkinleştirin
-Aşağıdaki komutları çalıştırın:
+UFW kullanıyorsanız önce SSH için kullandığınız bağlantı noktasına ve dağıtımınızın gerektirdiği RustDesk bağlantı noktalarına izin verin. Örneğin SSH varsayılan bağlantı noktasındaysa `sudo ufw allow 22/tcp` komutunu kullanın. Standart kurulumda `21115:21117/tcp` ve `21116/udp` için erişimi kontrol edin. WebSocket bağlantı noktalarına yalnızca ters vekil sunucu erişebilmelidir.
+
+Aşağıdaki kuralları ekleyin. UFW devre dışıysa önce `sudo ufw show added` ile kuralları doğrulayın. Uzaktan erişimin kesilmeyeceğinden emin olduktan sonra `sudo ufw enable` ile etkinleştirin.
 
 ```sh
 sudo ufw allow 80/tcp
 sudo ufw allow 443/tcp
-sudo ufw --force enable
-sudo ufw --force reload
+sudo ufw status verbose
 ```
 
 ### 6. SSL sertifikası oluşturun
@@ -472,24 +464,19 @@ server {
 Daha önce web istemcileri için dağıtım yaptıysanız ve bunu tüm platformlarda kullanmak istiyorsanız, `proxy_read_timeout` eklemeniz gerekir.
 {{% /notice %}}
 
-### 9. RustDesk genel web istemcisi `https://rustdesk.com/web` kullanılıyorsa CORS'u atlayın
+### 9. RustDesk genel web istemcisi için CORS'u yapılandırın
 
-Tarayıcıların CORS kısıtlamasını atlamak için `/etc/nginx/.../rustdesk.conf` dosyasının `location /` bölümüne aşağıdakileri eklemeniz gerekir. Kendi web istemcinizi kullanıyorsanız bu adımı atlayın.
+`https://rustdesk.com/web` kullanıyorsanız `/etc/nginx/.../rustdesk.conf` dosyasındaki `location /` bloğuna aşağıdaki satırları ekleyin. Kendi web istemcinizi kullanıyorsanız bu adımı atlayın. Hem ön kontrol (`OPTIONS`) hem de normal yanıtlar için yalnızca `https://rustdesk.com` kaynağına izin verilir.
 
-```
-        if ($http_origin ~* (https?://(www\.)?rustdesk\.com)) {
-            add_header 'Access-Control-Allow-Origin' "$http_origin" always;
-            add_header 'Access-Control-Allow-Methods' 'GET, POST, PUT, DELETE, PATCH, OPTIONS' always;
-            add_header 'Access-Control-Allow-Headers' 'Origin, Content-Type, Accept, Authorization' always;
-            add_header 'Access-Control-Allow-Credentials' 'true' always;
-        }
-        if ($request_method = 'OPTIONS') {
-            add_header 'Access-Control-Allow-Origin' "$http_origin" always;
-            add_header 'Access-Control-Allow-Methods' 'GET, POST, PUT, DELETE, PATCH, OPTIONS' always;
-            add_header 'Access-Control-Allow-Headers' 'Origin, Content-Type, Accept, Authorization' always;
-            add_header 'Access-Control-Allow-Credentials' 'true' always;
-            add_header 'Content-Length' 0;
-            add_header 'Content-Type' 'text/plain charset=UTF-8';
+```nginx
+        proxy_hide_header Access-Control-Allow-Origin;
+        proxy_hide_header Access-Control-Allow-Credentials;
+        add_header Access-Control-Allow-Origin 'https://rustdesk.com' always;
+        add_header Access-Control-Allow-Methods 'GET, POST, PUT, DELETE, PATCH, OPTIONS' always;
+        add_header Access-Control-Allow-Headers 'Origin, Content-Type, Accept, Authorization' always;
+        add_header Access-Control-Allow-Credentials 'true' always;
+
+        if ($request_method = OPTIONS) {
             return 204;
         }
 ```

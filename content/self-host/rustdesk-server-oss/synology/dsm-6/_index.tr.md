@@ -1,11 +1,11 @@
 ---
-title: "Synology DSM 6"
+title: "Synology DSM 6, 7.0 ve 7.1"
 weight: 22
-description: "Synology DSM 6 üzerinde Docker ile RustDesk Server OSS'yi kurun. Eski Synology sistemlerinde konteyner kurulumu, bağlantı noktası eşleme ve kalıcı veri için DSM 6 iş akışını izleyin."
+description: "Synology DSM 6, 7.0 veya 7.1 üzerinde Docker ile RustDesk Server OSS kurulumunu, bağlantı noktası eşlemeyi ve kalıcı veri kullanımını öğrenin."
 keywords: ["RustDesk Server OSS", "Synology DSM 6", "Docker", "sunucu kurulumu"]
 ---
 
-Eski NAS sistemlerinde Docker ile RustDesk Server OSS'yi Synology DSM 6 üzerinde kurmak için bu kılavuzu kullanın.
+Bu kılavuz, DSM 7.2 öncesinde Docker paketiyle RustDesk Server OSS kurulumunu anlatır.
 
 > Üçüncü taraflardan güncel bir alternatif eğitim [burada](https://mariushosting.com/how-to-install-rustdesk-on-your-synology-nas/).
 
@@ -15,13 +15,13 @@ Bu eğitim en son DSM v6 ve v7 sürümlerine dayanmaktadır.
 DSM 7.2 güncellemesinden sonra Docker, yeni "Container Manager" olarak yükseltildi, lütfen bunun yerine [bu makaleyi](/docs/tr/self-host/rustdesk-server-oss/synology/dsm-7) kontrol edin.
 {{% /notice %}}
 
-## DSM 6 kılavuzunu ne zaman kullanmalısınız?
+## Bu kılavuzu ne zaman kullanmalısınız?
 
-Bu kılavuzu yalnızca Synology NAS'ınız hâlâ DSM 6 üzerindeyse ve RustDesk Server OSS'yi eski Docker paketi aracılığıyla dağıtıyorsanız kullanın. NAS'ınız zaten DSM 7.2 üzerindeyse bunun yerine Container Manager kılavuzunu kullanın.
+DSM 6, 7.0 veya 7.1 üzerinde eski Docker paketini kullanıyorsanız bu kılavuzu izleyin. DSM 7.2 ve üzeri için Container Manager kılavuzunu kullanın.
 
-## DSM 6 dağıtım kontrol listesi
+## Dağıtım kontrol listesi
 
-- NAS'ınızın hâlâ DSM 6 çalıştırdığını doğrulayın.
+- NAS'ınızın DSM 6, 7.0 veya 7.1 çalıştırdığını doğrulayın.
 - Package Center'dan Synology `Docker` paketini kurun.
 - RustDesk verileri ve anahtarları için kalıcı bir ana bilgisayar klasörü oluşturun.
 - Her iki `hbbs` ve `hbbr` hizmetini ana bilgisayar ağuyla ve otomatik yeniden başlatma etkinleştirilmiş şekilde çalıştırın.

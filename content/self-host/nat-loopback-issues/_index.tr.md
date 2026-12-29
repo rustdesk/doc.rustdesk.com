@@ -66,7 +66,7 @@ Biliyorsanız yönlendiricinizde NAT Loopback'i ayarlayabilirsiniz, ancak bu aya
 
 Her ikisi de DNS tabanlı reklam engelleyicilerdir, ancak reklamları engellemek istemiyorsanız bu özelliği devre dışı bırakabilirsiniz.
 
-İlk olarak, `domain` ayarınızı RustDesk sunucusunun yerel ağ IP adresine (örneğin `192.168.11.20`) yönlendirin. Ardından yönlendiricinizdeki `DHCP` ayarına gidin (Dikkat: WAN DEĞİL) ve `First` DNS IP'nizi AdGuard Home veya Pi-hole kurduğunuz sunucuya ayarlayın. `Secondary` DNS, ISP'nizin DNS'i veya diğer genel DNS'ler olabilir; örneğin Cloudflare için `1.1.1.1` veya Google için `8.8.8.8`, ve işiniz tamam!
+İlk olarak, `domain` ayarınızı RustDesk sunucusunun yerel ağ IP adresine (örneğin `192.168.11.20`) yönlendirin. Ardından yönlendiricinizdeki `DHCP` ayarına gidin (Dikkat: WAN DEĞİL) ve `First` DNS IP'nizi AdGuard Home veya Pi-hole kurduğunuz sunucuya ayarlayın. İkinci DNS sunucusu olarak yalnızca aynı yerel kaydı döndüren bir sunucu kullanın. Böyle bir sunucunuz yoksa `Secondary` alanını boş bırakın. Genel bir DNS sunucusu, istemciye yerel IP adresi yerine genel IP adresini döndürebilir.
 
 İşte bir örnek:
 #### AdGuard Home

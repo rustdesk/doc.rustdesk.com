@@ -112,19 +112,20 @@ $rdver = ((Get-ItemProperty  "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Un
 if ($rdver -eq $RustDeskOnGitHub.Version)
 {
     Write-Output "RustDesk $rdver is the newest version."
-    Exit
 }
-
-if (!(Test-Path C:\Temp))
+else
 {
-    New-Item -ItemType Directory -Force -Path C:\Temp | Out-Null
+    if (!(Test-Path C:\Temp))
+    {
+        New-Item -ItemType Directory -Force -Path C:\Temp | Out-Null
+    }
+
+    cd C:\Temp
+
+    Invoke-WebRequest $RustDeskOnGitHub.Downloadlink -Outfile "rustdesk.exe"
+    Start-Process .\rustdesk.exe --silent-install
+    Start-Sleep -seconds 20
 }
-
-cd C:\Temp
-
-Invoke-WebRequest $RustDeskOnGitHub.Downloadlink -Outfile "rustdesk.exe"
-Start-Process .\rustdesk.exe --silent-install
-Start-Sleep -seconds 20
 
 $ServiceName = 'Rustdesk'
 $arrService = Get-Service -Name $ServiceName -ErrorAction SilentlyContinue
@@ -132,7 +133,7 @@ $arrService = Get-Service -Name $ServiceName -ErrorAction SilentlyContinue
 if ($arrService -eq $null)
 {
     Write-Output "Installing service"
-    cd $env:ProgramFiles\RustDesk
+    Set-Location -LiteralPath (Join-Path $env:ProgramFiles 'RustDesk')
     Start-Process .\rustdesk.exe --install-service
     Start-Sleep -seconds 20
     $arrService = Get-Service -Name $ServiceName
@@ -145,7 +146,7 @@ while ($arrService.Status -ne 'Running')
     $arrService.Refresh()
 }
 
-cd $env:ProgramFiles\RustDesk\
+Set-Location -LiteralPath (Join-Path $env:ProgramFiles 'RustDesk')
 .\rustdesk.exe --get-id | Write-Output -OutVariable rustdesk_id
 
 .\rustdesk.exe --config $rustdesk_cfg
