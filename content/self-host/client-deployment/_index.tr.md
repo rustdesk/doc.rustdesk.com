@@ -128,30 +128,31 @@ else
 }
 
 $ServiceName = 'Rustdesk'
-$arrService = Get-Service -Name $ServiceName -ErrorAction SilentlyContinue
+try {
+    $rustdeskExe = Join-Path $env:ProgramFiles 'RustDesk\rustdesk.exe' -ErrorAction Stop
+    if (!(Test-Path -LiteralPath $rustdeskExe -PathType Leaf -ErrorAction Stop)) {
+        throw "RustDesk executable not found: $rustdeskExe"
+    }
 
-if ($arrService -eq $null)
-{
-    Write-Output "Installing service"
-    Set-Location -LiteralPath (Join-Path $env:ProgramFiles 'RustDesk')
-    Start-Process .\rustdesk.exe --install-service
-    Start-Sleep -seconds 20
-    $arrService = Get-Service -Name $ServiceName
+    $service = Get-Service -Name $ServiceName -ErrorAction SilentlyContinue
+    if ($null -eq $service) {
+        Write-Output "Installing service"
+        Start-Process -FilePath $rustdeskExe -ArgumentList '--install-service' -Wait -ErrorAction Stop
+        $service = Get-Service -Name $ServiceName -ErrorAction Stop
+    }
+
+    if ($service.Status -eq 'Stopped') {
+        $service.Start()
+    }
+    $service.WaitForStatus('Running', [TimeSpan]::FromSeconds(60))
+} catch {
+    Write-Error "Cannot start RustDesk service: $_" -ErrorAction Continue
+    exit 1
 }
 
-while ($arrService.Status -ne 'Running')
-{
-    Start-Service $ServiceName
-    Start-Sleep -seconds 5
-    $arrService.Refresh()
-}
-
-Set-Location -LiteralPath (Join-Path $env:ProgramFiles 'RustDesk')
-.\rustdesk.exe --get-id | Write-Output -OutVariable rustdesk_id
-
-.\rustdesk.exe --config $rustdesk_cfg
-
-.\rustdesk.exe --password $rustdesk_pw
+& $rustdeskExe --get-id | Write-Output -OutVariable rustdesk_id
+& $rustdeskExe --config $rustdesk_cfg
+& $rustdeskExe --password $rustdesk_pw
 
 Write-Output "..............................................."
 # Show the value of the ID Variable

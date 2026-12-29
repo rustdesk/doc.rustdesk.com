@@ -165,16 +165,28 @@ Bu dosyayı düzenli olarak güncellemeniz gerekir ve bunu bir cron job ile yapa
 <br>
 <img width="500" alt="image" src="https://github.com/rustdesk/doc.rustdesk.com/assets/642149/3e178174-5fbf-46b7-a335-01f77125dfad">
 
-[MaxMind güncelleme kılavuzuna](https://dev.maxmind.com/geoip/updating-databases/) göre `geoipupdate` aracını kurun. Yapılandırma dosyasında hesap kimliğinizi, lisans anahtarınızı ve `EditionIDs GeoLite2-City` ayarını belirtin. Önce aşağıdaki komutu elle çalıştırarak veritabanının doğru dizine indirildiğini doğrulayın.
+[MaxMind güncelleme kılavuzuna](https://dev.maxmind.com/geoip/updating-databases/) göre `geoipupdate` aracını kurun. Yapılandırma dosyasında hesap kimliğinizi, lisans anahtarınızı ve `EditionIDs GeoLite2-City` ayarını belirtin. Önce `command -v geoipupdate` ile programın tam yolunu bulun. Çıktı yoksa kurulumu kontrol edin. Yol farklıysa aşağıdaki tüm örneklerde `/usr/bin/geoipupdate` yerine bulduğunuz tam yolu kullanın.
+
+Kurulumunuza uygun komutu elle çalıştırın ve hedef dizinde `GeoLite2-City.mmdb` dosyasının oluştuğunu doğrulayın.
+
+**Kurulum betiğiyle kurulan sunucu**
 
 ```sh
-sudo /usr/local/bin/geoipupdate -d /var/lib/rustdesk-server
+sudo /usr/bin/geoipupdate -d /var/lib/rustdesk-server
 ```
 
-Her gün saat 03.17'de güncellemeleri denetlemek için `sudo crontab -e` ile açtığınız dosyaya aşağıdaki satırı ekleyin. Programın yolu farklıysa `command -v geoipupdate` çıktısını kullanın. Docker kullanıyorsanız hedef dizini ana makinede bağladığınız veri diziniyle değiştirin.
+**Docker**
+
+Komutu ana makinede çalıştırın. Örneğin `hbbs` için `./data:/root` bağladıysanız Compose dosyasının bulunduğu dizine geçin ve aşağıdaki komutu çalıştırın. Farklı bir dizin bağladıysanız onun ana makinedeki tam yolunu kullanın.
+
+```sh
+sudo /usr/bin/geoipupdate -d "$PWD/data"
+```
+
+Her gün saat 03.17'de güncellemeleri denetlemek için `sudo crontab -e` ile açtığınız dosyaya aşağıdaki satırı ekleyin. Docker kullanıyorsanız `/var/lib/rustdesk-server` yerine elle doğruladığınız dizinin ana makinedeki tam yolunu yazın. Örneğin Compose dosyası `/opt/rustdesk` altındaysa ve `./data:/root` kullanıyorsanız bu yol `/opt/rustdesk/data` olur.
 
 ```cron
-17 3 * * * /usr/local/bin/geoipupdate -d /var/lib/rustdesk-server
+17 3 * * * /usr/bin/geoipupdate -d /var/lib/rustdesk-server
 ```
 
 ### RustDesk Pro web konsolunda ayarları değiştirme
