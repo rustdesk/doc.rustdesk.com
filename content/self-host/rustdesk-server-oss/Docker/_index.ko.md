@@ -47,7 +47,9 @@ Docker/Podman이 설치되어 있어야만 rustdesk-server를 Docker 컨테이�
 *웹 클라이언트 지원이 필요하지 않은 경우, 해당 포트 `21118`, `21119`를 비활성화할 수 있습니다.*
 
 {{% notice warning %}}
-WebSocket이 활성화된 경우([웹 클라이언트](https://rustdesk.com/web/)를 위해 포트 `21118`/`21119`가 열려 있는 경우), `hbbs`/`hbbr`는 WebSocket 트래픽이 리버스 프록시([WSS](/docs/en/self-host/rustdesk-server-pro/faq/#8-add-websocket-secure-wss-support-for-the-id-server-and-relay-server-to-enable-secure-communication-for-all-platforms))를 거칠 때 클라이언트의 실제 IP가 유지되도록, 수신되는 WebSocket 연결의 `X-Real-IP` / `X-Forwarded-For` 헤더를 신뢰하여 클라이언트의 실제 IP를 판단합니다. 이 헤더는 검증되지 않으므로, `21118`/`21119`에 직접 접근할 수 있는 사람은 위조된 헤더로 임의의 IP 주소를 사칭하여 IP 기반 속도 제한과 차단을 우회하고 로그에 기록되는 IP 주소를 위조할 수 있습니다.
+WebSocket이 활성화된 경우([웹 클라이언트](https://rustdesk.com/web/)를 위해 포트 `21118`/`21119`가 열려 있는 경우), `hbbs`/`hbbr`는 WebSocket 트래픽이 리버스 프록시([WSS](/docs/en/self-host/rustdesk-server-pro/faq/#8-add-websocket-secure-wss-support-for-the-id-server-and-relay-server-to-enable-secure-communication-for-all-platforms))를 거칠 때 클라이언트의 실제 IP가 유지되도록, 수신되는 WebSocket 연결의 `X-Real-IP` / `X-Forwarded-For` 헤더를 신뢰하여 클라이언트의 실제 IP를 판단합니다. 버전 1.1.16 이하에서는 이 헤더가 검증되지 않으므로, `21118`/`21119`에 직접 접근할 수 있는 사람은 위조된 헤더로 임의의 IP 주소를 사칭하여 IP 기반 속도 제한과 차단을 우회하고 로그에 기록되는 IP 주소를 위조할 수 있습니다.
+
+버전 1.1.17부터는 신뢰할 수 있는 프록시가 보낸 헤더만 받아들입니다. 기본적으로 루프백, 사설, 링크 로컬 및 `100.64.0.0/10` 주소를 신뢰합니다. 리버스 프록시가 공인 IP 주소에서 연결하는 경우, `hbbs`와 `hbbr` 모두의 `TRUSTED_PROXY_CIDRS`에 해당 주소를 추가하세요(예: `TRUSTED_PROXY_CIDRS=local,203.0.113.7`). 그렇지 않으면 프록시를 거치는 모든 클라이언트가 프록시의 IP 주소로 표시됩니다. 프록시가 `X-Forwarded-For`만 설정하는 경우(Caddy와 Apache의 기본값), `IP_HEADER=X-Forwarded-For`를 설정하세요. [환경 변수](https://github.com/rustdesk/rustdesk-server/blob/master/docs/environment-variables.md)를 참고하세요.
 
 웹 클라이언트를 사용하는 경우, `X-Real-IP`를 직접 설정하는 리버스 프록시를 통해서만 WebSocket 포트를 노출하고, 방화벽 규칙으로 `21118`/`21119`에는 리버스 프록시만 연결할 수 있도록 제한하세요. 웹 클라이언트를 사용하지 않는 경우, 포트 `21118`, `21119`를 닫아 두세요.
 {{% /notice %}}
