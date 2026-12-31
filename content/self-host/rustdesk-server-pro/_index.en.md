@@ -80,9 +80,16 @@ For more details, please check [Docker](/docs/en/self-host/rustdesk-server-pro/i
 
 ### 2, Ports Required
 
-You need port `21114`-`21119` TCP and `21116` UDP open, please ensure these ports are setup when you set firewall rules and Docker port mapping.
+When you set firewall rules and Docker port mapping, open only the ports you need:
 
-More information about these ports, please check [here](/docs/en/self-host/rustdesk-server-oss/install/#ports).
+- TCP `21115`-`21117` and UDP `21116`: needed, unless all clients use WebSocket.
+- TCP `21114` (web console and API), and TCP `21118` and `21119` (WebSocket, if you use it): only needed without a reverse proxy. If your server can be reached from the Internet, set up HTTPS (step 4) and do not leave them open.
+
+{{% notice warning %}}
+After you set up a reverse proxy, please close TCP ports `21114`, `21118` and `21119` to the Internet. Only the reverse proxy needs them. Follow [these steps](/docs/en/self-host/rustdesk-server-pro/faq/#close-ports), because the clients must be changed first.
+{{% /notice %}}
+
+More information about these ports, please check [here](/docs/en/self-host/#ports-required).
 
 ### 3, Set license
 

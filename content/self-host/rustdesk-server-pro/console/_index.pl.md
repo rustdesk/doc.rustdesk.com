@@ -40,6 +40,10 @@ Domyślny port konsoli webowej to 21114. Wpisz `http://<adres IP serwera>:21114`
 
 Jeśli potrzebujesz obsługi protokołu HTTPS, zainstaluj serwer internetowy, taki jak `Nginx`, lub użyj `IIS` dla systemu Windows.
 
+{{% notice warning %}}
+Po skonfigurowaniu reverse proxy zamknij porty TCP `21114`, `21118` i `21119` od strony Internetu. Potrzebuje ich tylko reverse proxy. Wykonaj [te kroki](/docs/pl/self-host/rustdesk-server-pro/faq/#close-ports), ponieważ najpierw trzeba zmienić ustawienia klientów.
+{{% /notice %}}
+
 Po zalogowaniu się pamiętaj, aby zmienić hasło. Wybierz `Ustawienia` w menu konta w prawym górnym rogu, aby przejść do strony zmiany hasła, jak pokazano na poniższym rysunku. Możesz również utworzyć inne konto administratora i usunąć domyślne. Zaleca się włączenie emailowej weryfikacji logowania.
 
 <a name=console-home></a>

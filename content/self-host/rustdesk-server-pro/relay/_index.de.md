@@ -117,10 +117,10 @@ INFO [src/relay_server.rs:81] Listening on tcp :21117
 
 Je nach Betriebssystem können Sie IPs mithilfe einer Firewall blockieren oder zulassen.
 
-In unserem Fall mit Ubuntu wollen wir alle TCP-Verbindungen zu den Ports 21117 und 21119 zulassen.
+In unserem Fall mit Ubuntu wollen wir alle TCP-Verbindungen zu Port 21117 zulassen. Port 21119 wird nur für WebSocket-Clients benötigt, die sich ohne Reverse-Proxy verbinden.
 
 ```
-# sudo ufw allow proto tcp from any to any port 21117,21119
+# sudo ufw allow proto tcp from any to any port 21117
 ```
 
 **Firewall aktivieren**
@@ -136,8 +136,8 @@ Status: active
 
 To                         Action      From
 --                         ------      ----
-21117,21119/tcp            ALLOW       Anywhere
-21117,21119/tcp (v6)       ALLOW       Anywhere (v6)
+21117/tcp                  ALLOW       Anywhere
+21117/tcp (v6)             ALLOW       Anywhere (v6)
 ```
 
 ## RustDesk Pro für Geolocation über die Webkonsole konfigurieren

@@ -34,7 +34,7 @@ weight: 600
 
 ## RustDesk Server オープンソースからRustDesk Server Proに変換するには？
 1. [https://rustdesk.com/pricing.html](https://rustdesk.com/pricing.html)からライセンスを取得し、詳細については[ライセンス](https://rustdesk.com/docs/en/self-host/rustdesk-server-pro/license/)ページを確認してください。
-2. TCPポート21114を開放します。
+2. HTTPSを使用する場合（推奨）はTCPポート `80` と `443` を、それ以外の場合はTCPポート `21114` を開放します。HTTPSの場合は、クライアントに[手順10](#close-ports)の設定も必要です。
 3. RustDesk Serverにログインします。
 4. まだDNSを使用しておらず、SSLを使用したい場合は、`rustdesk.yourdomain.com`のようなDNS名を作成します。
 5. [このページ](https://rustdesk.com/docs/en/self-host/rustdesk-server-pro/installscript/#convert-from-open-source)。
@@ -308,7 +308,7 @@ location / {
 ### 8. すべてのプラットフォームで安全な通信を有効にするために、IDサーバーとリレーサーバーにWebSocket Secure（WSS）サポートを追加する。
 
 `/etc/nginx/.../rustdesk.conf`ファイルの最初の`server`セクションに以下の設定を追加し、`Nginx`サービスを再起動します。
-ウェブクライアントは`https://YOUR_DOMAIN/web`経由でアクセスできます。カスタムクライアントは、詳細オプションで`allow-websocket=Y`を設定することでWebSocketを使用できます。WebSocketが有効になったカスタムクライアントを使用する場合、TCP/UDPを使用せず、リレー経由でのみ接続できます（直接IP接続を除く）。このWebSocket対応クライアントのみを使用する場合、サーバーはポート21114から21119を閉じて、ポート443のみを開いたままにすることができます。
+ウェブクライアントは`https://YOUR_DOMAIN/web`経由でアクセスできます。カスタムクライアントは、詳細オプションで`allow-websocket=Y`を設定することでWebSocketを使用できます。WebSocketが有効になったカスタムクライアントを使用する場合、TCP/UDPを使用せず、リレー経由でのみ接続できます（直接IP接続を除く）。動作を確認したら、ポート `21114`、`21118`、`21119` を閉じてください（[手順10](#close-ports)を参照）。すべてのクライアントでWebSocketを有効にしている場合は、TCP `21115`-`21117` と UDP `21116` も閉じて、ポート `443` と、Certbot用の `80` のみを開いたままにすることができます。
 
 
 
@@ -419,6 +419,41 @@ server {
         }
 ```
 
+### 10. リバースプロキシの背後にあるポートを閉じる
+<a name="close-ports"></a>
+
+`https://YOUR_DOMAIN` が動作するようになったら、まずすべてのクライアントで `API サーバー` を `https://YOUR_DOMAIN` に設定してください。この設定がないクライアントは `http://<サーバー>:21114` を使用します。ポートを閉じると、ログインや、デバイス情報とログの送信ができなくなります。
+
+WebSocketを使用する場合は、手順8も完了し、IDサーバーとリレーサーバーをドメイン名で設定してください。IPアドレスの場合、WebSocketクライアントは `21118` と `21119` に直接接続します。
+
+次に、サーバーのファイアウォールとクラウドベンダーのファイアウォールの両方で、TCPポート `21114`、`21118`、`21119` をインターネットに対して閉じてください。TCP `21115`-`21117`、`80`、`443` と UDP `21116` は開いたままにしてください。
+
+`ufw`:
+
+```sh
+sudo ufw allow 21115:21117/tcp
+sudo ufw delete allow 21114/tcp
+sudo ufw delete allow 21118/tcp
+sudo ufw delete allow 21119/tcp
+sudo ufw delete allow 21115:21119/tcp
+sudo ufw delete allow 21114:21119/tcp
+```
+
+`Could not delete non-existent rule` は、そのルールが存在しなかったという意味にすぎません。`sudo ufw status` で、これら3つのポートが `Anywhere` から許可されていないことを確認してください。
+
+`firewalld`:
+
+```sh
+sudo firewall-cmd --permanent --remove-port=21114/tcp
+sudo firewall-cmd --permanent --remove-port=21118/tcp
+sudo firewall-cmd --permanent --remove-port=21119/tcp
+sudo firewall-cmd --reload
+```
+
+- リバースプロキシが別のマシンで動作している場合は、先にそのIPアドレスからこれら3つのポートへの接続を許可してください。
+- `ufw` と `firewalld` は、Dockerが `-p` で公開したポートをブロックしません。リバースプロキシが同じマシンで（コンテナではなく）動作している場合は、`-p 127.0.0.1:21114:21114` のように、localhostにのみ公開してください。
+- Windowsでは、Windows Defender ファイアウォールでこれら3つのポートの受信規則を削除するか無効にしてください。
+
 ## SELinux
 インストール時に`Waiting for RustDesk Relay service to become active...`が表示される場合、SELinuxが原因の可能性があります：
 
@@ -431,15 +466,13 @@ sudo restorecon -v '/usr/bin/hbbr'
 
 ## ファイアウォール
 ### クラウドファイアウォール
-AWS/Azure/Google/DigitalOceanクラウドで実行している場合、クラウドベンダーのダッシュボードでUDP（21116）とTCP（21114-21119）の受信ポートを開いてください。
+AWS/Azure/Google/DigitalOceanクラウドで実行している場合、クラウドベンダーのダッシュボードで受信ポート UDP `21116` と TCP `21115`-`21117` を開いてください。ドメインを使用する場合は TCP `80` と `443` も開いてください。TCP `21114` と、WebSocket用の `21118`-`21119` は、リバースプロキシを使用しない場合にのみ開いてください。
 
 ### オンプレミスサーバーファイアウォール
 ```sh
 sudo firewall-cmd --permanent --add-port=21115/tcp
 sudo firewall-cmd --permanent --add-port=21116/tcp
 sudo firewall-cmd --permanent --add-port=21117/tcp
-sudo firewall-cmd --permanent --add-port=21118/tcp
-sudo firewall-cmd --permanent --add-port=21119/tcp
 sudo firewall-cmd --permanent --add-port=21116/udp
 sudo firewall-cmd --reload
 ```
@@ -549,6 +582,13 @@ IPを使用する場合：
 
 ```sh
 sudo firewall-cmd --permanent --add-port=21114/tcp
+```
+
+リバースプロキシなしでWebSocketを使用する場合のみ：
+
+```sh
+sudo firewall-cmd --permanent --add-port=21118/tcp
+sudo firewall-cmd --permanent --add-port=21119/tcp
 ```
 
 DNS/ドメインを使用する場合：

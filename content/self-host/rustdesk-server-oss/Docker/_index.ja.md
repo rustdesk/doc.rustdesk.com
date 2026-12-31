@@ -29,15 +29,12 @@ rustdesk-server を Docker コンテナとして実行するには、Docker/Podm
 
 ファイアウォールでこれらのポートを開いてください：
 - `hbbs`:
-  - `21114` (TCP): ウェブコンソール用、`Pro` バージョンでのみ利用可能。
   - `21115` (TCP): NAT タイプテスト用。
   - `21116` (TCP/UDP): **`21116` は TCP と UDP の両方で有効にする必要があることに注意してください。** `21116/UDP` は ID 登録とハートビートサービスに使用されます。`21116/TCP` は TCP ホールパンチングと接続サービスに使用されます。
-  - `21118` (TCP): ウェブクライアントのサポート用。
 - `hbbr`:
   - `21117` (TCP): リレーサービス用。
-  - `21119` (TCP): ウェブクライアントのサポート用。
 
-*ウェブクライアントサポートが不要な場合、対応するポート `21118`、`21119` は無効にできます。*
+*ポート `21118` と `21119`（TCP）は、ウェブクライアントなどのWebSocketクライアント専用です。インターネットに公開しないでください。下記の警告をご覧ください。*
 
 {{% notice warning %}}
 WebSocket を有効にしている場合（[ウェブクライアント](https://rustdesk.com/web/)用にポート `21118`/`21119` を開放している場合）、`hbbs`/`hbbr` は、WebSocket トラフィックがリバースプロキシ（[WSS](/docs/en/self-host/rustdesk-server-pro/faq/#8-add-websocket-secure-wss-support-for-the-id-server-and-relay-server-to-enable-secure-communication-for-all-platforms)）を経由してもクライアントの実 IP が失われないように、受信した WebSocket 接続の `X-Real-IP` / `X-Forwarded-For` ヘッダーを信頼してクライアントの実 IP を判定します。これらのヘッダーは検証されないため、`21118`/`21119` に直接アクセスできる者は、偽造ヘッダーで任意の IP アドレスを偽装でき、IP ベースのレート制限やブロックを回避したり、ログに記録される IP アドレスを偽ったりできます。

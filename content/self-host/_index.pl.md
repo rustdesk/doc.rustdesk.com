@@ -35,10 +35,10 @@ Tutaj znajdziesz dyskuję na temat [Czy powinieneś samodzielnie hostować serwe
 
 ## Wymagane porty
 
-Lista wymaganych portów dla samodzielnie hostowanego serwera RustDesk zależy głównie od tego, co chcesz robić z RustDeskiem. Pokazane przykłady w dokumentacji będą zawierały porty sugerowane do otwarcia.
+Lista wymaganych portów dla samodzielnie hostowanego serwera RustDesk zależy głównie od tego, co chcesz robić z RustDeskiem. Otwieraj tylko te porty, których potrzebujesz.
 
 Główne porty: \
-TCP `21114-21119` \
+TCP `21115-21117` \
 UDP `21116`
 
 - TCP `21114`: używany przez serwer HTTP API w RustDesk Server Pro.
@@ -54,6 +54,10 @@ Porty `21115`-`21117` to minimum portów potrzebnych RustDeskowi do działania. 
 Przy konfiguracji WSS porty TCP `21118` i TCP `21119` zwykle nie muszą być wystawione na zewnątrz, ponieważ są używane wewnętrznie przez reverse proxy, takie jak Nginx. Jeśli nie używasz WebSocket, tych portów nie trzeba wystawiać. Zobacz [przykładową konfigurację Nginxa](/docs/en/self-host/rustdesk-server-pro/faq/#8-add-websocket-secure-wss-support-for-the-id-server-and-relay-server-to-enable-secure-communication-for-all-platforms).
 
 Użytkownicy Pro bez proxy SSL muszą otworzyć port TCP `21114`, aby API działało. Jeśli HTTPS (`443`) jest skonfigurowany dla serwera, TCP `21114` nie musi być wystawiony do Internetu.
+
+{{% notice warning %}}
+Po skonfigurowaniu reverse proxy zamknij porty TCP `21114`, `21118` i `21119` od strony Internetu. Potrzebuje ich tylko reverse proxy. Wykonaj [te kroki](/docs/pl/self-host/rustdesk-server-pro/faq/#close-ports), ponieważ najpierw trzeba zmienić ustawienia klientów.
+{{% /notice %}}
 
 RustDesk obsługuje też tryb wdrożenia, w którym wystawiony jest tylko TCP `443`, a wszystkie pozostałe porty są zamknięte. W tej konfiguracji komunikacja może działać tylko przez relay WSS, a bezpośrednie połączenia peer-to-peer nie są dostępne.
 

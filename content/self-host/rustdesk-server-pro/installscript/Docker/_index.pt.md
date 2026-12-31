@@ -86,6 +86,12 @@ sudo docker run --name hbbs -p 21114:21114 -p 21115:21115 -p 21116:21116 -p 2111
 sudo docker run --name hbbr -p 21117:21117 -p 21119:21119 -v ./data:/root -td --restart unless-stopped docker.io/rustdesk/rustdesk-server-pro hbbr
 ```
 
+{{% notice warning %}}
+Depois de configurar um proxy reverso, feche as portas TCP `21114`, `21118` e `21119` para a Internet. Somente o proxy reverso precisa delas. Siga [estes passos](/docs/pt/self-host/rustdesk-server-pro/faq/#close-ports), porque os clientes precisam ser alterados primeiro.
+
+O `ufw` e o `firewalld` não bloqueiam portas que o Docker publica com `-p`. Se o proxy reverso roda na mesma máquina e não em um contêiner, publique-as apenas em localhost, p. ex. `-p 127.0.0.1:21114:21114`.
+{{% /notice %}}
+
 {{% notice note %}}
 Como [configurar HTTPS para o console web manualmente](https://rustdesk.com/docs/en/self-host/rustdesk-server-pro/faq/#set-up-https-for-web-console-manually).
 {{% /notice %}}

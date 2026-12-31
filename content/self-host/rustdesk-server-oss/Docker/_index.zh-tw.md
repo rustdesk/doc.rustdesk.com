@@ -29,15 +29,12 @@ keywords: ["rustdesk docker", "rustdesk docker compose", "rustdesk server docker
 
 確保在防火牆中開啟這些埠口：
 - `hbbs`:
-  - `21114` (TCP): 用於網頁控制台，僅在 `Pro` 版本中可用。
   - `21115` (TCP): 用於 NAT 類型測試。
   - `21116` (TCP/UDP): **請注意 `21116` 應該同時為 TCP 和 UDP 啟用。** `21116/UDP` 用於 ID 註冊和心跳服務。`21116/TCP` 用於 TCP 打洞和連接服務。
-  - `21118` (TCP): 用於支援網頁客戶端。
 - `hbbr`:
   - `21117` (TCP): 用於中繼服務。
-  - `21119` (TCP): 用於支援網頁客戶端。
 
-*如果您不需要網頁客戶端支援，可以停用相應的埠口 `21118`、`21119`。*
+*連接埠 `21118` 和 `21119` (TCP) 僅供 WebSocket 客戶端（例如網頁客戶端）使用。請不要對網際網路開放，請參閱下方的警告。*
 
 {{% notice warning %}}
 啟用 WebSocket（為[網頁客戶端](https://rustdesk.com/web/)開放埠口 `21118`/`21119`）後，`hbbs`/`hbbr` 會信任 WebSocket 連線中的 `X-Real-IP` / `X-Forwarded-For` 請求標頭來判斷客戶端的真實 IP，以便在 WebSocket 流量經過反向代理（[WSS](/docs/en/self-host/rustdesk-server-pro/faq/#8-add-websocket-secure-wss-support-for-the-id-server-and-relay-server-to-enable-secure-communication-for-all-platforms)）時保留客戶端真實 IP。這些標頭不會被驗證，因此任何能直接連線 `21118`/`21119` 的人都可以透過偽造標頭來偽裝任意 IP 位址，從而繞過基於 IP 的速率限制和封鎖，並偽造日誌中記錄的 IP 位址。

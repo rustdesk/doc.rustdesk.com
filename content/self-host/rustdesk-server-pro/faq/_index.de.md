@@ -34,7 +34,7 @@ Nutzen Sie diese FAQ, wenn Sie schnelle Antworten zu Installation, Upgrades, Liz
 
 ## Wie kann ich von RustDesk Server zu RustDesk Server Pro konvertieren?
 1. Holen Sie sich Ihre Lizenz von [https://rustdesk.com/pricing.html](https://rustdesk.com/pricing.html). Auf der Seite [Lizenz](https://rustdesk.com/docs/de/self-host/rustdesk-server-pro/license/) finden Sie weitere Informationen.
-2. Öffnen Sie den TCP-Port 21114.
+2. Öffnen Sie die TCP-Ports `80` und `443`, wenn Sie HTTPS verwenden (empfohlen), andernfalls den TCP-Port `21114`. Mit HTTPS benötigen die Clients außerdem die Einstellung aus [Schritt 10](#close-ports).
 3. Melden Sie sich bei Ihrem RustDesk-Server an.
 4. Wenn Sie noch kein DNS verwenden und SSL nutzen wollen, erstellen Sie einen DNS-Namen, z. B. `rustdesk.ihredomain.com`.
 5. Gehen Sie zu [dieser Seite](https://rustdesk.com/docs/de/self-host/rustdesk-server-pro/installscript/#konvertierung-von-open-source).
@@ -386,7 +386,7 @@ Hinweis: Führen Sie `sudo service nginx restart` aus, wenn Sie die `rustdesk.co
 ### 8. WebSocket Secure (WSS) Unterstützung für den ID-Server und Relay-Server hinzufügen, um sichere Kommunikation für alle Plattformen zu ermöglichen
 
 Fügen Sie die folgende Konfiguration zum ersten `server`-Abschnitt der Datei `/etc/nginx/.../rustdesk.conf` hinzu und starten Sie dann den `Nginx`-Dienst neu. 
-Der Web-Client kann über `https://YOUR_DOMAIN/web` aufgerufen werden. Benutzerdefinierte Clients können WebSocket verwenden, indem sie in den erweiterten Optionen `allow-websocket=Y` einstellen. Wenn der benutzerdefinierte Client mit aktiviertem WebSocket verwendet wird, wird er kein TCP/UDP nutzen und kann nur über ein Relais (außer bei direkten IP-Verbindungen) verbunden werden. Wenn nur dieser WebSocket-aktivierte Client verwendet wird, kann der Server die Ports 21114 bis 21119 schließen und nur Port 443 offen halten.
+Der Web-Client kann über `https://YOUR_DOMAIN/web` aufgerufen werden. Benutzerdefinierte Clients können WebSocket verwenden, indem sie in den erweiterten Optionen `allow-websocket=Y` einstellen. Wenn der benutzerdefinierte Client mit aktiviertem WebSocket verwendet wird, wird er kein TCP/UDP nutzen und kann nur über ein Relais (außer bei direkten IP-Verbindungen) verbunden werden. Wenn dies funktioniert, schließen Sie die Ports `21114`, `21118` und `21119`, siehe [Schritt 10](#close-ports). Wenn nur Clients mit aktiviertem WebSocket verwendet werden, können Sie auch TCP `21115`-`21117` und UDP `21116` schließen und nur Port `443` offen halten, dazu `80` für Certbot.
 
 ```
     location /ws/id {
@@ -493,6 +493,41 @@ Sie müssen Folgendes im `location /`-Abschnitt der Datei `/etc/nginx/.../rustde
         }
 ```
 
+### 10. Ports hinter dem Reverse-Proxy schließen
+<a name="close-ports"></a>
+
+Sobald `https://YOUR_DOMAIN` funktioniert, stellen Sie zuerst in allen Clients `API-Server` auf `https://YOUR_DOMAIN` ein. Clients ohne diese Einstellung verwenden `http://<Server>:21114`. Ist der Port geschlossen, können sie sich nicht mehr anmelden und keine Geräteinformationen und Protokolle mehr senden.
+
+Wenn Sie WebSocket verwenden, schließen Sie auch Schritt 8 ab und geben Sie den ID-Server und die Relay-Server als Domainnamen an. Bei einer IP-Adresse verbinden sich WebSocket-Clients direkt mit `21118` und `21119`.
+
+Schließen Sie dann die TCP-Ports `21114`, `21118` und `21119` zum Internet hin, sowohl in der Firewall Ihres Servers als auch in der Ihres Cloud-Anbieters. Lassen Sie TCP `21115`-`21117`, `80`, `443` und UDP `21116` offen.
+
+`ufw`:
+
+```sh
+sudo ufw allow 21115:21117/tcp
+sudo ufw delete allow 21114/tcp
+sudo ufw delete allow 21118/tcp
+sudo ufw delete allow 21119/tcp
+sudo ufw delete allow 21115:21119/tcp
+sudo ufw delete allow 21114:21119/tcp
+```
+
+`Could not delete non-existent rule` bedeutet nur, dass Sie diese Regel nicht hatten. `sudo ufw status` darf diese drei Ports nicht mehr von `Anywhere` erlauben.
+
+`firewalld`:
+
+```sh
+sudo firewall-cmd --permanent --remove-port=21114/tcp
+sudo firewall-cmd --permanent --remove-port=21118/tcp
+sudo firewall-cmd --permanent --remove-port=21119/tcp
+sudo firewall-cmd --reload
+```
+
+- Wenn der Reverse-Proxy auf einem anderen Rechner läuft, erlauben Sie diese drei Ports zuerst von dessen IP-Adresse.
+- `ufw` und `firewalld` blockieren keine Ports, die Docker mit `-p` veröffentlicht. Wenn der Reverse-Proxy auf demselben Rechner und nicht in einem Container läuft, veröffentlichen Sie sie nur auf localhost, z. B. `-p 127.0.0.1:21114:21114`.
+- Löschen oder deaktivieren Sie unter Windows die eingehenden Regeln für diese drei Ports in der Windows Defender Firewall.
+
 ## SELinux
 
 Wenn bei der Installation die Meldung `Waiting for RustDesk Relay service to become active...` erscheint, kann dies durch SELinux verursacht werden. Sie können die folgenden Befehle ausprobieren:
@@ -507,7 +542,7 @@ sudo restorecon -v '/usr/bin/hbbr'
 ## Firewall
 
 ### Firewall der Cloud
-Wenn Sie die Cloud von AWS, Azure, Google oder DigitalOcean nutzen, öffnen Sie bitte die eingehenden Ports 21116 (UDP) und 21114-21119 (TCP) im Dashboard des Cloud-Anbieters.
+Wenn Sie die Cloud von AWS, Azure, Google oder DigitalOcean nutzen, öffnen Sie bitte im Dashboard des Cloud-Anbieters die eingehenden Ports UDP `21116` und TCP `21115`-`21117` sowie TCP `80` und `443`, wenn Sie eine Domain verwenden. Öffnen Sie TCP `21114` und für WebSocket `21118`-`21119` nur, wenn Sie keinen Reverse-Proxy verwenden.
 
 - [AWS] https://docs.aws.amazon.com/network-firewall/latest/developerguide/getting-started.html
 - [Azure] https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview
@@ -521,8 +556,6 @@ RustDesk setzt die Firewall mit `ufw`. Es kann sein, dass es auf einigen Distrib
 sudo firewall-cmd --permanent --add-port=21115/tcp
 sudo firewall-cmd --permanent --add-port=21116/tcp
 sudo firewall-cmd --permanent --add-port=21117/tcp
-sudo firewall-cmd --permanent --add-port=21118/tcp
-sudo firewall-cmd --permanent --add-port=21119/tcp
 sudo firewall-cmd --permanent --add-port=21116/udp
 ```
 
@@ -530,6 +563,13 @@ Wenn Sie IP verwenden:
 
 ```sh
 sudo firewall-cmd --permanent --add-port=21114/tcp
+```
+
+Nur für WebSocket ohne Reverse-Proxy:
+
+```sh
+sudo firewall-cmd --permanent --add-port=21118/tcp
+sudo firewall-cmd --permanent --add-port=21119/tcp
 ```
 
 Wenn Sie DNS/Domain verwenden:

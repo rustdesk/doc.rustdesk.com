@@ -100,7 +100,7 @@ services:
 아직 설정을 찾지 못했다면, Google에서 `{Router brand} + port forwarding` 또는 `{Router model} + port forwarding`를 검색해보세요. 이 장치가 ISP에서 제공한 것이라면 해당 업체에 문의하세요.
 
 다음과 같은 필수 포트를 열어주세요:
-  * 웹 콘솔용 `21114` TCP, 프로 버전에서만 사용 가능
+  * 웹 콘솔용 `21114` TCP, 프로 버전에서만 사용 가능, 리버스 프록시가 없는 경우에만
   * NAT 유형 테스트용 `21115` TCP
   * TCP 홀 펀칭용 `21116` TCP
   * 심장 박동/ID 서버용 `21116` UDP

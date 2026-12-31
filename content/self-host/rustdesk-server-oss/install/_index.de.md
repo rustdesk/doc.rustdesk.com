@@ -28,7 +28,7 @@ Die Hardware-Anforderungen sind sehr niedrig; die Mindestkonfiguration eines ein
 ## Firewall
 Wenn Sie UFW installiert haben, verwenden Sie die folgenden Befehle zur Konfiguration der Firewall:
 ```
-ufw allow 21114:21119/tcp
+ufw allow 21115:21117/tcp
 ufw allow 21116/udp
 sudo ufw enable
 ```

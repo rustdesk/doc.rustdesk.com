@@ -47,6 +47,10 @@ keywords: ["rustdesk server pro install.sh", "rustdesk pro linux install", "rust
 - hbbs 및 hbbr용 systemd 서비스 생성하기(서비스 이름은 `rustdesk-hbbs.service` 및 `rustdesk-hbbr.service`)
 - 도메인을 선택하면 Nginx와 Certbot이 설치되어 API가 포트 `443`(HTTP)에서 이용 가능하며, 포트 `80`를 통해 SSL 인증서를 받게 됩니다. 이 인증서는 자동으로 갱신됩니다. HTTPS가 준비되면, `https://yourdomain.com:21114` 대신 `https://yourdomain.com`로 접속해 주세요.
 
+{{% notice warning %}}
+리버스 프록시를 설정한 후에는 TCP 포트 `21114`, `21118`, `21119`를 인터넷에서 접근할 수 없도록 닫으세요. 이 포트들은 리버스 프록시에만 필요합니다. 먼저 클라이언트 설정을 변경해야 하므로 [이 단계](/docs/ko/self-host/rustdesk-server-pro/faq/#close-ports)를 따르세요.
+{{% /notice %}}
+
 {{% notice note %}}
 [Set up HTTPS for web console manually](/docs/ko/self-host/rustdesk-server-pro/faq/#웹-콘솔용-https-수동-설정)를 사용하는 방법.
 {{% /notice %}}
@@ -83,7 +87,7 @@ systemd 서비스가 시작되지 않으면, 아마도 SELinux와 관련이 있�
 `wget -qO- https://raw.githubusercontent.com/rustdesk/rustdesk-server-pro/main/convertfromos.sh | bash`
 
 {{% notice note %}}
-방화벽에 `21114` TCP 포트를 추가해 주세요. 이는 RustDesk 클라이언트의 웹 콘솔 및 사용자 로그인을 위한 추가 포트입니다.
+방화벽에 `21114` TCP 포트를 추가해 주세요. 이는 RustDesk 클라이언트의 웹 콘솔 및 사용자 로그인을 위한 추가 포트입니다. 리버스 프록시를 통해 HTTPS를 사용하는 경우 이 포트를 인터넷에 열지 마세요.
 {{% /notice %}}
 
 {{% notice note %}}

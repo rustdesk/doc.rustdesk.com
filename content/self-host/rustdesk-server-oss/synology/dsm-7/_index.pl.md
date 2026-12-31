@@ -97,7 +97,7 @@ Przejdź do strony administracyjnej routera, znajdź wszystko, co dotyczy `Przek
 Jeśli nadal nie możesz znaleźć tego ustawienia, wyszukaj w Google `{marka routera} + przekierowanie portów` lub `{model routera} + przekierowanie portów`. Jeśli to urządzenie pochodzi od twojego dostawcy usług internetowych, zapytaj go o to.
 
 Otwórz następujące wymagane porty:
-  * `21114` TCP dla konsoli webowej, dostępnej tylko w wersji Pro
+  * `21114` TCP dla konsoli webowej, dostępnej tylko w wersji Pro, tylko bez reverse proxy
   * `21115` TCP dla testu typu NAT
   * `21116` TCP przebijanie przez NAT (TCP)
   * `21116` UDP heartbeat/serwer ID

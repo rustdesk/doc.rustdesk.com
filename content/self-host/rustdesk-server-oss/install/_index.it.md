@@ -28,7 +28,7 @@ I requisiti hardware sono molto bassi; la configurazione minima di un server clo
 ## Firewall
 Se hai UFW installato, usa i seguenti comandi per configurare il firewall:
 ```
-ufw allow 21114:21119/tcp
+ufw allow 21115:21117/tcp
 ufw allow 21116/udp
 sudo ufw enable
 ```

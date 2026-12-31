@@ -15,7 +15,7 @@ You need additional relay servers when users connect across regions and direct h
 
 1. Deploy an extra `hbbr` relay server in the target region.
 2. Set the `KEY` environment variable on `hbbr` to the public key in `id_ed25519.pub`, or copy `id_ed25519` and `id_ed25519.pub` to the relay server.
-3. Open TCP ports `21117` and `21119`.
+3. Open TCP port `21117`. Open `21119` only for WebSocket clients that connect without a reverse proxy.
 4. Add the new relay hostnames or IP addresses in the RustDesk Pro web console.
 5. Install the MaxMind GeoLite2 City database on `hbbs`.
 6. Reload geo settings and confirm the new relay appears in the logs.
@@ -122,10 +122,10 @@ INFO [src/relay_server.rs:81] Listening on tcp :21117
 
 Depending on your OS, you might want to block/allow IPs using a firewall.
 
-In our case, running Ubuntu we want to allow any TCP connections, to ports 21117 and 21119.
+In our case, running Ubuntu we want to allow any TCP connections, to port 21117. Port 21119 is only needed for WebSocket clients that connect without a reverse proxy.
 
 ```
-# sudo ufw allow proto tcp from any to any port 21117,21119
+# sudo ufw allow proto tcp from any to any port 21117
 ```
 
 **Enable the firewall**
@@ -141,8 +141,8 @@ Status: active
 
 To                         Action      From
 --                         ------      ----
-21117,21119/tcp            ALLOW       Anywhere
-21117,21119/tcp (v6)       ALLOW       Anywhere (v6)
+21117/tcp                  ALLOW       Anywhere
+21117/tcp (v6)             ALLOW       Anywhere (v6)
 ```
 
 ## How to configure geolocation in the web console

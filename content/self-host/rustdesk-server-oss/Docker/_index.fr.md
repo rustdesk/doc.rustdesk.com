@@ -29,15 +29,12 @@ Vous devez avoir Docker/Podman installé pour exécuter un rustdesk-server en ta
 
 Assurez-vous d'ouvrir ces ports dans le pare-feu :
 - `hbbs`:
-  - `21114` (TCP): utilisé pour la console web, disponible uniquement dans la version `Pro`.
   - `21115` (TCP): utilisé pour le test de type NAT.
   - `21116` (TCP/UDP): **Veuillez noter que `21116` doit être activé à la fois pour TCP et UDP.** `21116/UDP` est utilisé pour le service d'enregistrement d'ID et de battement de cœur. `21116/TCP` est utilisé pour le TCP hole punching et le service de connexion.
-  - `21118` (TCP): utilisé pour prendre en charge les clients web.
 - `hbbr`:
   - `21117` (TCP): utilisé pour les services de Relais.
-  - `21119` (TCP): utilisé pour prendre en charge les clients web.
 
-*Si vous n'avez pas besoin du support client web, les ports correspondants `21118`, `21119` peuvent être désactivés.*
+*Les ports `21118` et `21119` (TCP) servent uniquement aux clients WebSocket, par ex. le client web. Ne les ouvrez pas à Internet, voir l'avertissement ci-dessous.*
 
 {{% notice warning %}}
 Lorsque WebSocket est activé (les ports `21118`/`21119` sont ouverts pour le [client web](https://rustdesk.com/web/)), `hbbs`/`hbbr` font confiance aux en-têtes `X-Real-IP` / `X-Forwarded-For` des connexions WebSocket entrantes pour déterminer l'adresse IP réelle du client, afin que celle-ci soit conservée lorsque le trafic WebSocket passe par un reverse proxy ([WSS](/docs/en/self-host/rustdesk-server-pro/faq/#8-add-websocket-secure-wss-support-for-the-id-server-and-relay-server-to-enable-secure-communication-for-all-platforms)). Ces en-têtes ne sont pas validés : quiconque peut atteindre directement `21118`/`21119` peut usurper une adresse IP arbitraire avec des en-têtes falsifiés, contourner la limitation de débit et le blocage basés sur l'IP, et falsifier les adresses IP enregistrées dans les journaux.

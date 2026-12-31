@@ -45,6 +45,10 @@ keywords: ["rustdesk server pro install.sh", "rustdesk pro linux install", "rust
 - 為 hbbs 和 hbbr 創建 systemd 服務（服務名稱為 `rustdesk-hbbs.service` 和 `rustdesk-hbbr.service`）
 - 如果您選擇了網域，它將安裝 Nginx 和 Certbot，讓 API 能夠在連接埠 `443` (HTTPS) 上存取，並透過連接埠 `80` 獲取 SSL 證書，它會自動續期。當 https 準備就緒後，請使用 `https://yourdomain.com` 存取，而不是 `https://yourdomain.com:21114`。
 
+{{% notice warning %}}
+設定好反向代理後，請關閉 TCP 連接埠 `21114`、`21118` 和 `21119`，不要對網際網路開放。只有反向代理需要存取它們。請按照[這些步驟](/docs/zh-tw/self-host/rustdesk-server-pro/faq/#close-ports)操作，因為需要先修改客戶端設定。
+{{% /notice %}}
+
 {{% notice note %}}
 如何[手動為 Web 控制台設定 HTTPS](https://rustdesk.com/docs/en/self-host/rustdesk-server-pro/faq/#set-up-https-for-web-console-manually)。
 {{% /notice %}}
@@ -81,7 +85,7 @@ keywords: ["rustdesk server pro install.sh", "rustdesk pro linux install", "rust
 `wget -qO- https://raw.githubusercontent.com/rustdesk/rustdesk-server-pro/main/convertfromos.sh | bash`
 
 {{% notice note %}}
-請將 `21114` TCP 連接埠加入到您的防火牆，這是 Web 控制台和 RustDesk 客戶端中使用者登入的額外連接埠。
+請將 `21114` TCP 連接埠加入到您的防火牆，這是 Web 控制台和 RustDesk 客戶端中使用者登入的額外連接埠。如果您透過反向代理使用 HTTPS，請不要對網際網路開放此連接埠。
 {{% /notice %}}
 
 {{% notice note %}}

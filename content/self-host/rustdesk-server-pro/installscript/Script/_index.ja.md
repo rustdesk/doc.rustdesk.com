@@ -45,6 +45,10 @@ RustDesk Server Proをインストールするために、上記のコマンド�
 - hbbsとhbbr用のsystemdサービスを作成（サービス名は`rustdesk-hbbs.service`と`rustdesk-hbbr.service`）
 - ドメインを選択した場合、NginxとCertbotをインストールし、APIをポート`443`（HTTPS）で利用可能にし、ポート`80`でSSL証明書を取得し、自動更新されます。httpsの準備が整ったら、`https://あなたのドメイン.com:21114`ではなく`https://あなたのドメイン.com`でアクセスしてください。
 
+{{% notice warning %}}
+リバースプロキシを設定した後は、TCPポート `21114`、`21118`、`21119` をインターネットに対して閉じてください。これらのポートを必要とするのはリバースプロキシだけです。先にクライアントの設定を変更する必要があるため、[こちらの手順](/docs/ja/self-host/rustdesk-server-pro/faq/#close-ports)に従ってください。
+{{% /notice %}}
+
 {{% notice note %}}
 [Webコンソール用のHTTPSを手動で設定する方法](https://rustdesk.com/docs/en/self-host/rustdesk-server-pro/faq/#set-up-https-for-web-console-manually)。
 {{% /notice %}}
@@ -81,7 +85,7 @@ RustDesk ServerからRustDesk Server Proに変換するために、上記のコ�
 `wget -qO- https://raw.githubusercontent.com/rustdesk/rustdesk-server-pro/main/convertfromos.sh | bash`
 
 {{% notice note %}}
-ファイアウォールにTCPポート`21114`を追加してください。これはWebコンソールとRustDeskクライアントのユーザーログイン用の追加ポートです。
+ファイアウォールにTCPポート`21114`を追加してください。これはWebコンソールとRustDeskクライアントのユーザーログイン用の追加ポートです。リバースプロキシ経由でHTTPSを使用する場合は、このポートをインターネットに公開しないでください。
 {{% /notice %}}
 
 {{% notice note %}}

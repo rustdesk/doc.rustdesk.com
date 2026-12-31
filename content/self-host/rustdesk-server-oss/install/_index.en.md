@@ -28,7 +28,7 @@ The hardware requirements are very low; the minimum configuration of a basic clo
 ## Firewall
 If you have UFW installed use the following commands to configure the firewall:
 ```
-ufw allow 21114:21119/tcp
+ufw allow 21115:21117/tcp
 ufw allow 21116/udp
 sudo ufw enable
 ```

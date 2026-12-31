@@ -28,7 +28,7 @@ YouTube上有许多视频教程，https://github.com/rustdesk/rustdesk/wiki/FAQ#
 ## 防火墙
 如果您安装了UFW，请使用以下命令配置防火墙：
 ```
-ufw allow 21114:21119/tcp
+ufw allow 21115:21117/tcp
 ufw allow 21116/udp
 sudo ufw enable
 ```

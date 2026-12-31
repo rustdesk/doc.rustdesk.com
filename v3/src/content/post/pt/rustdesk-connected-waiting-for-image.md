@@ -21,7 +21,7 @@ faq:
   - question: 'O RustDesk exibe a imagem em um PC, mas não em outro. Por quê?'
     answer: 'Uma diferença entre dois PCs aponta para algo local na máquina com falha: um display em suspensão ou ausente, falta de permissão de gravação de tela no macOS, um driver de GPU desatualizado, um conflito de aceleração de hardware ou um codec que o hardware não suporta. Aplique as soluções por causa na máquina que falha, não naquela que funciona.'
   - question: 'Meu servidor auto-hospedado pode causar o "aguardando imagem"?'
-    answer: 'Geralmente, não. Quando o RustDesk exibe "Conectado, aguardando imagem", o servidor de ID já cumpriu sua função. Uma porta de relay bloqueada ou um relay sobrecarregado ainda pode travar o fluxo de vídeo. Em um servidor auto-hospedado, libere TCP 21115-21117 e UDP 21116, e libere TCP 21118-21119 somente se você usar clientes WebSocket.'
+    answer: 'Geralmente, não. Quando o RustDesk exibe "Conectado, aguardando imagem", o servidor de ID já cumpriu sua função. Uma porta de relay bloqueada ou um relay sobrecarregado ainda pode travar o fluxo de vídeo. Em um servidor auto-hospedado, libere TCP 21115-21117 e UDP 21116, e libere TCP 21118-21119 somente se você usar clientes WebSocket sem proxy reverso.'
 
 metadata:
   description: '"RustDesk conectado, aguardando imagem"? Corrija a tela preta: máquinas headless, suspensão/bloqueio, codecs, drivers de GPU, Wayland e portas de firewall.'
@@ -56,7 +56,7 @@ Se um monitor _estiver_ conectado, o próximo suspeito é que ele entrou em susp
 | Conflito de aceleração de hardware | Preta em GPUs específicas                | Desative o codec de hardware na barra de ferramentas da sessão ou nas Configurações, ou troque o codec                                                    |
 | Driver de GPU desatualizado        | Preta após uma atualização de driver/SO  | Atualize o driver da GPU (especialmente NVIDIA)                                                                                                           |
 | Sessão Wayland (Linux)             | Sem aviso de consentimento, em branco    | Aceite o aviso do PipeWire/portal e confirme que o portal do desktop está instalado; uma sessão X11 também funciona onde a distro ainda oferece essa opção |
-| Travamento de rede / relay         | Fica preso em "aguardando imagem"        | Libere TCP 21115-21117 e UDP 21116; adicione TCP 21118-21119 para clientes WebSocket                                                                      |
+| Travamento de rede / relay         | Fica preso em "aguardando imagem"        | Libere TCP 21115-21117 e UDP 21116; adicione TCP 21118-21119 para clientes WebSocket sem proxy reverso                                                    |
 
 ### Suspensão, bloqueio e proteção de tela
 
@@ -87,7 +87,7 @@ No Linux, os builds padrão do RustDesk capturam desktops Wayland, inclusive com
 
 ### Rede e relay
 
-Como a mensagem contém a palavra "conectado", a sessão geralmente já está ativa — mas o _vídeo_ ainda pode travar se o relay estiver sobrecarregado ou uma porta de relay estiver bloqueada. Para o caminho padrão do servidor, certifique-se de que **TCP 21115-21117 e UDP 21116** estejam acessíveis de ponta a ponta. Abra **TCP 21118-21119 somente se você usar clientes WebSocket**. O servidor de demonstração público é compartilhado e seu throughput não é garantido; se você depende do RustDesk diariamente, auto-hospedar o seu relay dá a você controle sobre capacidade e monitoramento. Se a própria sessão estiver caindo ou nunca se estabelecendo, o problema é outro — veja as [perguntas frequentes do RustDesk Server Pro](https://rustdesk.com/docs/pt/self-host/rustdesk-server-pro/faq/).
+Como a mensagem contém a palavra "conectado", a sessão geralmente já está ativa — mas o _vídeo_ ainda pode travar se o relay estiver sobrecarregado ou uma porta de relay estiver bloqueada. Para o caminho padrão do servidor, certifique-se de que **TCP 21115-21117 e UDP 21116** estejam acessíveis de ponta a ponta. Abra **TCP 21118-21119 somente se você usar clientes WebSocket sem proxy reverso**. O servidor de demonstração público é compartilhado e seu throughput não é garantido; se você depende do RustDesk diariamente, auto-hospedar o seu relay dá a você controle sobre capacidade e monitoramento. Se a própria sessão estiver caindo ou nunca se estabelecendo, o problema é outro — veja as [perguntas frequentes do RustDesk Server Pro](https://rustdesk.com/docs/pt/self-host/rustdesk-server-pro/faq/).
 
 ## Mantenha tudo atualizado
 

@@ -121,10 +121,10 @@ INFO [src/relay_server.rs:81] Listening on tcp :21117
 
 OSによっては、ファイアウォールを使用してIPをブロック/許可したい場合があります。
 
-我々の場合、Ubuntuを実行して、ポート21117と21119へのTCP接続を許可したいと思います。
+我々の場合、Ubuntuを実行して、ポート21117へのTCP接続を許可したいと思います。ポート21119は、リバースプロキシなしで接続するWebSocketクライアントにのみ必要です。
 
 ```
-# sudo ufw allow proto tcp from any to any port 21117,21119
+# sudo ufw allow proto tcp from any to any port 21117
 ```
 
 **ファイアウォールを有効にする**
@@ -140,8 +140,8 @@ Status: active
 
 To                         Action      From
 --                         ------      ----
-21117,21119/tcp            ALLOW       Anywhere
-21117,21119/tcp (v6)       ALLOW       Anywhere (v6)
+21117/tcp                  ALLOW       Anywhere
+21117/tcp (v6)             ALLOW       Anywhere (v6)
 ```
 
 ## Webコンソールを使用してジオロケーション用にRustDesk Proを設定

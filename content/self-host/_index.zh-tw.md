@@ -35,10 +35,10 @@ ID 伺服器然後嘗試使用打洞技術將 A 和 B 直接連接。
 
 ## 所需的連結埠
 
-自架 RustDesk 伺服器所需的連接埠在很大程度上取決於您的環境以及您想要使用 RustDesk 做什麼。整個文檔中顯示的範例通常會建議開啟所有連接埠。
+自架 RustDesk 伺服器所需的連接埠在很大程度上取決於您的環境以及您想要使用 RustDesk 做什麼。請只開放您需要的連接埠。
 
 核心連接埠：\
-TCP `21114-21119` \
+TCP `21115-21117` \
 UDP `21116`
 
 - TCP `21114`：用於 RustDesk Server Pro 中的 HTTP API 伺服器。
@@ -54,6 +54,10 @@ UDP `21116`
 對於 WSS 設定，TCP `21118` 和 TCP `21119` 通常不需要對外暴露，因為它們通常由 Nginx 等反向代理在內部存取。如果您不使用 WebSocket，也不需要暴露這些連接埠。請參考這個 [Nginx 設定範例](/docs/en/self-host/rustdesk-server-pro/faq/#8-add-websocket-secure-wss-support-for-the-id-server-and-relay-server-to-enable-secure-communication-for-all-platforms)。
 
 對於沒有 SSL 代理的 Pro 使用者，您需要開啟 TCP 連接埠 `21114` 讓 API 運作。如果伺服器已設定 HTTPS (`443`)，TCP `21114` 不需要暴露到 Internet。
+
+{{% notice warning %}}
+設定好反向代理後，請關閉 TCP 連接埠 `21114`、`21118` 和 `21119`，不要對網際網路開放。只有反向代理需要存取它們。請按照[這些步驟](/docs/zh-tw/self-host/rustdesk-server-pro/faq/#close-ports)操作，因為需要先修改客戶端設定。
+{{% /notice %}}
 
 RustDesk 也支援僅暴露 TCP `443` 並關閉所有其他連接埠的部署模式。在此設定下，通訊只能透過 WSS 中繼進行，無法使用直接點對點連線。
 

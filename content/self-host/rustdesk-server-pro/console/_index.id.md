@@ -39,6 +39,10 @@ Secara default, web console berjalan di port 21114. Akses alamat `http://<ip-ser
 
 *Catatan: Sangat disarankan untuk mengonfigurasi reverse proxy SSL (Nginx / IIS) agar web console dapat diakses melalui koneksi aman HTTPS di port 443.*
 
+{{% notice warning %}}
+Setelah reverse proxy dikonfigurasi, tutup port TCP `21114`, `21118`, dan `21119` dari internet. Hanya reverse proxy yang memerlukannya. Ikuti [langkah-langkah ini](/docs/id/self-host/rustdesk-server-pro/faq/#close-ports), karena client harus diubah terlebih dahulu.
+{{% /notice %}}
+
 Setelah login, segera ganti kata sandi melalui menu profil di sudut kanan atas:
 
 <a name=console-home></a>

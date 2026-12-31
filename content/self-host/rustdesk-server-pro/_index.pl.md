@@ -68,9 +68,16 @@ Więcej szczegółów w dokumentacji [Dockera](/docs/pl/self-host/rustdesk-serve
 
 ### 2. Wymagane porty
 
-Należy otworzyć porty TCP `21114`-`21119` oraz UDP `21116`. Upewnij się, że są poprawnie skonfigurowane w zaporze sieciowej i mapowaniu portów Dockera.
+Konfigurując zaporę sieciową i mapowanie portów Dockera, otwieraj tylko te porty, których potrzebujesz:
 
-Więcej informacji o portach [tutaj](/docs/pl/self-host/rustdesk-server-oss/install/#porty).
+- TCP `21115`-`21117` oraz UDP `21116`: wymagane, chyba że wszyscy klienci używają WebSocket.
+- TCP `21114` (konsola webowa i API) oraz TCP `21118` i `21119` (WebSocket, jeśli go używasz): wymagane tylko bez reverse proxy. Jeśli serwer jest dostępny z Internetu, skonfiguruj HTTPS (krok 4) i nie zostawiaj tych portów otwartych.
+
+{{% notice warning %}}
+Po skonfigurowaniu reverse proxy zamknij porty TCP `21114`, `21118` i `21119` od strony Internetu. Potrzebuje ich tylko reverse proxy. Wykonaj [te kroki](/docs/pl/self-host/rustdesk-server-pro/faq/#close-ports), ponieważ najpierw trzeba zmienić ustawienia klientów.
+{{% /notice %}}
+
+Więcej informacji o portach [tutaj](/docs/pl/self-host/#wymagane-porty).
 
 ### 3. Konfiguracja licencji
 

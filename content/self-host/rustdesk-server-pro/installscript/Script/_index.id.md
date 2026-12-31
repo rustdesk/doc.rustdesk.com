@@ -46,6 +46,10 @@ Apa saja yang dilakukan oleh skrip ini secara otomatis:
 5. Mendaftarkan background service systemd: `rustdesk-hbbs.service` dan `rustdesk-hbbr.service`.
 6. Jika Anda memilih opsi domain, skrip akan memasang Nginx dan Certbot, mengonfigurasi HTTPS port `443`, dan menyetel perpanjangan sertifikat otomatis.
 
+{{% notice warning %}}
+Setelah reverse proxy dikonfigurasi, tutup port TCP `21114`, `21118`, dan `21119` dari internet. Hanya reverse proxy yang memerlukannya. Ikuti [langkah-langkah ini](/docs/id/self-host/rustdesk-server-pro/faq/#close-ports), karena client harus diubah terlebih dahulu.
+{{% /notice %}}
+
 Setelah selesai, buka browser:
 - Jika menggunakan domain: `https://domainanda.com`
 - Jika menggunakan IP langsung: `http://<ip-server>:21114`
@@ -88,7 +92,7 @@ wget -qO- https://raw.githubusercontent.com/rustdesk/rustdesk-server-pro/main/co
 ```
 
 {{% notice note %}}
-Harap buka port TCP `21114` di firewall Anda, port tambahan ini diperlukan untuk web console dan login akun pengguna di aplikasi client.
+Harap buka port TCP `21114` di firewall Anda, port tambahan ini diperlukan untuk web console dan login akun pengguna di aplikasi client. Jangan buka port ini ke internet jika Anda memakai HTTPS melalui reverse proxy.
 {{% /notice %}}
 
 {{% notice note %}}

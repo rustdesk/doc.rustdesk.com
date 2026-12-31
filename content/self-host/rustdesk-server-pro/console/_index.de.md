@@ -35,6 +35,10 @@ Der Standardport der Webkonsole ist 21114. Geben Sie `http://<hbbs host>:21114` 
 
 Wenn Sie HTTPS-Unterstützung benötigen, installieren Sie bitte einen Webserver wie `Nginx` oder verwenden Sie `IIS` für Windows.
 
+{{% notice warning %}}
+Wenn Sie einen Reverse-Proxy eingerichtet haben, schließen Sie bitte die TCP-Ports `21114`, `21118` und `21119` zum Internet hin. Nur der Reverse-Proxy benötigt sie. Folgen Sie [diesen Schritten](/docs/de/self-host/rustdesk-server-pro/faq/#close-ports), denn zuerst müssen die Clients umgestellt werden.
+{{% /notice %}}
+
 Bitte ändern Sie nach dem Anmelden unbedingt das Passwort, indem Sie im Kontomenü oben rechts `Einstellungen` wählen, um die Seite zur Änderung des Passworts aufzurufen, wie in der folgenden Abbildung dargestellt. Sie können auch ein anderes Administratorkonto erstellen und dieses löschen. Aktivieren Sie besser die E-Mail-Anmeldebestätigung.
 
 <a name=console-home></a>

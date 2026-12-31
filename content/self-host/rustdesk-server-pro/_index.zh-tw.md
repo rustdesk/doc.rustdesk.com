@@ -69,9 +69,16 @@ sudo docker compose up -d
 
 ### 2. 所需連接埠
 
-您需要開放 `21114`-`21119` TCP 和 `21116` UDP 連接埠，請確保在設定防火牆規則和 Docker 連接埠對應時設定這些連接埠。
+設定防火牆規則和 Docker 連接埠對應時，請只開放需要的連接埠：
 
-有關這些連接埠的更多資訊，請查看[這裡](/docs/en/self-host/rustdesk-server-oss/install/#ports)。
+- TCP `21115`-`21117` 和 UDP `21116`：需要開放，除非所有客戶端都使用 WebSocket。
+- TCP `21114`（Web 控制台和 API），以及 TCP `21118` 和 `21119`（使用 WebSocket 時）：僅在沒有反向代理時才需要。如果您的伺服器可以從網際網路存取，請設定 HTTPS（第 4 步），不要讓這些連接埠一直開放。
+
+{{% notice warning %}}
+設定好反向代理後，請關閉 TCP 連接埠 `21114`、`21118` 和 `21119`，不要對網際網路開放。只有反向代理需要存取它們。請按照[這些步驟](/docs/zh-tw/self-host/rustdesk-server-pro/faq/#close-ports)操作，因為需要先修改客戶端設定。
+{{% /notice %}}
+
+有關這些連接埠的更多資訊，請查看[這裡](/docs/zh-tw/self-host/#所需的連結埠)。
 
 ### 3. 設定授權
 

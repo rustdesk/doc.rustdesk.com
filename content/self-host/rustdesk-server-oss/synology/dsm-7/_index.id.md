@@ -97,7 +97,7 @@ Buka aplikasi client RustDesk di komputer/HP Anda, lalu masuk ke **Pengaturan â†
 Jika Anda ingin server di NAS dapat diakses dari luar rumah/kantor melalui internet, buka halaman admin web router Anda dan buat aturan **Port Forwarding**:
 
 Port yang perlu diteruskan ke IP lokal Synology NAS Anda:
-- `21114` (TCP): Web console (khusus versi Pro)
+- `21114` (TCP): Web console (khusus versi Pro), hanya tanpa reverse proxy
 - `21115` (TCP): NAT type test
 - `21116` (TCP & UDP): TCP hole punching, ID server, dan heartbeat
 - `21117` (TCP): Relay data

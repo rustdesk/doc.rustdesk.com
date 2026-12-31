@@ -15,7 +15,7 @@ Anda membutuhkan server relay tambahan ketika pengguna terhubung lintas wilayah 
 
 1. Deploy server relay `hbbr` tambahan di wilayah target.
 2. Atur variabel environment `KEY` pada `hbbr` dengan public key dari `id_ed25519.pub`, atau salin file `id_ed25519` dan `id_ed25519.pub` ke server relay.
-3. Buka port TCP `21117` dan `21119`.
+3. Buka port TCP `21117`. Buka `21119` hanya untuk client WebSocket yang terhubung tanpa reverse proxy.
 4. Tambahkan hostname atau alamat IP relay baru di web console RustDesk Pro.
 5. Pasang database MaxMind GeoLite2 City di `hbbs`.
 6. Muat ulang pengaturan geo dan pastikan relay baru muncul di log.
@@ -122,10 +122,10 @@ INFO [src/relay_server.rs:81] Listening on tcp :21117
 
 Tergantung OS, Anda mungkin ingin memblokir/mengizinkan IP memakai firewall.
 
-Dalam contoh ini, memakai Ubuntu, kita ingin mengizinkan semua koneksi TCP ke port 21117 dan 21119.
+Dalam contoh ini, memakai Ubuntu, kita ingin mengizinkan semua koneksi TCP ke port 21117. Port 21119 hanya diperlukan untuk client WebSocket yang terhubung tanpa reverse proxy.
 
 ```
-# sudo ufw allow proto tcp from any to any port 21117,21119
+# sudo ufw allow proto tcp from any to any port 21117
 ```
 
 **Aktifkan firewall**
@@ -141,8 +141,8 @@ Status: active
 
 To                         Action      From
 --                         ------      ----
-21117,21119/tcp            ALLOW       Anywhere
-21117,21119/tcp (v6)       ALLOW       Anywhere (v6)
+21117/tcp                  ALLOW       Anywhere
+21117/tcp (v6)             ALLOW       Anywhere (v6)
 ```
 
 ## Cara mengonfigurasi geolokasi di web console

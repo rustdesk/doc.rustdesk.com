@@ -66,6 +66,10 @@ Pastikan fitur `Dynamic Content Compression` sudah terpasang (fitur IIS ini dapa
    - Outbound Rules: `From` adalah alamat internal RustDesk `127.0.0.1:21114` dan `To` adalah alamat domain eksternal Anda.
    *(Catatan: Jangan menyertakan http / https di depan alamat karena akan ditangani secara otomatis).*
 
+{{% notice warning %}}
+Setelah reverse proxy dikonfigurasi, tutup port TCP `21114`, `21118`, dan `21119` dari internet. Hanya reverse proxy yang memerlukannya. Ikuti [langkah-langkah ini](/docs/id/self-host/rustdesk-server-pro/faq/#close-ports), karena client harus diubah terlebih dahulu.
+{{% /notice %}}
+
 ## Kompresi (Compression)
 
 1. Nonaktifkan fitur `Dynamic Content Compression` pada level situs.

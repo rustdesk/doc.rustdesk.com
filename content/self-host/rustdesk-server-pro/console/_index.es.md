@@ -40,6 +40,10 @@ El puerto predeterminado de la consola web es 21114. Ingrese `http://<ip del ser
 
 Si necesita soporte HTTPS, instale un servidor web como `Nginx` o use `IIS` para Windows.
 
+{{% notice warning %}}
+Después de configurar un proxy inverso, cierre los puertos TCP `21114`, `21118` y `21119` a Internet. Solo el proxy inverso los necesita. Siga [estos pasos](/docs/es/self-host/rustdesk-server-pro/faq/#close-ports), porque primero hay que cambiar los clientes.
+{{% /notice %}}
+
 Después de iniciar sesión, asegúrese de cambiar la contraseña, seleccione `Configuración` en el menú de cuenta en la esquina superior derecha para acceder a la página de modificación de contraseña, como se muestra en la siguiente figura. También puede crear otra cuenta de administrador y eliminar esta. Es recomendable habilitar la verificación de inicio de sesión por correo electrónico.
 
 <a name=console-home></a>

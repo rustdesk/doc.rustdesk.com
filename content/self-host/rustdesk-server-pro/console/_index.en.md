@@ -50,6 +50,10 @@ The default port of the web console is 21114. Enter `http://<server ip>:21114` i
 
 If you need HTTPS support, please install a web server such as `Nginx` or use `IIS` for Windows.
 
+{{% notice warning %}}
+After you set up a reverse proxy, please close TCP ports `21114`, `21118` and `21119` to the Internet. Only the reverse proxy needs them. Follow [these steps](/docs/en/self-host/rustdesk-server-pro/faq/#close-ports), because the clients must be changed first.
+{{% /notice %}}
+
 After logging in please be sure to change the password, select `Settings` in the account menu in the upper right corner to enter the password modification page, as shown in the following figure. You can also create another administrator account and delete this one. You'd better enable email login verification.
 
 <a name=console-home></a>

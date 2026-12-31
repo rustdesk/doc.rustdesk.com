@@ -28,7 +28,7 @@ YouTubeには多くのビデオチュートリアルがあります、https://gi
 ## ファイアウォール
 UFWをインストールしている場合は、次のコマンドを使用してファイアウォールを設定してください：
 ```
-ufw allow 21114:21119/tcp
+ufw allow 21115:21117/tcp
 ufw allow 21116/udp
 sudo ufw enable
 ```

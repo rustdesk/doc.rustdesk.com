@@ -45,10 +45,10 @@ Diskusi komunitas terkait: [Apakah Anda sebaiknya melakukan self-host server Rus
 
 ## Port yang Dibutuhkan
 
-Port yang perlu dibuka pada server RustDesk bergantung pada kebutuhan fitur dan lingkungan jaringan Anda. Pada umumnya, dokumentasi menyarankan untuk membuka seluruh port standar berikut:
+Port yang perlu dibuka pada server RustDesk bergantung pada kebutuhan fitur dan lingkungan jaringan Anda. Buka hanya port yang Anda perlukan:
 
 **Port Utama:** \
-TCP `21114-21119` \
+TCP `21115-21117` \
 UDP `21116`
 
 - **TCP `21114`**: Digunakan untuk layanan HTTP API pada RustDesk Server Pro.
@@ -64,6 +64,10 @@ Port `21115`–`21117` adalah port minimal yang wajib dibuka agar RustDesk dapat
 Untuk konfigurasi WSS (WebSocket Secure), port TCP `21118` dan TCP `21119` umumnya tidak perlu diekspos langsung ke internet publik karena diakses secara internal oleh reverse proxy seperti Nginx. Jika Anda tidak menggunakan WebSocket, kedua port ini tidak perlu dibuka. Silakan pelajari [contoh konfigurasi Nginx](/docs/id/self-host/rustdesk-server-pro/faq/#8-add-websocket-secure-wss-support-for-the-id-server-and-relay-server-to-enable-secure-communication-for-all-platforms).
 
 Bagi pengguna RustDesk Server Pro tanpa reverse proxy SSL, port TCP `21114` wajib dibuka agar API web console dapat diakses. Namun, jika reverse proxy HTTPS (`443`) sudah dikonfigurasi, port TCP `21114` tidak perlu dibuka ke internet publik.
+
+{{% notice warning %}}
+Setelah reverse proxy dikonfigurasi, tutup port TCP `21114`, `21118`, dan `21119` dari internet. Hanya reverse proxy yang memerlukannya. Ikuti [langkah-langkah ini](/docs/id/self-host/rustdesk-server-pro/faq/#close-ports), karena client harus diubah terlebih dahulu.
+{{% /notice %}}
 
 RustDesk juga mendukung skema deployment ketat di mana hanya port TCP `443` yang dibuka dan seluruh port lainnya ditutup. Pada konfigurasi ini, seluruh komunikasi hanya dapat melewati *relay* berbasis WSS, dan koneksi langsung (*peer-to-peer*) tidak akan berfungsi.
 

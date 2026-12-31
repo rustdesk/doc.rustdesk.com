@@ -28,7 +28,7 @@ Les exigences matérielles sont très faibles ; la configuration minimale d'un s
 ## Pare-feu
 Si vous avez UFW installé, utilisez les commandes suivantes pour configurer le pare-feu :
 ```
-ufw allow 21114:21119/tcp
+ufw allow 21115:21117/tcp
 ufw allow 21116/udp
 sudo ufw enable
 ```

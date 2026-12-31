@@ -16,8 +16,8 @@ keywords: ["rustdesk server pro docker", "rustdesk pro docker compose", "rustdes
 1. Docker를 설치하기.
 2. 키 및 데이터베이스와 같은 RustDesk 파일을 위한 영구 `data` 디렉터리를 생성하세요.
 3. Docker Compose로 `hbbs`와 `hbbr`를 시작하세요.
-4. 필요한 RustDesk 포트를 열어주세요. 특히 웹 콘솔을 직접 사용하는 경우 `21114` 포트를 열어야 합니다.
-5. 도메인 뒤에 웹 콘솔을 원한다면 HTTPS를 별도로 추가하세요.
+4. 필요한 RustDesk 포트를 열어주세요. `21114` 포트(웹 콘솔 및 API)는 리버스 프록시가 없는 경우에만 필요합니다.
+5. 서버가 인터넷에서 접근 가능하다면 리버스 프록시로 HTTPS를 추가한 다음 [이 단계](/docs/ko/self-host/rustdesk-server-pro/faq/#close-ports)에 따라 `21114`, `21118`, `21119` 포트를 닫으세요.
 
 ## 언제 원시 `docker run` 대신 Compose를 사용해야 하나요?
 
@@ -88,6 +88,12 @@ macaddrhbbs=$(echo -n A0-62-2F; dd bs=1 count=3 if=/dev/random 2>/dev/null |hexd
 sudo docker run --name hbbs -p 21114:21114 -p 21115:21115 -p 21116:21116 -p 21116:21116/udp -p 21118:21118 -v ./data:/root -td --mac-address="$macaddrhbbs" --restart unless-stopped docker.io/rustdesk/rustdesk-server-pro hbbs
 sudo docker run --name hbbr -p 21117:21117 -p 21119:21119 -v ./data:/root -td --restart unless-stopped docker.io/rustdesk/rustdesk-server-pro hbbr
 ```
+
+{{% notice warning %}}
+리버스 프록시를 설정한 후에는 TCP 포트 `21114`, `21118`, `21119`를 인터넷에서 접근할 수 없도록 닫으세요. 이 포트들은 리버스 프록시에만 필요합니다. 먼저 클라이언트 설정을 변경해야 하므로 [이 단계](/docs/ko/self-host/rustdesk-server-pro/faq/#close-ports)를 따르세요.
+
+`ufw`와 `firewalld`는 Docker가 `-p`로 공개한 포트를 차단하지 않습니다. 리버스 프록시가 컨테이너가 아니라 같은 컴퓨터에서 직접 실행되는 경우 `-p 127.0.0.1:21114:21114`와 같이 localhost에만 공개하세요.
+{{% /notice %}}
 
 {{% notice note %}}
 [Set up HTTPS for web console manually](/docs/ko/self-host/rustdesk-server-pro/faq/#웹-콘솔용-https-수동-설정) 사용 방법.

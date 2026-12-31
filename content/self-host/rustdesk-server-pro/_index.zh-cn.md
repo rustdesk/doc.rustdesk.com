@@ -68,9 +68,16 @@ sudo docker compose up -d
 
 ### 2、所需端口
 
-您需要开放 TCP 端口 `21114`-`21119` 和 UDP 端口 `21116`，请确保在配置防火墙规则和 Docker 端口映射时已开放这些端口。
+配置防火墙规则和 Docker 端口映射时，请只开放需要的端口：
 
-有关这些端口的更多信息，请查看[这里](/docs/en/self-host/rustdesk-server-oss/install/#ports)。
+- TCP `21115`-`21117` 和 UDP `21116`：需要开放，除非所有客户端都使用 WebSocket。
+- TCP `21114`（Web 控制台和 API），以及 TCP `21118` 和 `21119`（使用 WebSocket 时）：仅在没有反向代理时才需要。如果您的服务器可以从互联网访问，请设置 HTTPS（第 4 步），不要让这些端口一直开放。
+
+{{% notice warning %}}
+设置好反向代理后，请关闭 TCP 端口 `21114`、`21118` 和 `21119`，不要对互联网开放。只有反向代理需要访问它们。请按照[这些步骤](/docs/zh-cn/self-host/rustdesk-server-pro/faq/#close-ports)操作，因为需要先修改客户端设置。
+{{% /notice %}}
+
+有关这些端口的更多信息，请查看[这里](/docs/zh-cn/self-host/#所需端口)。
 
 ### 3、设置许可证
 

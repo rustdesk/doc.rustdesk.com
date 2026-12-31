@@ -97,7 +97,7 @@ Vá para a página web de administração do seu roteador, encontre qualquer coi
 Se ainda não conseguir encontrar a configuração, pesquise no Google `{Marca do roteador} + encaminhamento de porta` ou `{Modelo do roteador} + encaminhamento de porta`. Se este dispositivo é do seu ISP, pergunte a eles.
 
 Abra essas portas necessárias:
-  * `21114` TCP para console web, disponível apenas na versão Pro
+  * `21114` TCP para console web, disponível apenas na versão Pro, apenas sem proxy reverso
   * `21115` TCP para teste de tipo NAT
   * `21116` TCP TCP hole punching
   * `21116` UDP heartbeat/servidor ID
