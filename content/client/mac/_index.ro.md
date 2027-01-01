@@ -54,6 +54,8 @@ Pe macOS 27.3, permisiunea `Accessibility` (Accesibilitate) a fost împărțită
 5. Închideți RustDesk și porniți-l din nou.
 
 „Monitorizare intrare” (`Input Monitoring`) este necesară doar dacă tastatura sau mouse-ul tot nu pot fi controlate.
+### macOS 27.2 și versiunile anterioare
+
 
 Pe macOS 27.0-27.2, aceeași setare se numește „Control al dispozitivului și acces la date”; pe macOS 26 și versiunile anterioare este `Accessibility` (Accesibilitate), așa cum este descris mai jos.
 
