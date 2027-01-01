@@ -54,6 +54,8 @@ Sous macOS 27.3, `Accessibility` (Accessibilité) a été scindée et il n'est p
 5. Quittez RustDesk, puis relancez-le.
 
 « Surveillance de l’entrée » (`Input Monitoring`) n'est nécessaire que si le contrôle du clavier ou de la souris ne fonctionne toujours pas.
+### macOS 27.2 et versions antérieures
+
 
 Sous macOS 27.0-27.2, le même réglage s'appelle « Contrôle de l’appareil et accès aux données » ; sous macOS 26 et versions antérieures, il s'agit d'`Accessibility` (Accessibilité), comme décrit ci-dessous.
 
