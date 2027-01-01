@@ -56,6 +56,8 @@ Di macOS 27.3, `Accessibility` (Aksesibilitas) dipecah dan aplikasi umum tidak d
 5. Keluar dari RustDesk, lalu buka kembali.
 
 "Pengawasan Input" (`Input Monitoring`) hanya diperlukan jika kontrol keyboard/mouse masih belum berfungsi.
+### macOS 27.2 dan versi sebelumnya
+
 
 Di macOS 27.0-27.2 pengaturan yang sama disebut "Kontrol Perangkat dan Akses Data"; di macOS 26 dan yang lebih lama namanya `Accessibility` (Aksesibilitas), seperti dijelaskan di bawah.
 
