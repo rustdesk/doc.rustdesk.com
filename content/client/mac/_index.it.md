@@ -54,6 +54,8 @@ Su macOS 27.3 `Accessibility` (Accessibilità) è stata suddivisa e non è più 
 5. Esci da RustDesk e riavvialo.
 
 "Monitoraggio input" (`Input Monitoring`) è necessario solo se il controllo di tastiera o mouse continua a non funzionare.
+### macOS 27.2 e versioni precedenti
+
 
 Su macOS 27.0-27.2 la stessa impostazione si chiama "Controllo del dispositivo e accesso ai dati"; su macOS 26 e versioni precedenti è `Accessibility` (Accessibilità), come descritto di seguito.
 
