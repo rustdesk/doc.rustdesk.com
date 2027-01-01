@@ -54,6 +54,8 @@ W macOS 27.3 uprawnienie `Accessibility` (Dostępność) zostało podzielone i n
 5. Zamknij RustDesk i uruchom go ponownie.
 
 „Monitorowanie wprowadzania” (`Input Monitoring`) jest potrzebne tylko wtedy, gdy sterowanie klawiaturą lub myszą nadal nie działa.
+### macOS 27.2 i starsze wersje
+
 
 W macOS 27.0-27.2 to samo ustawienie nosi nazwę „Sterowanie urządzeniami i dostęp do danych”, a w macOS 26 i starszych jest to `Accessibility` (Dostępność), zgodnie z opisem poniżej.
 
