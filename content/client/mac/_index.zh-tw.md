@@ -54,6 +54,8 @@ RustDesk 在 macOS 上不只是把應用程式安裝好即可。要正常遠端�
 5. 結束並重新啟動 RustDesk。
 
 僅當鍵盤/滑鼠控制仍無法使用時，才需要「輸入監控」（`Input Monitoring`）。
+### macOS 27.2 及更早版本
+
 
 在 macOS 27.0-27.2 上，同一設定名為「裝置控制和資料取用」；在 macOS 26 及更早版本上則是 `Accessibility`（輔助使用），如下文所述。
 
