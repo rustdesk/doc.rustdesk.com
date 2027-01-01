@@ -35,10 +35,10 @@ Aqui está uma discussão sobre [Você deve auto-hospedar um servidor rustdesk?]
 
 ## Portas Necessárias
 
-As portas necessárias para auto-hospedagem do servidor RustDesk dependem amplamente do seu ambiente e do que você quer fazer com o RustDesk. Os exemplos mostrados ao longo da documentação geralmente terão todas as portas sugeridas para serem abertas.
+As portas necessárias para auto-hospedagem do servidor RustDesk dependem amplamente do seu ambiente e do que você quer fazer com o RustDesk. Abra apenas as portas de que você precisa.
 
 Portas Principais: \
-TCP `21114-21119` \
+TCP `21115-21117` \
 UDP `21116`
 
 - TCP `21114`: Usada para o servidor API HTTP no RustDesk Server Pro.
@@ -54,6 +54,10 @@ As portas `21115`-`21117` são as portas mínimas necessárias para o RustDesk f
 Para configuração WSS, as portas TCP `21118` e TCP `21119` geralmente não precisam ser expostas externamente porque são acessadas internamente pelo proxy reverso, como o Nginx. Se você não usa WebSocket, essas portas não precisam ser expostas. Consulte esta [configuração de exemplo do Nginx](/docs/en/self-host/rustdesk-server-pro/faq/#8-add-websocket-secure-wss-support-for-the-id-server-and-relay-server-to-enable-secure-communication-for-all-platforms).
 
 Para usuários Pro sem um proxy SSL, você precisa abrir a porta TCP `21114` para que a API funcione. Se HTTPS (`443`) estiver configurado para o servidor, TCP `21114` não precisa ser exposto à Internet.
+
+{{% notice warning %}}
+Depois de configurar um proxy reverso, feche as portas TCP `21114`, `21118` e `21119` para a Internet. Somente o proxy reverso precisa delas. Siga [estes passos](/docs/pt/self-host/rustdesk-server-pro/faq/#close-ports), porque os clientes precisam ser alterados primeiro.
+{{% /notice %}}
 
 O RustDesk também oferece suporte a um modo de implantação em que apenas TCP `443` é exposto e todas as outras portas ficam fechadas. Com essa configuração, a comunicação só pode funcionar por retransmissão WSS, e conexões diretas ponto a ponto não ficam disponíveis.
 

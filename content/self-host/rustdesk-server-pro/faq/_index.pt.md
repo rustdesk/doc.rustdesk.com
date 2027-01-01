@@ -34,7 +34,7 @@ Use este FAQ quando precisar de respostas rápidas sobre instalação, upgrades,
 
 ## Como posso converter do RustDesk Server Open Source para o RustDesk Server Pro?
 1. Obtenha sua licença em [https://rustdesk.com/pricing.html](https://rustdesk.com/pricing.html), consulte a página de [licença](https://rustdesk.com/docs/en/self-host/rustdesk-server-pro/license/) para mais detalhes.
-2. Abra a porta TCP 21114.
+2. Abra as portas TCP `80` e `443` se você usa HTTPS (recomendado); caso contrário, a porta TCP `21114`. Com HTTPS, os clientes também precisam da configuração do [passo 10](#close-ports).
 3. Faça login no seu RustDesk Server.
 4. Se você ainda não usa DNS e quer usar SSL, crie um nome DNS como `rustdesk.yourdomain.com`.
 5. [Esta página](https://rustdesk.com/docs/en/self-host/rustdesk-server-pro/installscript/#convert-from-open-source).
@@ -376,7 +376,7 @@ Aviso: Execute `sudo service nginx restart` se você alterar o `rustdesk.conf` m
 ### 8. Adicionar suporte WebSocket Secure (WSS) para o servidor de ID e servidor de retransmissão para habilitar comunicação segura em todas as plataformas.
 
 Adicione a seguinte configuração à primeira seção `server` do arquivo `/etc/nginx/.../rustdesk.conf`, depois reinicie o serviço `Nginx`.
-O cliente web pode ser acessado via `https://YOUR_DOMAIN/web`. Clientes personalizados podem usar WebSocket definindo `allow-websocket=Y` nas opções avançadas. Se o cliente personalizado com WebSocket habilitado for usado, ele não utilizará TCP/UDP e só poderá se conectar através de um retransmissor (exceto para conexões diretas de IP). Se apenas este cliente habilitado para WebSocket for usado, o servidor pode fechar as portas 21114 a 21119 e manter apenas a porta 443 aberta.
+O cliente web pode ser acessado via `https://YOUR_DOMAIN/web`. Clientes personalizados podem usar WebSocket definindo `allow-websocket=Y` nas opções avançadas. Se o cliente personalizado com WebSocket habilitado for usado, ele não utilizará TCP/UDP e só poderá se conectar através de um retransmissor (exceto para conexões diretas de IP). Quando funcionar, feche as portas `21114`, `21118` e `21119`, veja o [passo 10](#close-ports). Se apenas clientes com WebSocket habilitado forem usados, você também pode fechar TCP `21115`-`21117` e UDP `21116` e manter apenas a porta `443` aberta, além da `80` para o Certbot.
 
 
 
@@ -486,6 +486,41 @@ Você precisa adicionar o seguinte na seção `location /` do `/etc/nginx/.../ru
         }
 ```
 
+### 10. Fechar as portas atrás do proxy reverso
+<a name="close-ports"></a>
+
+Quando `https://YOUR_DOMAIN` funcionar, primeiro defina `Servidor da API` como `https://YOUR_DOMAIN` em todos os clientes. Clientes sem essa configuração usam `http://<servidor>:21114`. Quando a porta estiver fechada, eles não conseguirão mais fazer login nem enviar informações do dispositivo e logs.
+
+Se você usa WebSocket, conclua também o passo 8 e configure o servidor de ID e os servidores relay com nomes de domínio. Com um endereço IP, os clientes WebSocket se conectam diretamente a `21118` e `21119`.
+
+Em seguida, feche as portas TCP `21114`, `21118` e `21119` para a Internet, tanto no firewall do seu servidor quanto no do seu provedor de nuvem. Mantenha TCP `21115`-`21117`, `80`, `443` e UDP `21116` abertas.
+
+`ufw`:
+
+```sh
+sudo ufw allow 21115:21117/tcp
+sudo ufw delete allow 21114/tcp
+sudo ufw delete allow 21118/tcp
+sudo ufw delete allow 21119/tcp
+sudo ufw delete allow 21115:21119/tcp
+sudo ufw delete allow 21114:21119/tcp
+```
+
+`Could not delete non-existent rule` significa apenas que você não tinha essa regra. `sudo ufw status` não deve mais permitir essas três portas a partir de `Anywhere`.
+
+`firewalld`:
+
+```sh
+sudo firewall-cmd --permanent --remove-port=21114/tcp
+sudo firewall-cmd --permanent --remove-port=21118/tcp
+sudo firewall-cmd --permanent --remove-port=21119/tcp
+sudo firewall-cmd --reload
+```
+
+- Se o proxy reverso roda em outra máquina, permita primeiro essas três portas a partir do endereço IP dela.
+- O `ufw` e o `firewalld` não bloqueiam portas que o Docker publica com `-p`. Se o proxy reverso roda na mesma máquina e não em um contêiner, publique-as apenas em localhost, p. ex. `-p 127.0.0.1:21114:21114`.
+- No Windows, exclua ou desative as regras de entrada dessas três portas no Firewall do Windows Defender.
+
 ## SELinux
 Se `Waiting for RustDesk Relay service to become active...` aparecer durante a instalação, pode ser causado pelo SELinux:
 
@@ -498,7 +533,7 @@ sudo restorecon -v '/usr/bin/hbbr'
 
 ## Firewall
 ### Firewall da nuvem
-Se executando em AWS/Azure/Google/DigitalOcean, abra as portas UDP (21116) e TCP (21114-21119) no painel do provedor de nuvem.
+Se executando em AWS/Azure/Google/DigitalOcean, abra as portas de entrada UDP `21116` e TCP `21115`-`21117` no painel do provedor de nuvem, além de TCP `80` e `443` se você usa um domínio. Abra TCP `21114`, e `21118`-`21119` para WebSocket, apenas se você não usa um proxy reverso.
 
 - [AWS] https://docs.aws.amazon.com/network-firewall/latest/developerguide/getting-started.html
 - [Azure] https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview
@@ -511,8 +546,6 @@ RustDesk configura firewall com `ufw`. Pode não funcionar em algumas distros co
 sudo firewall-cmd --permanent --add-port=21115/tcp
 sudo firewall-cmd --permanent --add-port=21116/tcp
 sudo firewall-cmd --permanent --add-port=21117/tcp
-sudo firewall-cmd --permanent --add-port=21118/tcp
-sudo firewall-cmd --permanent --add-port=21119/tcp
 sudo firewall-cmd --permanent --add-port=21116/udp
 sudo firewall-cmd --reload
 ```
@@ -521,6 +554,13 @@ Se usando IP:
 
 ```sh
 sudo firewall-cmd --permanent --add-port=21114/tcp
+```
+
+Apenas para WebSocket sem proxy reverso:
+
+```sh
+sudo firewall-cmd --permanent --add-port=21118/tcp
+sudo firewall-cmd --permanent --add-port=21119/tcp
 ```
 
 Se usando DNS/Domínio:

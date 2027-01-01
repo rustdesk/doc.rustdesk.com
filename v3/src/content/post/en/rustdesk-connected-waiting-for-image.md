@@ -22,7 +22,7 @@ faq:
   - question: 'RustDesk shows the image on one PC but not another. Why?'
     answer: "A difference between two PCs points to something local on the failing machine: an asleep or absent display, missing screen-recording permission on macOS, an outdated GPU driver, a hardware-acceleration conflict, or a codec the hardware can't handle. Apply the per-cause fixes on the machine that fails, not the one that works."
   - question: 'Could my self-hosted server cause "waiting for image"?'
-    answer: 'Usually not. By the time RustDesk shows "Connected, waiting for image", the ID server has already done its job. A blocked relay port or an overloaded relay can still stall the video stream. On a self-hosted server, allow TCP 21115-21117 and UDP 21116, and allow TCP 21118-21119 only if you use WebSocket clients.'
+    answer: 'Usually not. By the time RustDesk shows "Connected, waiting for image", the ID server has already done its job. A blocked relay port or an overloaded relay can still stall the video stream. On a self-hosted server, allow TCP 21115-21117 and UDP 21116, and allow TCP 21118-21119 only if you use WebSocket clients without a reverse proxy.'
 
 metadata:
   description: '"RustDesk connected, waiting for image"? Fix the black screen: headless displays, sleep/lock, video codecs, GPU drivers, Wayland, and firewall ports.'
@@ -57,7 +57,7 @@ If a monitor _is_ attached, the next suspect is that it went to sleep.
 | Hardware acceleration conflict | Black on specific GPUs              | Turn off hardware codec in the session toolbar or Settings, or switch codec                                                              |
 | Outdated GPU driver            | Black after a driver/OS update      | Update the GPU driver (NVIDIA especially)                                                                                                |
 | Wayland session (Linux)        | No consent prompt, blank            | Accept the PipeWire/portal prompt and confirm the desktop portal is installed; an X11 session also works where a distro still offers one |
-| Network / relay stall          | Sticks on "waiting for image"       | Allow TCP 21115-21117 and UDP 21116; add TCP 21118-21119 for WebSocket clients                                                           |
+| Network / relay stall          | Sticks on "waiting for image"       | Allow TCP 21115-21117 and UDP 21116; add TCP 21118-21119 for WebSocket clients without a reverse proxy                                   |
 
 ### Screen sleep, lock, and screensavers
 
@@ -88,7 +88,7 @@ On Linux, standard RustDesk builds capture Wayland desktops, including multiple 
 
 ### Network and relay
 
-Because the message contains the word "connected," the session is usually already up — but the _video_ can still stall if the relay is overloaded or a relay port is blocked. For the standard server path, make sure **TCP 21115-21117 and UDP 21116** are reachable end to end. Open **TCP 21118-21119 only if you use WebSocket clients**. The public demo server is shared and its throughput isn't guaranteed, so if you rely on RustDesk daily, self-hosting your relay gives you control over capacity and monitoring. If the session itself is dropping or never establishing, that's a different problem — see the [RustDesk Server Pro FAQ](https://rustdesk.com/docs/en/self-host/rustdesk-server-pro/faq/).
+Because the message contains the word "connected," the session is usually already up — but the _video_ can still stall if the relay is overloaded or a relay port is blocked. For the standard server path, make sure **TCP 21115-21117 and UDP 21116** are reachable end to end. Open **TCP 21118-21119 only if you use WebSocket clients without a reverse proxy**. The public demo server is shared and its throughput isn't guaranteed, so if you rely on RustDesk daily, self-hosting your relay gives you control over capacity and monitoring. If the session itself is dropping or never establishing, that's a different problem — see the [RustDesk Server Pro FAQ](https://rustdesk.com/docs/en/self-host/rustdesk-server-pro/faq/).
 
 ## Keep everything current
 

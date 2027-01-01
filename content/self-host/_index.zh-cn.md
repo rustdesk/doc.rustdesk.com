@@ -35,10 +35,10 @@ pre: "<b>2. </b>"
 
 ## 所需端口
 
-RustDesk 服务器自托管所需的端口很大程度上取决于您的环境以及您想用 RustDesk 做什么。整个文档中显示的示例通常会建议打开所有端口。
+RustDesk 服务器自托管所需的端口很大程度上取决于您的环境以及您想用 RustDesk 做什么。请只开放您需要的端口。
 
 核心端口：\
-TCP `21114-21119` \
+TCP `21115-21117` \
 UDP `21116`
 
 - TCP `21114`：用于 RustDesk Server Pro 中的 HTTP API 服务器。
@@ -54,6 +54,10 @@ UDP `21116`
 对于 WSS 配置，TCP `21118` 和 TCP `21119` 通常不需要对外暴露，因为它们通常由 Nginx 等反向代理在内部访问。如果您不使用 WebSocket，也不需要暴露这些端口。请参考这个[示例 Nginx 配置](/docs/en/self-host/rustdesk-server-pro/faq/#8-add-websocket-secure-wss-support-for-the-id-server-and-relay-server-to-enable-secure-communication-for-all-platforms)。
 
 对于没有 SSL 代理的专业版用户，您需要打开 TCP 端口 `21114` 以使 API 工作。如果服务器已配置 HTTPS (`443`)，TCP `21114` 不需要暴露到 Internet。
+
+{{% notice warning %}}
+设置好反向代理后，请关闭 TCP 端口 `21114`、`21118` 和 `21119`，不要对互联网开放。只有反向代理需要访问它们。请按照[这些步骤](/docs/zh-cn/self-host/rustdesk-server-pro/faq/#close-ports)操作，因为需要先修改客户端设置。
+{{% /notice %}}
 
 RustDesk 还支持仅暴露 TCP `443` 并关闭所有其他端口的部署模式。使用此配置时，通信只能通过 WSS 中继进行，无法使用直接点对点连接。
 

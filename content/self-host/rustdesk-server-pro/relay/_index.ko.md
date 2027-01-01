@@ -15,7 +15,7 @@ keywords: ["rustdesk relay server", "rustdesk hbbr", "rustdesk geolocation relay
 
 1. 대상 지역에 추가 `hbbr` 릴레이 서버를 배포합니다.
 2. `hbbr`의 `KEY` 환경 변수를 `id_ed25519.pub`의 공개 키로 설정하거나 `id_ed25519` 및 `id_ed25519.pub`를 릴레이 서버로 복사합니다.
-3. TCP 포트 `21117`와 `21119`를 열어줍니다.
+3. TCP 포트 `21117`을 엽니다. `21119`는 리버스 프록시 없이 연결하는 WebSocket 클라이언트가 있을 때만 엽니다.
 4. RustDesk Pro 웹 콘솔에 새로운 릴레이 호스트명 또는 IP 주소를 추가합니다.
 5. `hbbs`에 MaxMind GeoLite2 City 데이터베이스를 설치합니다.
 6. 지오 설정을 다시 로드하고, 새 릴레이가 로그에 나타나는지 확인합니다.
@@ -122,10 +122,10 @@ INFO [src/relay_server.rs:81] Listening on tcp :21117
 
 운영체제에 따라 방화벽을 사용해 IP를 차단하거나 허용하고 싶을 수 있습니다.
 
-우리의 경우 Ubuntu를 실행하며 21117과 21119 포트로의 모든 TCP 연결을 허용하고자 합니다.
+우리의 경우 Ubuntu를 실행하며 21117 포트로의 모든 TCP 연결을 허용하고자 합니다. 21119 포트는 리버스 프록시 없이 연결하는 WebSocket 클라이언트에만 필요합니다.
 
 ```
-# sudo ufw allow proto tcp from any to any port 21117,21119
+# sudo ufw allow proto tcp from any to any port 21117
 ```
 
 **방화벽 활성화**
@@ -143,8 +143,8 @@ Status: active
 
 To                         Action      From
 --                         ------      ----
-21117,21119/tcp            ALLOW       Anywhere
-21117,21119/tcp (v6)       ALLOW       Anywhere (v6)
+21117/tcp                  ALLOW       Anywhere
+21117/tcp (v6)             ALLOW       Anywhere (v6)
 ```
 
 ## 웹 콘솔에서 지리적 위치를 구성하는 방법

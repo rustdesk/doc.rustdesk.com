@@ -28,7 +28,7 @@ Cerințele hardware sunt foarte mici; o configurație minimă a unui server clou
 ## Firewall
 Dacă ai UFW instalat, folosește următoarele comenzi pentru a configura firewall-ul:
 ```
-ufw allow 21114:21119/tcp
+ufw allow 21115:21117/tcp
 ufw allow 21116/udp
 sudo ufw enable
 ```

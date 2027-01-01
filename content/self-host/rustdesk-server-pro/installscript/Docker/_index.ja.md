@@ -86,6 +86,12 @@ sudo docker run --name hbbs -p 21114:21114 -p 21115:21115 -p 21116:21116 -p 2111
 sudo docker run --name hbbr -p 21117:21117 -p 21119:21119 -v ./data:/root -td --restart unless-stopped docker.io/rustdesk/rustdesk-server-pro hbbr
 ```
 
+{{% notice warning %}}
+リバースプロキシを設定した後は、TCPポート `21114`、`21118`、`21119` をインターネットに対して閉じてください。これらのポートを必要とするのはリバースプロキシだけです。先にクライアントの設定を変更する必要があるため、[こちらの手順](/docs/ja/self-host/rustdesk-server-pro/faq/#close-ports)に従ってください。
+
+`ufw` と `firewalld` は、Dockerが `-p` で公開したポートをブロックしません。リバースプロキシが同じマシンで（コンテナではなく）動作している場合は、`-p 127.0.0.1:21114:21114` のように、localhostにのみ公開してください。
+{{% /notice %}}
+
 {{% notice note %}}
 [Webコンソール用のHTTPSを手動で設定する方法](https://rustdesk.com/docs/en/self-host/rustdesk-server-pro/faq/#set-up-https-for-web-console-manually)。
 {{% /notice %}}

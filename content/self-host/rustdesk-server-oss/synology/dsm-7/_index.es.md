@@ -97,7 +97,7 @@ Vaya a la página web de administración de su router, encuentre cualquier cosa 
 Si aún no puede encontrar la configuración, busque en Google `{Marca del router} + reenvío de puertos` o `{Modelo del router} + reenvío de puertos`. Si este dispositivo es de su ISP, pregúnteles.
 
 Abra estos puertos requeridos:
-  * `21114` TCP para consola web, solo disponible en versión Pro
+  * `21114` TCP para consola web, solo disponible en versión Pro, solo sin proxy inverso
   * `21115` TCP para prueba de tipo NAT
   * `21116` TCP TCP hole punching
   * `21116` UDP heartbeat/servidor ID

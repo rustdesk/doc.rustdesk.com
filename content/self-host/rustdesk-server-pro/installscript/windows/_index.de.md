@@ -61,7 +61,11 @@ Bitte stellen Sie sicher, dass die `Dynamische Inhaltskomprimierung` installiert
 4. Einrichten der lokalen Adresse (die Adresse 21114) \
 Eingehende Regel - die interne Adresse 21114 von RustDesk \
 Ausgehende Regeln - `Von` ist die interne RustDesk-Adresse 21114 und `An` ist die externe Adresse. \
-Hinweis: Regeln ohne http/https vor den Adressen werden automatisch verarbeitet. Stellen Sie außerdem sicher, dass alle Adressen sowohl intern als auch extern zugänglich sind.
+Hinweis: Regeln ohne http/https vor den Adressen werden automatisch verarbeitet. Stellen Sie außerdem sicher, dass IIS die interne Adresse und die Clients die externe Adresse erreichen können.
+
+{{% notice warning %}}
+Wenn Sie einen Reverse-Proxy eingerichtet haben, schließen Sie bitte die TCP-Ports `21114`, `21118` und `21119` zum Internet hin. Nur der Reverse-Proxy benötigt sie. Folgen Sie [diesen Schritten](/docs/de/self-host/rustdesk-server-pro/faq/#close-ports), denn zuerst müssen die Clients umgestellt werden.
+{{% /notice %}}
 
 ## Komprimierung
 

@@ -45,6 +45,10 @@ Ce face scriptul:
 - Creează servicii systemd pentru `hbbs` și `hbbr` (numele serviciilor: `rustdesk-hbbs.service` și `rustdesk-hbbr.service`)
 - Dacă alegi opțiunea Domain, instalează Nginx și Certbot pentru a expune API-ul pe portul `443` (HTTPS) și a obține automat certificat SSL pe portul `80`. Când HTTPS este gata, accesează `https://domeniul-tau` (fără :21114).
 
+{{% notice warning %}}
+După ce configurezi un reverse proxy, închide porturile TCP `21114`, `21118` și `21119` către Internet. Doar reverse proxy-ul are nevoie de ele. Urmează [acești pași](/docs/ro/self-host/rustdesk-server-pro/faq/#close-ports), deoarece mai întâi trebuie modificați clienții.
+{{% /notice %}}
+
 {{% notice note %}}
 Cum să [configurezi HTTPS pentru consola web manual](https://rustdesk.com/docs/en/self-host/rustdesk-server-pro/faq/#set-up-https-for-web-console-manually).
 {{% /notice %}}
@@ -81,7 +85,7 @@ Pentru a converti o instalare Open Source la Pro, rulează comanda de mai jos î
 `wget -qO- https://raw.githubusercontent.com/rustdesk/rustdesk-server-pro/main/convertfromos.sh | bash`
 
 {{% notice note %}}
-Adaugă regula firewall pentru portul TCP `21114` — acesta este portul suplimentar folosit de consola web și pentru autentificarea utilizatorilor în clientul RustDesk.
+Adaugă regula firewall pentru portul TCP `21114` — acesta este portul suplimentar folosit de consola web și pentru autentificarea utilizatorilor în clientul RustDesk. Nu îl deschide către Internet dacă folosești HTTPS printr-un reverse proxy.
 {{% /notice %}}
 
 {{% notice note %}}

@@ -34,7 +34,7 @@ weight: 600
 
 ## RustDesk 서버 오픈소스에서 RustDesk 서버 프로로 어떻게 변환할 수 있나요?
 1. [https://rustdesk.com/pricing.html](https://rustdesk.com/pricing.html)로부터 라이선스를 받고, 자세한 내용은 [license](/docs/ko/self-host/rustdesk-server-pro/license/) 페이지를 확인하세요.
-2. TCP 포트 21114를 열어주세요.
+2. HTTPS를 사용하는 경우(권장) TCP 포트 `80`과 `443`을, 그렇지 않으면 TCP 포트 `21114`를 열어주세요. HTTPS를 사용하는 경우 클라이언트에 [10단계](#close-ports)의 설정도 필요합니다.
 3. 귀하의 RustDesk 서버에 로그인하세요.
 4. 이미 DNS를 사용하지 않았고 SSL을 사용하고 싶다면 DNS 이름을 생성하세요. 예: `rustdesk.yourdomain.com`.
 5. [This page](/docs/ko/self-host/rustdesk-server-pro/installscript/#오픈소스에서-변환하기).
@@ -392,7 +392,7 @@ location / {
 ### 8. id 서버와 릴레이 서버에 WebSocket Secure (WSS) 지원을 추가하여 모든 플랫폼에서 안전한 통신을 가능하게 하십시오.
 
 `/etc/nginx/.../rustdesk.conf` 파일의 첫 번째 `server` 섹션에 다음 구성 항목을 추가한 후 `Nginx` 서비스를 다시 시작하십시오. 
-웹 클라이언트는 `https://YOUR_DOMAIN/web`를 통해 접속할 수 있습니다. 사용자 지정 클라이언트는 고급 옵션에서 `allow-websocket=Y`를 설정하여 웹소켓을 사용할 수 있습니다. 웹소켓이 활성화된 사용자 지정 클라이언트를 사용하는 경우 TCP/UDP를 사용하지 않으며 릴레이를 통해서만 연결할 수 있습니다(직접 IP 연결 제외). 이 웹소켓 활성화 클라이언트만 사용하는 경우 서버는 21114~21119 포트를 닫고 443 포트만 열어둘 수 있습니다.
+웹 클라이언트는 `https://YOUR_DOMAIN/web`를 통해 접속할 수 있습니다. 사용자 지정 클라이언트는 고급 옵션에서 `allow-websocket=Y`를 설정하여 웹소켓을 사용할 수 있습니다. 웹소켓이 활성화된 사용자 지정 클라이언트를 사용하는 경우 TCP/UDP를 사용하지 않으며 릴레이를 통해서만 연결할 수 있습니다(직접 IP 연결 제외). 정상적으로 작동하면 포트 `21114`, `21118`, `21119`를 닫으십시오. [10단계](#close-ports)를 참조하십시오. 웹소켓이 활성화된 클라이언트만 사용하는 경우 TCP `21115`-`21117`과 UDP `21116`도 닫고 `443` 포트와 Certbot용 `80` 포트만 열어둘 수 있습니다.
 
 ```
     location /ws/id {
@@ -499,6 +499,41 @@ server {
         }
 ```
 
+### 10. 리버스 프록시 뒤의 포트 닫기
+<a name="close-ports"></a>
+
+`https://YOUR_DOMAIN`이 작동하면 먼저 모든 클라이언트에서 `API 서버`를 `https://YOUR_DOMAIN`으로 설정하십시오. 이 설정이 없는 클라이언트는 `http://<서버>:21114`를 사용합니다. 포트를 닫으면 이러한 클라이언트는 더 이상 로그인하거나 장치 정보와 로그를 보낼 수 없습니다.
+
+WebSocket을 사용하는 경우 8단계도 완료하고 ID 서버와 릴레이 서버를 도메인 이름으로 설정하십시오. IP 주소를 사용하면 WebSocket 클라이언트가 `21118`과 `21119`에 직접 연결합니다.
+
+그런 다음 서버의 방화벽과 클라우드 벤더의 방화벽 모두에서 TCP 포트 `21114`, `21118`, `21119`를 인터넷에 대해 닫으십시오. TCP `21115`-`21117`, `80`, `443`과 UDP `21116`은 열어 두십시오.
+
+`ufw`:
+
+```sh
+sudo ufw allow 21115:21117/tcp
+sudo ufw delete allow 21114/tcp
+sudo ufw delete allow 21118/tcp
+sudo ufw delete allow 21119/tcp
+sudo ufw delete allow 21115:21119/tcp
+sudo ufw delete allow 21114:21119/tcp
+```
+
+`Could not delete non-existent rule`은 해당 규칙이 없었다는 의미일 뿐입니다. `sudo ufw status`에서 이 세 포트가 더 이상 `Anywhere`에서 허용되지 않아야 합니다.
+
+`firewalld`:
+
+```sh
+sudo firewall-cmd --permanent --remove-port=21114/tcp
+sudo firewall-cmd --permanent --remove-port=21118/tcp
+sudo firewall-cmd --permanent --remove-port=21119/tcp
+sudo firewall-cmd --reload
+```
+
+- 리버스 프록시가 다른 컴퓨터에서 실행되는 경우 먼저 해당 IP 주소에서 이 세 포트를 허용하십시오.
+- `ufw`와 `firewalld`는 Docker가 `-p`로 공개한 포트를 차단하지 않습니다. 리버스 프록시가 컨테이너가 아니라 같은 컴퓨터에서 직접 실행되는 경우 `-p 127.0.0.1:21114:21114`와 같이 localhost에만 공개하십시오.
+- Windows에서는 Windows Defender 방화벽에서 이 세 포트의 인바운드 규칙을 삭제하거나 비활성화하십시오.
+
 ## SELinux
 
 설치하기 시 `Waiting for RustDesk Relay service to become active...`가 나타나는 경우, 이는 SELinux로 인해 발생할 수 있습니다. 다음 명령어를 시도해 볼 수 있습니다:
@@ -513,7 +548,7 @@ sudo restorecon -v '/usr/bin/hbbr'
 ## 방화벽
 
 ### 클라우드의 방화벽
-AWS/Azure/Google/DigitalOcean 클라우드에서 실행하는 경우, 클라우드 벤더의 대시보드에서 UDP(21116) 및 TCP(21114-21119) 인바운드 포트를 열어주세요.
+AWS/Azure/Google/DigitalOcean 클라우드에서 실행하는 경우, 클라우드 벤더의 대시보드에서 인바운드 포트 UDP `21116`과 TCP `21115`-`21117`을 열고, 도메인을 사용하는 경우 TCP `80`과 `443`도 열어주세요. TCP `21114`와 WebSocket용 `21118`-`21119`는 리버스 프록시를 사용하지 않는 경우에만 열어 주세요.
 
 - [AWS] https://docs.aws.amazon.com/network-firewall/latest/developerguide/getting-started.html
 - [Azure] https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview
@@ -527,8 +562,6 @@ RustDesk는 `ufw`로 방화벽을 설정합니다. CentOS 9와 같은 일부 배
 sudo firewall-cmd --permanent --add-port=21115/tcp
 sudo firewall-cmd --permanent --add-port=21116/tcp
 sudo firewall-cmd --permanent --add-port=21117/tcp
-sudo firewall-cmd --permanent --add-port=21118/tcp
-sudo firewall-cmd --permanent --add-port=21119/tcp
 sudo firewall-cmd --permanent --add-port=21116/udp
 ```
 
@@ -536,6 +569,13 @@ IP를 사용하는 경우:
 
 ```sh
 sudo firewall-cmd --permanent --add-port=21114/tcp
+```
+
+리버스 프록시 없이 WebSocket을 사용하는 경우에만:
+
+```sh
+sudo firewall-cmd --permanent --add-port=21118/tcp
+sudo firewall-cmd --permanent --add-port=21119/tcp
 ```
 
 DNS/도메인을 사용하는 경우:

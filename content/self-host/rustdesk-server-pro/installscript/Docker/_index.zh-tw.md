@@ -86,6 +86,12 @@ sudo docker run --name hbbs -p 21114:21114 -p 21115:21115 -p 21116:21116 -p 2111
 sudo docker run --name hbbr -p 21117:21117 -p 21119:21119 -v ./data:/root -td --restart unless-stopped docker.io/rustdesk/rustdesk-server-pro hbbr
 ```
 
+{{% notice warning %}}
+設定好反向代理後，請關閉 TCP 連接埠 `21114`、`21118` 和 `21119`，不要對網際網路開放。只有反向代理需要存取它們。請按照[這些步驟](/docs/zh-tw/self-host/rustdesk-server-pro/faq/#close-ports)操作，因為需要先修改客戶端設定。
+
+`ufw` 和 `firewalld` 無法阻擋 Docker 用 `-p` 發布的連接埠。如果反向代理直接執行在同一台機器上（不在容器中），請只綁定到 localhost，例如 `-p 127.0.0.1:21114:21114`。
+{{% /notice %}}
+
 {{% notice note %}}
 如何[手動為 Web 控制台設置 HTTPS](https://rustdesk.com/docs/en/self-host/rustdesk-server-pro/faq/#set-up-https-for-web-console-manually)。
 {{% /notice %}}

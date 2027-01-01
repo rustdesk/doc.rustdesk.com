@@ -119,10 +119,10 @@ INFO [src/relay_server.rs:81] Listening on tcp :21117
 
 根據您的作業系統，您可能希望使用防火牆阻止/允許IP。
 
-在我們的例子中，運行Ubuntu時，我們希望允許任何TCP連接到端口21117和21119。
+在我們的例子中，運行Ubuntu時，我們希望允許任何TCP連接到端口21117。只有不經過反向代理的 WebSocket 客戶端才需要端口21119。
 
 ```
-# sudo ufw allow proto tcp from any to any port 21117,21119
+# sudo ufw allow proto tcp from any to any port 21117
 ```
 
 **啟用防火牆**
@@ -138,8 +138,8 @@ Status: active
 
 To                         Action      From
 --                         ------      ----
-21117,21119/tcp            ALLOW       Anywhere
-21117,21119/tcp (v6)       ALLOW       Anywhere (v6)
+21117/tcp                  ALLOW       Anywhere
+21117/tcp (v6)             ALLOW       Anywhere (v6)
 ```
 
 ## 使用Web控制台為地理位置配置RustDesk Pro

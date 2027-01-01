@@ -30,7 +30,7 @@ Kebutuhan perangkat keras (*hardware*) server RustDesk sangat ringan:
 ## Konfigurasi Firewall
 Jika Anda menggunakan UFW pada Linux Ubuntu/Debian, jalankan perintah berikut untuk membuka port yang dibutuhkan:
 ```sh
-sudo ufw allow 21114:21119/tcp
+sudo ufw allow 21115:21117/tcp
 sudo ufw allow 21116/udp
 sudo ufw enable
 ```

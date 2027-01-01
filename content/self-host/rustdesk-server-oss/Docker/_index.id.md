@@ -36,15 +36,12 @@ Pastikan Docker atau Podman telah terpasang di sistem operasi Anda. Jika belum, 
 
 Buka port-port berikut pada firewall server Anda:
 - `hbbs`:
-  - `21114` (TCP): Digunakan untuk web console (khusus versi Pro).
   - `21115` (TCP): Digunakan untuk pengujian tipe NAT (*NAT type test*).
   - `21116` (TCP & UDP): **Wajib dibuka untuk TCP dan UDP sekaligus.** `21116/UDP` dipakai untuk registrasi ID dan deteksi status *heartbeat*. `21116/TCP` dipakai untuk *TCP hole punching* dan sesi koneksi.
-  - `21118` (TCP): Digunakan untuk koneksi client berbasis web (WebSocket).
 - `hbbr`:
   - `21117` (TCP): Digunakan untuk lalu lintas data *Relay*.
-  - `21119` (TCP): Digunakan untuk lalu lintas relay client berbasis web (WebSocket).
 
-*Jika Anda tidak memerlukan akses client versi web (web browser), port `21118` dan `21119` tidak perlu dibuka.*
+*Port `21118` dan `21119` (TCP) hanya untuk client WebSocket, misalnya client web. Jangan buka port ini ke internet, lihat peringatan di bawah.*
 
 {{% notice warning %}}
 Saat fitur WebSocket aktif (port `21118`/`21119` terbuka untuk [client web](https://rustdesk.com/web/)), `hbbs`/`hbbr` mempercayai header HTTP `X-Real-IP` / `X-Forwarded-For` untuk mengetahui alamat IP asli pengguna di balik reverse proxy ([WSS](/docs/id/self-host/rustdesk-server-pro/faq/#8-add-websocket-secure-wss-support-for-the-id-server-and-relay-server-to-enable-secure-communication-for-all-platforms)). Header ini tidak divalidasi oleh aplikasi, sehingga siapa pun yang bisa menghubungi port `21118`/`21119` secara langsung dapat memalsukan alamat IP.
@@ -63,7 +60,7 @@ sudo docker run --name hbbr -v ./data:/root -td --net=host --restart unless-stop
 
 {{% notice note %}}
 Parameter `--net=host` hanya berfungsi pada **Linux**, yang membuat container dapat mendeteksi IP asli client yang masuk secara langsung (bukan IP gateway Docker 172.17.0.1).
-Jika `--net=host` digunakan, opsi `-p` untuk port forwarding tidak diperlukan. Jika Anda menjalankan Docker di Windows atau macOS, jangan gunakan `sudo` dan hilangkan opsi `--net=host` (gunakan pemetaan port manual `-p 21115-21119:21115-21119 -p 21116:21116/udp`).
+Jika `--net=host` digunakan, opsi `-p` untuk port forwarding tidak diperlukan. Jika Anda menjalankan Docker di Windows atau macOS, jangan gunakan `sudo` dan hilangkan opsi `--net=host` (gunakan pemetaan port manual `-p 21115:21115 -p 21116:21116 -p 21116:21116/udp` untuk `hbbs` dan `-p 21117:21117` untuk `hbbr`).
 {{% /notice %}}
 
 {{% notice note %}}

@@ -99,7 +99,7 @@ Go to your router's admin webpage, find anything related to `Port forwarding`, i
 If you still can't find the setting, Google search `{Router brand} + port forwarding` or `{Router model} + port forwarding`. If this device is from your ISP, ask them.
 
 Open these required ports:
-  * `21114` TCP for web console, only available in Pro version
+  * `21114` TCP for web console, only available in Pro version, not needed with a reverse proxy
   * `21115` TCP for NAT type test
   * `21116` TCP TCP hole punching
   * `21116` UDP heartbeat/ID server

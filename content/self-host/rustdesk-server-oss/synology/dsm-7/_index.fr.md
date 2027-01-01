@@ -97,7 +97,7 @@ Allez sur la page web d'administration de votre routeur, trouvez tout ce qui con
 Si vous ne trouvez toujours pas le paramètre, recherchez sur Google `{Marque du routeur} + redirection de port` ou `{Modèle du routeur} + redirection de port`. Si cet appareil vient de votre FAI, demandez-leur.
 
 Ouvrez ces ports requis :
-  * `21114` TCP pour console web, disponible seulement dans la version Pro
+  * `21114` TCP pour console web, disponible seulement dans la version Pro, uniquement sans proxy inverse
   * `21115` TCP pour test de type NAT
   * `21116` TCP TCP hole punching
   * `21116` UDP heartbeat/serveur ID

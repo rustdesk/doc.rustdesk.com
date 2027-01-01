@@ -98,7 +98,7 @@ Accesează pagina de administrare a routerului, caută setările legate de `Port
 Dacă nu găsești setarea, caută pe Google `{Nume Router} + port forwarding` sau `{Model Router} + port forwarding`. Dacă routerul a fost furnizat de ISP, întreabă-i pe ei.
 
 Deschide următoarele porturi necesare:
-	* `21114` TCP pentru consola web (doar în versiunea Pro)
+	* `21114` TCP pentru consola web (doar în versiunea Pro), doar fără reverse proxy
 	* `21115` TCP pentru testul tipului NAT
 	* `21116` TCP pentru TCP hole punching
 	* `21116` UDP pentru heartbeat/ID server

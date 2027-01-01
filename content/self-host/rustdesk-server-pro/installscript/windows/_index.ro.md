@@ -62,7 +62,11 @@ Asigură-te că `Dynamic Content Compression` este instalat (este o caracteristi
 4. Configurează adresa locală (portul intern 21114):
 	- Inbound Rule – adresa internă RustDesk (21114)
 	- Outbound Rules – `From` este adresa internă 21114 și `To` este adresa externă.
-	Notă: Nu adăuga `http://` sau `https://` înaintea adreselor — sunt gestionate automat. Asigură-te că adresele sunt accesibile atât intern, cât și extern.
+	Notă: Nu adăuga `http://` sau `https://` înaintea adreselor — sunt gestionate automat. Asigură-te și că IIS poate accesa adresa internă, iar clienții pot accesa adresa externă.
+
+{{% notice warning %}}
+După ce configurezi un reverse proxy, închide porturile TCP `21114`, `21118` și `21119` către Internet. Doar reverse proxy-ul are nevoie de ele. Urmează [acești pași](/docs/ro/self-host/rustdesk-server-pro/faq/#close-ports), deoarece mai întâi trebuie modificați clienții.
+{{% /notice %}}
 
 ## Compresie
 

@@ -28,7 +28,7 @@ Os requisitos de hardware são muito baixos; a configuração mínima de um serv
 ## Firewall
 Se você tem UFW instalado, use os seguintes comandos para configurar o firewall:
 ```
-ufw allow 21114:21119/tcp
+ufw allow 21115:21117/tcp
 ufw allow 21116/udp
 sudo ufw enable
 ```

@@ -97,7 +97,7 @@ Vai alla pagina web di amministrazione del tuo router, trova qualsiasi cosa rela
 Se ancora non riesci a trovare l'impostazione, cerca su Google `{Marca router} + port forwarding` o `{Modello router} + port forwarding`. Se questo dispositivo è del tuo ISP, chiedi a loro.
 
 Apri queste porte richieste:
-  * `21114` TCP per console web, disponibile solo nella versione Pro
+  * `21114` TCP per console web, disponibile solo nella versione Pro, solo senza reverse proxy
   * `21115` TCP per test tipo NAT
   * `21116` TCP TCP hole punching
   * `21116` UDP heartbeat/server ID

@@ -40,6 +40,10 @@ Portul implicit al consolei web este 21114. Introdu `http://<adresa-serverului>:
 
 Dacă ai nevoie de suport HTTPS, instalează un server web precum `Nginx` sau folosește `IIS` pe Windows.
 
+{{% notice warning %}}
+După ce configurezi un reverse proxy, închide porturile TCP `21114`, `21118` și `21119` către Internet. Doar reverse proxy-ul are nevoie de ele. Urmează [acești pași](/docs/ro/self-host/rustdesk-server-pro/faq/#close-ports), deoarece mai întâi trebuie modificați clienții.
+{{% /notice %}}
+
 După autentificare schimbă parola: din meniul contului (colțul din dreapta sus) selectează `Settings` pentru a intra pe pagina de modificare a parolei, așa cum se arată mai jos. Poți crea și un alt cont de administrator și șterge pe cel implicit. Este recomandat să activezi verificarea prin email la autentificare.
 
 <a name=console-home></a>

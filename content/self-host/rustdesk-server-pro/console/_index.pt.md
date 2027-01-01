@@ -40,6 +40,10 @@ A porta padrão do console web é 21114. Digite `http://<ip do servidor>:21114` 
 
 Se você precisar de suporte HTTPS, instale um servidor web como `Nginx` ou use `IIS` para Windows.
 
+{{% notice warning %}}
+Depois de configurar um proxy reverso, feche as portas TCP `21114`, `21118` e `21119` para a Internet. Somente o proxy reverso precisa delas. Siga [estes passos](/docs/pt/self-host/rustdesk-server-pro/faq/#close-ports), porque os clientes precisam ser alterados primeiro.
+{{% /notice %}}
+
 Após fazer login, certifique-se de alterar a senha, selecione `Configurações` no menu da conta no canto superior direito para acessar a página de modificação de senha, conforme mostrado na figura a seguir. Você também pode criar outra conta de administrador e excluir esta. É recomendável habilitar a verificação de login por email.
 
 <a name=console-home></a>

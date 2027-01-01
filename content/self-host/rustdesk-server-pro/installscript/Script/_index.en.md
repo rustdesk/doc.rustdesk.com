@@ -47,6 +47,10 @@ What it does:
 - Create systemd services for hbbs and hbbr (service names are `rustdesk-hbbs.service` and `rustdesk-hbbr.service`)
 - If you choose Domain, it will install Nginx and Certbot, allowing the API to be available on port `443` (HTTPS) and get an SSL certificate over port `80`, it is automatically renewed. When the https is ready, please access with `https://yourdomain.com` rather than `https://yourdomain.com:21114`.
 
+{{% notice warning %}}
+After you set up a reverse proxy, please close TCP ports `21114`, `21118` and `21119` to the Internet. Only the reverse proxy needs them. Follow [these steps](/docs/en/self-host/rustdesk-server-pro/faq/#close-ports), because the clients must be changed first.
+{{% /notice %}}
+
 {{% notice note %}}
 How to [Set up HTTPS for web console manually](https://rustdesk.com/docs/en/self-host/rustdesk-server-pro/faq/#set-up-https-for-web-console-manually).
 {{% /notice %}}
@@ -83,7 +87,7 @@ Copy and paste the above command into your Linux terminal to convert from RustDe
 `wget -qO- https://raw.githubusercontent.com/rustdesk/rustdesk-server-pro/main/convertfromos.sh | bash`
 
 {{% notice note %}}
-Please add `21114` TCP port to your firewall, this is additional port for web console and user login in RustDesk client.
+Please add `21114` TCP port to your firewall, this is additional port for web console and user login in RustDesk client. Do not open it to the Internet if you use HTTPS through a reverse proxy.
 {{% /notice %}}
 
 {{% notice note %}}

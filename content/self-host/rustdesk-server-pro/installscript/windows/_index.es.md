@@ -62,7 +62,11 @@ Por favor asegúrate de que `Dynamic Content Compression` esté instalado (esta 
 4. Configura la dirección local (la dirección 21114) \
 Regla de Entrada – la dirección interna RustDesk 21114 \
 Reglas de Salida – `From` es la dirección interna RustDesk 21114 y `To` es la dirección externa. \
-Nota: No http / https antes de las direcciones – se manejan automáticamente. También, asegúrate de que todas las direcciones sean accesibles tanto interna como externamente.
+Nota: No http / https antes de las direcciones – se manejan automáticamente. También, asegúrate de que IIS pueda acceder a la dirección interna y los clientes a la dirección externa.
+
+{{% notice warning %}}
+Después de configurar un proxy inverso, cierra los puertos TCP `21114`, `21118` y `21119` a Internet. Solo el proxy inverso los necesita. Sigue [estos pasos](/docs/es/self-host/rustdesk-server-pro/faq/#close-ports), porque primero hay que cambiar los clientes.
+{{% /notice %}}
 
 ## Compresión
 

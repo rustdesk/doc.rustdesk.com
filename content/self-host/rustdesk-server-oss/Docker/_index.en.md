@@ -36,15 +36,12 @@ You need to have Docker/Podman installed to run a rustdesk-server as a Docker co
 
 Be sure to open these ports in the firewall:
 - `hbbs`:
-  - `21114` (TCP): used for web console, only available in `Pro` version.
   - `21115` (TCP): used for the NAT type test.
   - `21116` (TCP/UDP): **Please note that `21116` should be enabled both for TCP and UDP.** `21116/UDP` is used for the ID registration and heartbeat service. `21116/TCP` is used for TCP hole punching and connection service.
-  - `21118` (TCP): used to support web clients.
 - `hbbr`:
   - `21117` (TCP): used for the Relay services.
-  - `21119` (TCP): used to support web clients.
 
-*If you do not need web client support, the corresponding ports `21118`, `21119` can be disabled.*
+*Ports `21118` and `21119` (TCP) are only for WebSocket clients, e.g. the web client. Do not open them to the Internet. See the warning below.*
 
 {{% notice warning %}}
 When WebSocket is enabled (ports `21118`/`21119` are open for the [web client](https://rustdesk.com/web/)), `hbbs`/`hbbr` trust the `X-Real-IP` / `X-Forwarded-For` headers of incoming WebSocket connections to determine the real client IP, so that the client IP is preserved when the WebSocket traffic goes through a reverse proxy ([WSS](/docs/en/self-host/rustdesk-server-pro/faq/#8-add-websocket-secure-wss-support-for-the-id-server-and-relay-server-to-enable-secure-communication-for-all-platforms)). These headers are not validated, so anyone who can reach `21118`/`21119` directly can spoof an arbitrary IP address with forged headers, bypassing IP-based rate limiting and blocking, and falsifying the IP addresses recorded in logs.

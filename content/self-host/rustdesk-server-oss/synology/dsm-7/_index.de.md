@@ -97,7 +97,7 @@ Gehen Sie auf die Verwaltungswebseite Ihres Routers und suchen Sie nach etwas, d
 Wenn Sie die Einstellung immer noch nicht finden können, suchen Sie in Google nach `{Router brand} + port forwarding` oder `{Router model} + port forwarding`. Wenn das Gerät von Ihrem ISP stammt, fragen Sie ihn.
 
 Öffnen Sie die erforderlichen Ports:
-  * `21114` TCP für Webkonsole, nur in der Pro-Version verfügbar
+  * `21114` TCP für Webkonsole, nur in der Pro-Version verfügbar, nur ohne Reverse-Proxy
   * `21115` TCP für NAT type test
   * `21116` TCP TCP hole punching
   * `21116` UDP Heartbeat/ID-Server

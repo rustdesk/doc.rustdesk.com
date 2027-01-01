@@ -21,7 +21,7 @@ faq:
   - question: "RustDesk affiche l'image sur un PC mais pas sur un autre. Pourquoi ?"
     answer: "Une différence entre deux PC désigne un problème local sur la machine défaillante : un écran en veille ou absent, une autorisation d'enregistrement d'écran manquante sous macOS, un pilote GPU obsolète, un conflit d'accélération matérielle ou un codec que le matériel ne sait pas gérer. Appliquez les solutions par cause sur la machine qui échoue, pas sur celle qui fonctionne."
   - question: "Mon serveur auto-hébergé peut-il être à l'origine de l'attente d'image ?"
-    answer: "En général, non. Au moment où RustDesk affiche « Connecté ; en attente de l'image… », le serveur ID a déjà fait son travail. Un port de relais bloqué ou un relais surchargé peut toutefois bloquer le flux vidéo. Sur un serveur auto-hébergé, autorisez TCP 21115-21117 et UDP 21116, et n'autorisez TCP 21118-21119 que si vous utilisez des clients WebSocket."
+    answer: "En général, non. Au moment où RustDesk affiche « Connecté ; en attente de l'image… », le serveur ID a déjà fait son travail. Un port de relais bloqué ou un relais surchargé peut toutefois bloquer le flux vidéo. Sur un serveur auto-hébergé, autorisez TCP 21115-21117 et UDP 21116, et n'autorisez TCP 21118-21119 que si vous utilisez des clients WebSocket sans proxy inverse."
 
 metadata:
   description: "RustDesk affiche « Connecté ; en attente de l'image » ? Corrigez l'écran noir : machines sans écran, veille, codecs, pilotes GPU, Wayland et ports du pare-feu."
@@ -56,7 +56,7 @@ Si un moniteur _est_ bien branché, le suspect suivant est sa mise en veille.
 | Conflit d'accélération matérielle | Noir sur certains GPU                        | Désactivez le codec matériel dans la barre d'outils de session ou les Paramètres, ou changez de codec                                                                |
 | Pilote GPU obsolète               | Noir après une mise à jour du pilote/de l'OS | Mettez à jour le pilote GPU (NVIDIA en particulier)                                                                                                                  |
 | Session Wayland (Linux)           | Pas d'invite de consentement, écran vide     | Acceptez l'invite PipeWire/portail et vérifiez que le portail de bureau est installé ; une session X11 fonctionne aussi là où une distribution en propose encore une |
-| Blocage réseau / relais           | Reste bloqué sur « en attente de l'image »   | Autorisez TCP 21115-21117 et UDP 21116 ; ajoutez TCP 21118-21119 pour les clients WebSocket                                                                          |
+| Blocage réseau / relais           | Reste bloqué sur « en attente de l'image »   | Autorisez TCP 21115-21117 et UDP 21116 ; ajoutez TCP 21118-21119 pour les clients WebSocket sans proxy inverse                                                       |
 
 ### Veille de l'écran, verrouillage et économiseurs d'écran
 
@@ -87,7 +87,7 @@ Sous Linux, les versions standard de RustDesk capturent les bureaux Wayland, y c
 
 ### Réseau et relais
 
-Comme le message contient le mot « connecté », la session est généralement déjà établie — mais la _vidéo_ peut quand même stagner si le relais est surchargé ou si un port de relais est bloqué. Pour le chemin serveur standard, assurez-vous que **TCP 21115-21117 et UDP 21116** sont joignables de bout en bout. N'ouvrez **TCP 21118-21119 que si vous utilisez des clients WebSocket**. Le serveur de démonstration public est partagé et son débit n'est pas garanti ; si vous dépendez de RustDesk au quotidien, auto-héberger votre relais vous donne la maîtrise de la capacité et de la supervision. Si la session elle-même se coupe ou ne s'établit jamais, c'est un autre problème — consultez la [FAQ de RustDesk Server Pro](https://rustdesk.com/docs/fr/self-host/rustdesk-server-pro/faq/).
+Comme le message contient le mot « connecté », la session est généralement déjà établie — mais la _vidéo_ peut quand même stagner si le relais est surchargé ou si un port de relais est bloqué. Pour le chemin serveur standard, assurez-vous que **TCP 21115-21117 et UDP 21116** sont joignables de bout en bout. N'ouvrez **TCP 21118-21119 que si vous utilisez des clients WebSocket sans proxy inverse**. Le serveur de démonstration public est partagé et son débit n'est pas garanti ; si vous dépendez de RustDesk au quotidien, auto-héberger votre relais vous donne la maîtrise de la capacité et de la supervision. Si la session elle-même se coupe ou ne s'établit jamais, c'est un autre problème — consultez la [FAQ de RustDesk Server Pro](https://rustdesk.com/docs/fr/self-host/rustdesk-server-pro/faq/).
 
 ## Gardez tout à jour
 

@@ -34,7 +34,7 @@ weight: 600
 
 ## 如何從 RustDesk Server 開源版轉換為 RustDesk Server Pro？
 1. 從 [https://rustdesk.com/pricing.html](https://rustdesk.com/pricing.html) 獲取您的許可證，請查看[許可證](https://rustdesk.com/docs/en/self-host/rustdesk-server-pro/license/)頁面了解更多詳情。
-2. 開放 TCP 端口 21114。
+2. 如果使用 HTTPS（建議），請開放 TCP 連接埠 `80` 和 `443`，否則開放 TCP 連接埠 `21114`。使用 HTTPS 時，客戶端還需要[第 10 步](#close-ports)中的設定。
 3. 登錄到您的 RustDesk Server。
 4. 如果您還沒有使用 DNS 並想使用 SSL，請創建 DNS 名稱，例如 `rustdesk.yourdomain.com`。
 5. [此頁面](https://rustdesk.com/docs/en/self-host/rustdesk-server-pro/installscript/#convert-from-open-source)。
@@ -380,7 +380,7 @@ location / {
 ### 8. 為 ID 服務器和中繼服務器添加 WebSocket Secure (WSS) 支持，以啟用所有平台的安全通信。
 
 將以下配置添加到 `/etc/nginx/.../rustdesk.conf` 文件的第一個 `server` 部分，然後重啟 `Nginx` 服務。
-Web 客戶端可以通過 `https://YOUR_DOMAIN/web` 訪問。自定義客戶端可以通過在高級選項中設置 `allow-websocket=Y` 來使用 WebSocket。如果使用啟用 WebSocket 的自定義客戶端，它將不會使用 TCP/UDP，只能通過中繼連接（直接 IP 連接除外）。如果只使用這種啟用 WebSocket 的客戶端，服務器可以關閉端口 21114 到 21119，只保持端口 443 開放。
+Web 客戶端可以通過 `https://YOUR_DOMAIN/web` 訪問。自定義客戶端可以通過在高級選項中設置 `allow-websocket=Y` 來使用 WebSocket。如果使用啟用 WebSocket 的自定義客戶端，它將不會使用 TCP/UDP，只能通過中繼連接（直接 IP 連接除外）。確認可以正常使用後，請關閉連接埠 `21114`、`21118` 和 `21119`，請參閱[第 10 步](#close-ports)。如果只使用啟用 WebSocket 的客戶端，還可以關閉 TCP `21115`-`21117` 和 UDP `21116`，只保持連接埠 `443` 開放，以及 Certbot 需要的 `80`。
 
 ```
     location /ws/id {
@@ -487,6 +487,41 @@ server {
         }
 ```
 
+### 10. 關閉反向代理後面的連接埠
+<a name="close-ports"></a>
+
+`https://YOUR_DOMAIN` 可以正常存取後，請先在所有客戶端中將 `API 伺服器` 設定為 `https://YOUR_DOMAIN`。沒有此設定的客戶端會使用 `http://<伺服器>:21114`。連接埠關閉後，它們將無法登入，也無法傳送裝置資訊和日誌。
+
+如果您使用 WebSocket，請同時完成第 8 步，並用網域名稱設定 ID 伺服器和中繼伺服器。如果填寫的是 IP 位址，WebSocket 客戶端會直接連接 `21118` 和 `21119`。
+
+然後在伺服器防火牆和雲供應商防火牆中，都關閉 TCP 連接埠 `21114`、`21118` 和 `21119`，不要對網際網路開放。請保持 TCP `21115`-`21117`、`80`、`443` 和 UDP `21116` 開放。
+
+`ufw`:
+
+```sh
+sudo ufw allow 21115:21117/tcp
+sudo ufw delete allow 21114/tcp
+sudo ufw delete allow 21118/tcp
+sudo ufw delete allow 21119/tcp
+sudo ufw delete allow 21115:21119/tcp
+sudo ufw delete allow 21114:21119/tcp
+```
+
+`Could not delete non-existent rule` 只表示您原本沒有這條規則。`sudo ufw status` 中不應再允許 `Anywhere` 存取這三個連接埠。
+
+`firewalld`:
+
+```sh
+sudo firewall-cmd --permanent --remove-port=21114/tcp
+sudo firewall-cmd --permanent --remove-port=21118/tcp
+sudo firewall-cmd --permanent --remove-port=21119/tcp
+sudo firewall-cmd --reload
+```
+
+- 如果反向代理執行在另一台機器上，請先允許該機器的 IP 位址存取這三個連接埠。
+- `ufw` 和 `firewalld` 無法阻擋 Docker 用 `-p` 發布的連接埠。如果反向代理直接執行在同一台機器上（不在容器中），請只綁定到 localhost，例如 `-p 127.0.0.1:21114:21114`。
+- 在 Windows 上，請在 Windows Defender 防火牆中刪除或停用這三個連接埠的輸入規則。
+
 ## SELinux
 
 如果安裝時出現 `Waiting for RustDesk Relay service to become active...`，可能是 SELinux 引起的。您可以嘗試以下命令：
@@ -501,7 +536,7 @@ sudo restorecon -v '/usr/bin/hbbr'
 ## 防火牆
 
 ### 雲防火牆
-如果您在 AWS/Azure/Google/DigitalOcean 雲上運行，請在雲供應商的儀表板上開放 UDP（21116）和 TCP（21114-21119）入站端口。
+如果您在 AWS/Azure/Google/DigitalOcean 雲上運行，請在雲供應商的儀表板上開放入站連接埠 UDP `21116` 和 TCP `21115`-`21117`，使用網域時還需開放 TCP `80` 和 `443`。只有在不使用反向代理時，才開放 TCP `21114`，以及用於 WebSocket 的 `21118`-`21119`。
 
 - [AWS] https://docs.aws.amazon.com/network-firewall/latest/developerguide/getting-started.html
 - [Azure] https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview
@@ -515,8 +550,6 @@ RustDesk 使用 `ufw` 設置防火牆。在某些發行版（如 CentOS 9）上�
 sudo firewall-cmd --permanent --add-port=21115/tcp
 sudo firewall-cmd --permanent --add-port=21116/tcp
 sudo firewall-cmd --permanent --add-port=21117/tcp
-sudo firewall-cmd --permanent --add-port=21118/tcp
-sudo firewall-cmd --permanent --add-port=21119/tcp
 sudo firewall-cmd --permanent --add-port=21116/udp
 ```
 
@@ -524,6 +557,13 @@ sudo firewall-cmd --permanent --add-port=21116/udp
 
 ```sh
 sudo firewall-cmd --permanent --add-port=21114/tcp
+```
+
+僅用於沒有反向代理的 WebSocket：
+
+```sh
+sudo firewall-cmd --permanent --add-port=21118/tcp
+sudo firewall-cmd --permanent --add-port=21119/tcp
 ```
 
 如果您使用 DNS/域名：

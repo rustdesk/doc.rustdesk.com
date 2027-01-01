@@ -34,7 +34,7 @@ Folosește acest FAQ atunci când ai nevoie de răspunsuri rapide despre instala
 
 ## Cum convertesc RustDesk Server Open Source în RustDesk Server Pro?
 1. Obține o licență de la https://rustdesk.com/pricing.html și consultă pagina de [license](https://rustdesk.com/docs/en/self-host/rustdesk-server-pro/license/).
-2. Deschide portul TCP 21114 în firewall.
+2. Deschide în firewall porturile TCP `80` și `443` dacă folosești HTTPS (recomandat), altfel portul TCP `21114`. Cu HTTPS, clienții au nevoie și de setarea din [pasul 10](#close-ports).
 3. Autentifică-te pe serverul RustDesk existent.
 4. Dacă nu ai folosit DNS și dorești SSL, configurează un nume DNS, ex. `rustdesk.domeniultau.com`.
 5. Urmează instrucțiunile de pe această pagină: https://rustdesk.com/docs/en/self-host/rustdesk-server-pro/installscript/#convert-from-open-source.
@@ -315,7 +315,7 @@ Rulează `sudo service nginx restart` dacă modifici manual `rustdesk.conf`.
 
 ### 8. Adaugă suport WebSocket securizat (WSS) pentru id server și relay
 
-Adaugă următoarele în primul bloc `server` din fișierul `rustdesk.conf`, apoi repornește Nginx. Clientul web va fi accesibil la `https://YOUR_DOMAIN/web`. Clienții personalizați pot folosi WebSocket activând `allow-websocket=Y` în opțiuni avansate. Atenție: clienții WebSocket folosiți exclusiv vor folosi relay și nu TCP/UDP direct (cu excepția conexiunilor IP directe). Dacă folosești doar clienți WebSocket, poți închide porturile 21114–21119 și păstra doar 443 deschis.
+Adaugă următoarele în primul bloc `server` din fișierul `rustdesk.conf`, apoi repornește Nginx. Clientul web va fi accesibil la `https://YOUR_DOMAIN/web`. Clienții personalizați pot folosi WebSocket activând `allow-websocket=Y` în opțiuni avansate. Atenție: clienții WebSocket folosiți exclusiv vor folosi relay și nu TCP/UDP direct (cu excepția conexiunilor IP directe). Când funcționează, închide porturile `21114`, `21118` și `21119`, vezi [pasul 10](#close-ports). Dacă folosești doar clienți WebSocket, poți închide și TCP `21115`-`21117` și UDP `21116` și păstra deschis doar portul `443`, plus `80` pentru Certbot.
 
 ```nginx
 	location /ws/id {
@@ -369,6 +369,41 @@ Adaugă următorul cod în secțiunea `location /` din `rustdesk.conf` pentru a 
 		}
 ```
 
+### 10. Închide porturile din spatele reverse proxy-ului
+<a name="close-ports"></a>
+
+După ce `https://YOUR_DOMAIN` funcționează, setează mai întâi `Server API` la `https://YOUR_DOMAIN` în toți clienții. Clienții fără această setare folosesc `http://<server>:21114`. După închiderea portului, nu se vor mai putea autentifica și nu vor mai putea trimite informații despre dispozitiv și jurnale.
+
+Dacă folosești WebSocket, finalizează și pasul 8 și setează serverul ID și serverele relay cu nume de domeniu. Cu o adresă IP, clienții WebSocket se conectează direct la `21118` și `21119`.
+
+Apoi închide porturile TCP `21114`, `21118` și `21119` către Internet, atât în firewall-ul serverului, cât și în cel al furnizorului cloud. Păstrează deschise TCP `21115`-`21117`, `80`, `443` și UDP `21116`.
+
+`ufw`:
+
+```sh
+sudo ufw allow 21115:21117/tcp
+sudo ufw delete allow 21114/tcp
+sudo ufw delete allow 21118/tcp
+sudo ufw delete allow 21119/tcp
+sudo ufw delete allow 21115:21119/tcp
+sudo ufw delete allow 21114:21119/tcp
+```
+
+`Could not delete non-existent rule` înseamnă doar că nu aveai această regulă. `sudo ufw status` nu trebuie să mai permită aceste trei porturi de la `Anywhere`.
+
+`firewalld`:
+
+```sh
+sudo firewall-cmd --permanent --remove-port=21114/tcp
+sudo firewall-cmd --permanent --remove-port=21118/tcp
+sudo firewall-cmd --permanent --remove-port=21119/tcp
+sudo firewall-cmd --reload
+```
+
+- Dacă reverse proxy-ul rulează pe altă mașină, permite mai întâi aceste trei porturi de la adresa ei IP.
+- `ufw` și `firewalld` nu blochează porturile publicate de Docker cu `-p`. Dacă reverse proxy-ul rulează pe aceeași mașină și nu într-un container, publică-le doar pe localhost, de ex. `-p 127.0.0.1:21114:21114`.
+- Pe Windows, șterge sau dezactivează regulile de intrare pentru aceste trei porturi în Windows Defender Firewall.
+
 ## SELinux
 
 If `Waiting for RustDesk Relay service to become active...` appears when install, it may be caused by SELinux. You can try the following commands:
@@ -383,7 +418,7 @@ sudo restorecon -v '/usr/bin/hbbr'
 ## Firewall
 
 ### Firewall în cloud
-Dacă rulezi pe AWS/Azure/Google/DigitalOcean, deschide inbound UDP (21116) și TCP (21114-21119) în consola furnizorului cloud.
+Dacă rulezi pe AWS/Azure/Google/DigitalOcean, deschide în consola furnizorului cloud porturile inbound UDP `21116` și TCP `21115`-`21117`, plus TCP `80` și `443` dacă folosești un domeniu. Deschide TCP `21114`, precum și `21118`-`21119` pentru WebSocket, doar dacă nu folosești un reverse proxy.
 
 - [AWS] https://docs.aws.amazon.com/network-firewall/latest/developerguide/getting-started.html
 - [Azure] https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview
@@ -397,8 +432,6 @@ Scriptul RustDesk folosește `ufw`. Pe unele distribuții (ex. CentOS 9) poți u
 sudo firewall-cmd --permanent --add-port=21115/tcp
 sudo firewall-cmd --permanent --add-port=21116/tcp
 sudo firewall-cmd --permanent --add-port=21117/tcp
-sudo firewall-cmd --permanent --add-port=21118/tcp
-sudo firewall-cmd --permanent --add-port=21119/tcp
 sudo firewall-cmd --permanent --add-port=21116/udp
 ```
 
@@ -406,6 +439,13 @@ Pentru IP direct:
 
 ```sh
 sudo firewall-cmd --permanent --add-port=21114/tcp
+```
+
+Doar pentru WebSocket fără reverse proxy:
+
+```sh
+sudo firewall-cmd --permanent --add-port=21118/tcp
+sudo firewall-cmd --permanent --add-port=21119/tcp
 ```
 
 Pentru DNS/Domeniu:

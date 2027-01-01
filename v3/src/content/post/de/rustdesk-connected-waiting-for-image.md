@@ -21,7 +21,7 @@ faq:
   - question: 'RustDesk zeigt das Bild auf einem PC, auf einem anderen aber nicht. Woran liegt das?'
     answer: 'Ein Unterschied zwischen zwei PCs deutet auf etwas Lokales auf dem betroffenen Rechner hin: ein schlafendes oder fehlendes Display, eine fehlende Berechtigung zur Bildschirmaufnahme unter macOS, ein veralteter GPU-Treiber, ein Konflikt bei der Hardwarebeschleunigung oder ein Codec, den die Hardware nicht verarbeiten kann. Wenden Sie die ursachenspezifischen Lösungen auf dem Rechner an, der nicht funktioniert, nicht auf dem, der funktioniert.'
   - question: 'Kann mein selbst gehosteter Server „waiting for image“ verursachen?'
-    answer: 'Meist nicht. Wenn RustDesk „Connected, waiting for image“ anzeigt, hat der ID-Server seine Aufgabe bereits erledigt. Ein blockierter Relay-Port oder ein überlastetes Relay kann den Videostream aber trotzdem ins Stocken bringen. Erlauben Sie auf einem selbst gehosteten Server TCP 21115-21117 und UDP 21116, und TCP 21118-21119 nur, wenn Sie WebSocket-Clients nutzen.'
+    answer: 'Meist nicht. Wenn RustDesk „Connected, waiting for image“ anzeigt, hat der ID-Server seine Aufgabe bereits erledigt. Ein blockierter Relay-Port oder ein überlastetes Relay kann den Videostream aber trotzdem ins Stocken bringen. Erlauben Sie auf einem selbst gehosteten Server TCP 21115-21117 und UDP 21116, und TCP 21118-21119 nur, wenn Sie WebSocket-Clients ohne Reverse-Proxy nutzen.'
 
 metadata:
   description: '„RustDesk connected, waiting for image“? Schwarzen Bildschirm beheben: Headless-Displays, Ruhezustand/Sperre, Codecs, GPU-Treiber, Wayland und Firewall-Ports.'
@@ -56,7 +56,7 @@ Ist _tatsächlich_ ein Monitor angeschlossen, liegt der nächste Verdacht nahe: 
 | Konflikt bei Hardwarebeschleunigung  | Schwarz bei bestimmten GPUs                    | Hardware-Codec in der Sitzungs-Symbolleiste oder den Einstellungen deaktivieren, oder Codec wechseln                                                                       |
 | Veralteter GPU-Treiber               | Schwarz nach einem Treiber-/OS-Update          | GPU-Treiber aktualisieren (besonders bei NVIDIA)                                                                                                                           |
 | Wayland-Sitzung (Linux)              | Keine Zustimmungsabfrage, leeres Bild          | PipeWire-/Portal-Abfrage bestätigen und prüfen, ob das Desktop-Portal installiert ist; eine X11-Sitzung funktioniert ebenfalls, sofern die Distribution sie noch anbietet |
-| Netzwerk-/Relay-Stau                 | Bleibt bei „waiting for image“ hängen          | TCP 21115-21117 und UDP 21116 zulassen; TCP 21118-21119 für WebSocket-Clients ergänzen                                                                                     |
+| Netzwerk-/Relay-Stau                 | Bleibt bei „waiting for image“ hängen          | TCP 21115-21117 und UDP 21116 zulassen; TCP 21118-21119 für WebSocket-Clients ohne Reverse-Proxy ergänzen                                                                  |
 
 ### Ruhezustand, Sperre und Bildschirmschoner
 
@@ -87,7 +87,7 @@ Unter Linux erfassen die Standard-Builds von RustDesk Wayland-Desktops, seit 1.4
 
 ### Netzwerk und Relay
 
-Da die Meldung das Wort „connected“ enthält, ist die Sitzung in der Regel bereits aufgebaut – aber das _Video_ kann trotzdem stocken, wenn das Relay überlastet oder ein Relay-Port blockiert ist. Stellen Sie beim Standard-Serverpfad sicher, dass **TCP 21115-21117 und UDP 21116** durchgängig erreichbar sind. Öffnen Sie **TCP 21118-21119 nur, wenn Sie WebSocket-Clients verwenden**. Der öffentliche Demo-Server wird gemeinsam genutzt, und sein Durchsatz ist nicht garantiert. Wenn Sie täglich auf RustDesk angewiesen sind, verschafft Ihnen ein selbst gehostetes Relay die Kontrolle über Kapazität und Monitoring. Bricht die Sitzung selbst ab oder kommt sie gar nicht erst zustande, handelt es sich um ein anderes Problem – siehe die [FAQ zu RustDesk Server Pro](https://rustdesk.com/docs/de/self-host/rustdesk-server-pro/faq/).
+Da die Meldung das Wort „connected“ enthält, ist die Sitzung in der Regel bereits aufgebaut – aber das _Video_ kann trotzdem stocken, wenn das Relay überlastet oder ein Relay-Port blockiert ist. Stellen Sie beim Standard-Serverpfad sicher, dass **TCP 21115-21117 und UDP 21116** durchgängig erreichbar sind. Öffnen Sie **TCP 21118-21119 nur, wenn Sie WebSocket-Clients ohne Reverse-Proxy verwenden**. Der öffentliche Demo-Server wird gemeinsam genutzt, und sein Durchsatz ist nicht garantiert. Wenn Sie täglich auf RustDesk angewiesen sind, verschafft Ihnen ein selbst gehostetes Relay die Kontrolle über Kapazität und Monitoring. Bricht die Sitzung selbst ab oder kommt sie gar nicht erst zustande, handelt es sich um ein anderes Problem – siehe die [FAQ zu RustDesk Server Pro](https://rustdesk.com/docs/de/self-host/rustdesk-server-pro/faq/).
 
 ## Alles aktuell halten
 

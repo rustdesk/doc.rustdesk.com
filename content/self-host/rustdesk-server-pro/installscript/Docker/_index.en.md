@@ -16,8 +16,8 @@ Docker Compose with `network_mode: "host"` is the recommended setup for most Lin
 1. Install Docker.
 2. Create a persistent `data` directory for RustDesk files such as keys and the database.
 3. Start `hbbs` and `hbbr` with Docker Compose.
-4. Open the required RustDesk ports, especially `21114` if you use the web console directly.
-5. Add HTTPS separately if you want the web console behind a domain.
+4. Open the required RustDesk ports. `21114` (web console and API) is only needed without a reverse proxy.
+5. Add HTTPS with a reverse proxy if the server can be reached from the Internet, then close `21114`, `21118` and `21119` with [these steps](/docs/en/self-host/rustdesk-server-pro/faq/#close-ports).
 
 ## When should you use Compose instead of raw `docker run`?
 
@@ -88,6 +88,12 @@ macaddrhbbs=$(echo -n A0-62-2F; dd bs=1 count=3 if=/dev/random 2>/dev/null |hexd
 sudo docker run --name hbbs -p 21114:21114 -p 21115:21115 -p 21116:21116 -p 21116:21116/udp -p 21118:21118 -v ./data:/root -td --mac-address="$macaddrhbbs" --restart unless-stopped docker.io/rustdesk/rustdesk-server-pro hbbs
 sudo docker run --name hbbr -p 21117:21117 -p 21119:21119 -v ./data:/root -td --restart unless-stopped docker.io/rustdesk/rustdesk-server-pro hbbr
 ```
+
+{{% notice warning %}}
+After you set up a reverse proxy, please close TCP ports `21114`, `21118` and `21119` to the Internet. Only the reverse proxy needs them. Follow [these steps](/docs/en/self-host/rustdesk-server-pro/faq/#close-ports), because the clients must be changed first.
+
+`ufw` and `firewalld` do not block ports that Docker publishes with `-p`. If the reverse proxy runs on the same machine and not in a container, publish them on localhost only, e.g. `-p 127.0.0.1:21114:21114`.
+{{% /notice %}}
 
 {{% notice note %}}
 How to [Set up HTTPS for web console manually](https://rustdesk.com/docs/en/self-host/rustdesk-server-pro/faq/#set-up-https-for-web-console-manually).

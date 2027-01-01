@@ -69,9 +69,16 @@ Pentru mai multe detalii, verifică [Docker](/docs/en/self-host/rustdesk-server-
 
 ### 2. Porturi necesare
 
-Trebuie să ai porturile `21114`-`21119` TCP și `21116` UDP deschise; asigură-te că acestea sunt configurate în regulile firewall-ului și în mapările Docker.
+Când configurezi regulile firewall-ului și mapările de porturi Docker, deschide doar porturile de care ai nevoie:
 
-Mai multe informații despre aceste porturi sunt disponibile [aici](/docs/en/self-host/rustdesk-server-oss/install/#ports).
+- TCP `21115`-`21117` și UDP `21116`: necesare, cu excepția cazului în care toți clienții folosesc WebSocket.
+- TCP `21114` (consola web și API) și TCP `21118` și `21119` (WebSocket, dacă îl folosești): necesare doar fără un reverse proxy. Dacă serverul este accesibil din Internet, configurează HTTPS (pasul 4) și nu le lăsa deschise.
+
+{{% notice warning %}}
+După ce configurezi un reverse proxy, închide porturile TCP `21114`, `21118` și `21119` către Internet. Doar reverse proxy-ul are nevoie de ele. Urmează [acești pași](/docs/ro/self-host/rustdesk-server-pro/faq/#close-ports), deoarece mai întâi trebuie modificați clienții.
+{{% /notice %}}
+
+Mai multe informații despre aceste porturi sunt disponibile [aici](/docs/ro/self-host/#porturi-necesare).
 
 ### 3. Setează licența
 

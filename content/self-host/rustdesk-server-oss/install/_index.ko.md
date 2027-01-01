@@ -29,7 +29,7 @@ YouTube에는 많은 동영상 자습서가 있습니다. https://github.com/rus
 UFW가 설치되어 있다면 다음 명령어를 사용해 방화벽을 구성하세요:
 
 ```
-ufw allow 21114:21119/tcp
+ufw allow 21115:21117/tcp
 ufw allow 21116/udp
 sudo ufw enable
 ```

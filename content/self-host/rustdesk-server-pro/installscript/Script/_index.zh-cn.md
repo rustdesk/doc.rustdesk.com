@@ -45,6 +45,10 @@ keywords: ["rustdesk server pro install.sh", "rustdesk pro linux install", "rust
 - 为 hbbs 和 hbbr 创建 systemd 服务（服务名称为 `rustdesk-hbbs.service` 和 `rustdesk-hbbr.service`）
 - 如果您选择了域名，它将安装 Nginx 和 Certbot，让 API 能够在端口 `443` (HTTPS) 上访问，并通过端口 `80` 获取 SSL 证书，它会自动续期。当 https 准备就绪后，请使用 `https://yourdomain.com` 访问，而不是 `https://yourdomain.com:21114`。
 
+{{% notice warning %}}
+设置好反向代理后，请关闭 TCP 端口 `21114`、`21118` 和 `21119`，不要对互联网开放。只有反向代理需要访问它们。请按照[这些步骤](/docs/zh-cn/self-host/rustdesk-server-pro/faq/#close-ports)操作，因为需要先修改客户端设置。
+{{% /notice %}}
+
 {{% notice note %}}
 如何[手动为 Web 控制台设置 HTTPS](https://rustdesk.com/docs/en/self-host/rustdesk-server-pro/faq/#set-up-https-for-web-console-manually)。
 {{% /notice %}}
@@ -81,7 +85,7 @@ keywords: ["rustdesk server pro install.sh", "rustdesk pro linux install", "rust
 `wget -qO- https://raw.githubusercontent.com/rustdesk/rustdesk-server-pro/main/convertfromos.sh | bash`
 
 {{% notice note %}}
-请将 `21114` TCP 端口添加到您的防火墙，这是 Web 控制台和 RustDesk 客户端中用户登录的额外端口。
+请将 `21114` TCP 端口添加到您的防火墙，这是 Web 控制台和 RustDesk 客户端中用户登录的额外端口。如果您通过反向代理使用 HTTPS，请不要对互联网开放此端口。
 {{% /notice %}}
 
 {{% notice note %}}

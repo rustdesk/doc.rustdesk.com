@@ -29,15 +29,12 @@ Devi avere Docker/Podman installato per eseguire un rustdesk-server come conteni
 
 Assicurati di aprire queste porte nel firewall:
 - `hbbs`:
-  - `21114` (TCP): usato per la console web, disponibile solo nella versione `Pro`.
   - `21115` (TCP): usato per il test del tipo NAT.
   - `21116` (TCP/UDP): **Si prega di notare che `21116` dovrebbe essere abilitato sia per TCP che per UDP.** `21116/UDP` è usato per il servizio di registrazione ID e heartbeat. `21116/TCP` è usato per TCP hole punching e servizio di connessione.
-  - `21118` (TCP): usato per supportare i client web.
 - `hbbr`:
   - `21117` (TCP): usato per i servizi di Relay.
-  - `21119` (TCP): usato per supportare i client web.
 
-*Se non hai bisogno del supporto client web, le porte corrispondenti `21118`, `21119` possono essere disabilitate.*
+*Le porte `21118` e `21119` (TCP) servono solo ai client WebSocket, ad es. il client web. Non aprirle verso Internet, vedi l'avviso qui sotto.*
 
 {{% notice warning %}}
 Quando WebSocket è abilitato (le porte `21118`/`21119` sono aperte per il [client web](https://rustdesk.com/web/)), `hbbs`/`hbbr` si fidano degli header `X-Real-IP` / `X-Forwarded-For` delle connessioni WebSocket in ingresso per determinare l'IP reale del client, in modo da preservare l'IP del client quando il traffico WebSocket passa attraverso un reverse proxy ([WSS](/docs/en/self-host/rustdesk-server-pro/faq/#8-add-websocket-secure-wss-support-for-the-id-server-and-relay-server-to-enable-secure-communication-for-all-platforms)). Questi header non vengono validati: chiunque possa raggiungere direttamente `21118`/`21119` può falsificare un indirizzo IP arbitrario con header contraffatti, aggirando il rate limiting e il blocco basati sull'IP e falsificando gli indirizzi IP registrati nei log.

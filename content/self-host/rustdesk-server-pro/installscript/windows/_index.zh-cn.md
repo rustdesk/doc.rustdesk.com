@@ -62,7 +62,11 @@ GUI 版本 `RustDeskServer.setup.exe` 已不再维护，不推荐使用。
 4. 设置本地地址（RustDesk 内部 21114 地址）\
 Inbound Rule – RustDesk 内部 21114 地址\
 Outbound Rules – `From` 是 RustDesk 内部 21114 地址，`To` 是外部地址。\
-注意：地址前不要有 http / https – 它们会被自动处理。另外，确保所有地址在内部和外部都可以访问。
+注意：地址前不要有 http / https – 它们会被自动处理。另外，确保 IIS 可以访问内部地址，客户端可以访问外部地址。
+
+{{% notice warning %}}
+设置好反向代理后，请关闭 TCP 端口 `21114`、`21118` 和 `21119`，不要对互联网开放。只有反向代理需要访问它们。请按照[这些步骤](/docs/zh-cn/self-host/rustdesk-server-pro/faq/#close-ports)操作，因为需要先修改客户端设置。
+{{% /notice %}}
 
 ## 压缩
 

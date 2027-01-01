@@ -81,7 +81,14 @@ Pelajari opsi instalasi lainnya di halaman [Docker](/docs/id/self-host/rustdesk-
 
 ### 2. Port Firewall yang Dibutuhkan
 
-Buka port TCP `21114`-`21119` dan UDP `21116` pada firewall server dan router Anda.
+Saat mengatur firewall server, router, dan pemetaan port Docker, buka hanya port yang Anda perlukan:
+
+- TCP `21115`-`21117` dan UDP `21116`: diperlukan, kecuali jika semua client memakai WebSocket.
+- TCP `21114` (web console dan API), serta TCP `21118` dan `21119` (WebSocket, jika digunakan): hanya diperlukan tanpa reverse proxy. Jika server Anda dapat diakses dari internet, siapkan HTTPS (langkah 4) dan jangan biarkan port ini terbuka.
+
+{{% notice warning %}}
+Setelah reverse proxy dikonfigurasi, tutup port TCP `21114`, `21118`, dan `21119` dari internet. Hanya reverse proxy yang memerlukannya. Ikuti [langkah-langkah ini](/docs/id/self-host/rustdesk-server-pro/faq/#close-ports), karena client harus diubah terlebih dahulu.
+{{% /notice %}}
 
 Penjelasan mendalam mengenai fungsi masing-masing port dapat dilihat di [Daftar Port Server](/docs/id/self-host/#port-yang-dibutuhkan).
 

@@ -29,15 +29,12 @@ Trebuie să ai instalat Docker/Podman pentru a rula rustdesk-server ca un contai
 
 Asigură-te că deschizi următoarele porturi în firewall:
 - `hbbs`:
-	- `21114` (TCP): folosit pentru consola web, disponibil doar în versiunea `Pro`.
 	- `21115` (TCP): folosit pentru testul tipului NAT.
 	- `21116` (TCP/UDP): **Reține că `21116` trebuie activat atât pentru TCP, cât și pentru UDP.** `21116/UDP` este folosit pentru înregistrarea ID-ului și serviciul de heartbeat. `21116/TCP` este folosit pentru TCP hole punching și serviciul de conectare.
-	- `21118` (TCP): folosit pentru a suporta clienții web.
 - `hbbr`:
 	- `21117` (TCP): folosit pentru serviciile Relay.
-	- `21119` (TCP): folosit pentru a suporta clienții web.
 
-*Dacă nu ai nevoie de suport pentru clienți web, porturile corespunzătoare `21118`, `21119` pot fi dezactivate.*
+*Porturile `21118` și `21119` (TCP) sunt doar pentru clienții WebSocket, de ex. clientul web. Nu le deschide către Internet, vezi avertismentul de mai jos.*
 
 {{% notice warning %}}
 Când WebSocket este activat (porturile `21118`/`21119` sunt deschise pentru [clientul web](https://rustdesk.com/web/)), `hbbs`/`hbbr` au încredere în anteturile `X-Real-IP` / `X-Forwarded-For` ale conexiunilor WebSocket primite pentru a determina IP-ul real al clientului, astfel încât IP-ul clientului să fie păstrat atunci când traficul WebSocket trece printr-un reverse proxy ([WSS](/docs/en/self-host/rustdesk-server-pro/faq/#8-add-websocket-secure-wss-support-for-the-id-server-and-relay-server-to-enable-secure-communication-for-all-platforms)). Aceste anteturi nu sunt validate, așa că oricine poate accesa direct `21118`/`21119` poate falsifica o adresă IP arbitrară cu anteturi contrafăcute, ocolind limitarea ratei și blocarea bazate pe IP și falsificând adresele IP înregistrate în loguri.

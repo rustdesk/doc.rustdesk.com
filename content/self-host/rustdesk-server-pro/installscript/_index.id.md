@@ -15,7 +15,7 @@ Bagi sebagian besar organisasi, menggunakan **Docker** adalah pilihan terbaik ka
 
 - Lisensi RustDesk Server Pro yang valid (dari [rustdesk.com/pricing](https://rustdesk.com/pricing.html)).
 - Server VPS atau VM berbasis Linux (disarankan Ubuntu 22.04 / 24.04 LTS atau Debian).
-- Port firewall RustDesk sudah dibuka (TCP 21114-21119 dan UDP 21116).
+- Port RustDesk yang diperlukan sudah dibuka di firewall, ditambah `21114` atau `443` jika Anda memerlukan web console dan API.
 - Nama domain / subdomain (misal: `rustdesk.perusahaan.com`) jika ingin menggunakan sertifikat SSL/HTTPS.
 
 ## Perbandingan metode instalasi

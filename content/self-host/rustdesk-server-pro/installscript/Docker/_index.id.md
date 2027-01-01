@@ -16,8 +16,8 @@ Untuk sebagian besar server Linux, Docker Compose dengan konfigurasi `network_mo
 1. Pasang Docker di server Linux Anda.
 2. Buat folder penyimpanan data lokal (misal `./data`) untuk menyimpan database SQLite, kunci enkripsi, dan log.
 3. Jalankan container `hbbs` dan `hbbr` menggunakan Docker Compose.
-4. Buka port firewall server, terutama port `21114` (HTTP web console).
-5. Pasang reverse proxy SSL (Nginx) jika ingin mengakses web console lewat domain HTTPS.
+4. Buka port firewall yang diperlukan. Port `21114` (web console dan API) hanya diperlukan tanpa reverse proxy.
+5. Pasang reverse proxy SSL (Nginx) untuk HTTPS jika server dapat diakses dari internet, lalu tutup `21114`, `21118`, dan `21119` dengan [langkah-langkah ini](/docs/id/self-host/rustdesk-server-pro/faq/#close-ports).
 
 ## Metode Docker Compose (Sangat Direkomendasikan)
 
@@ -81,6 +81,12 @@ macaddrhbbs=$(echo -n A0-62-2F; dd bs=1 count=3 if=/dev/random 2>/dev/null |hexd
 sudo docker run --name hbbs -p 21114:21114 -p 21115:21115 -p 21116:21116 -p 21116:21116/udp -p 21118:21118 -v ./data:/root -td --mac-address="$macaddrhbbs" --restart unless-stopped docker.io/rustdesk/rustdesk-server-pro hbbs
 sudo docker run --name hbbr -p 21117:21117 -p 21119:21119 -v ./data:/root -td --restart unless-stopped docker.io/rustdesk/rustdesk-server-pro hbbr
 ```
+
+{{% notice warning %}}
+Setelah reverse proxy dikonfigurasi, tutup port TCP `21114`, `21118`, dan `21119` dari internet. Hanya reverse proxy yang memerlukannya. Ikuti [langkah-langkah ini](/docs/id/self-host/rustdesk-server-pro/faq/#close-ports), karena client harus diubah terlebih dahulu.
+
+`ufw` dan `firewalld` tidak memblokir port yang dipublikasikan Docker dengan `-p`. Jika reverse proxy berjalan di mesin yang sama dan bukan di dalam container, publikasikan hanya di localhost, misalnya `-p 127.0.0.1:21114:21114`.
+{{% /notice %}}
 
 {{% notice note %}}
 Panduan [Mengatur HTTPS untuk web console secara manual](/docs/id/self-host/rustdesk-server-pro/faq/#set-up-https-for-web-console-manually).

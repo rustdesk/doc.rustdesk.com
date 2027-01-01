@@ -38,7 +38,7 @@ Bantuan troubleshooting: ["connected, waiting for image"](https://rustdesk.com/b
 
 ## Bagaimana cara migrasi dari RustDesk Server Open Source ke Pro?
 1. Dapatkan lisensi Anda di [https://rustdesk.com/pricing.html](https://rustdesk.com/pricing.html).
-2. Buka port TCP 21114 pada firewall server Anda.
+2. Buka port TCP `80` dan `443` pada firewall server Anda jika memakai HTTPS (disarankan), atau port TCP `21114` jika tidak. Dengan HTTPS, client juga memerlukan pengaturan pada [langkah 10](#close-ports).
 3. Login ke server RustDesk Anda via SSH.
 4. Jika belum menggunakan domain dan ingin memakai SSL, buat subdomain misalnya `rustdesk.domainanda.com`.
 5. Buka [halaman panduan konversi ini](/docs/id/self-host/rustdesk-server-pro/installscript/script/#konversi-dari-versi-open-source-oss-ke-versi-pro).
@@ -386,7 +386,7 @@ Buka `https://YOUR_DOMAIN` di browser Anda, login dengan user `admin` dan passwo
 ### 8. Tambahkan Dukungan WebSocket Secure (WSS) untuk ID Server dan Relay Server agar komunikasi aman untuk semua platform.
 
 Tambahkan blok konfigurasi berikut ke bagian `server` pertama pada file `/etc/nginx/.../rustdesk.conf`, lalu muat ulang service Nginx.
-Client web dapat diakses via `https://YOUR_DOMAIN/web`. Client kustom juga dapat menggunakan WebSocket dengan menyetel `allow-websocket=Y` pada opsi lanjutan. Jika client kustom dengan WebSocket aktif dipakai, client tidak akan memakai TCP/UDP dan hanya dapat terhubung melalui relay (kecuali koneksi IP langsung). Jika hanya client tipe WebSocket ini yang dipakai, server bahkan bisa menutup port 21114 hingga 21119 dan hanya membuka port 443 saja.
+Client web dapat diakses via `https://YOUR_DOMAIN/web`. Client kustom juga dapat menggunakan WebSocket dengan menyetel `allow-websocket=Y` pada opsi lanjutan. Jika client kustom dengan WebSocket aktif dipakai, client tidak akan memakai TCP/UDP dan hanya dapat terhubung melalui relay (kecuali koneksi IP langsung). Setelah berfungsi, tutup port `21114`, `21118`, dan `21119`, lihat [langkah 10](#close-ports). Jika hanya client dengan WebSocket aktif yang dipakai, TCP `21115`-`21117` dan UDP `21116` juga dapat ditutup sehingga hanya port `443` yang terbuka, ditambah `80` untuk Certbot.
 
 ```nginx
     location /ws/id {
@@ -493,6 +493,41 @@ Anda perlu menambahkan baris di bawah pada bagian `location /` di file `/etc/ngi
         }
 ```
 
+### 10. Tutup port di belakang reverse proxy
+<a name="close-ports"></a>
+
+Setelah `https://YOUR_DOMAIN` berfungsi, atur dulu `Server API` ke `https://YOUR_DOMAIN` di semua client. Client tanpa pengaturan ini memakai `http://<server>:21114`. Setelah port ditutup, client tersebut tidak bisa lagi login atau mengirim informasi perangkat dan log.
+
+Jika Anda memakai WebSocket, selesaikan juga langkah 8 dan isi ID server serta relay server dengan nama domain. Dengan alamat IP, client WebSocket terhubung langsung ke `21118` dan `21119`.
+
+Kemudian tutup port TCP `21114`, `21118`, dan `21119` dari internet, baik di firewall server maupun di firewall vendor cloud Anda. Biarkan TCP `21115`-`21117`, `80`, `443`, dan UDP `21116` tetap terbuka.
+
+`ufw`:
+
+```sh
+sudo ufw allow 21115:21117/tcp
+sudo ufw delete allow 21114/tcp
+sudo ufw delete allow 21118/tcp
+sudo ufw delete allow 21119/tcp
+sudo ufw delete allow 21115:21119/tcp
+sudo ufw delete allow 21114:21119/tcp
+```
+
+`Could not delete non-existent rule` hanya berarti Anda tidak memiliki aturan tersebut. `sudo ufw status` tidak boleh lagi mengizinkan ketiga port ini dari `Anywhere`.
+
+`firewalld`:
+
+```sh
+sudo firewall-cmd --permanent --remove-port=21114/tcp
+sudo firewall-cmd --permanent --remove-port=21118/tcp
+sudo firewall-cmd --permanent --remove-port=21119/tcp
+sudo firewall-cmd --reload
+```
+
+- Jika reverse proxy berjalan di mesin lain, izinkan dulu ketiga port ini dari alamat IP mesin tersebut.
+- `ufw` dan `firewalld` tidak memblokir port yang dipublikasikan Docker dengan `-p`. Jika reverse proxy berjalan di mesin yang sama dan bukan di dalam container, publikasikan hanya di localhost, misalnya `-p 127.0.0.1:21114:21114`.
+- Di Windows, hapus atau nonaktifkan aturan masuk (inbound) untuk ketiga port ini di Windows Defender Firewall.
+
 ## SELinux
 Jika muncul pesan `Waiting for RustDesk Relay service to become active...` saat instalasi di RedHat/CentOS/Fedora, hal tersebut biasanya disebabkan oleh SELinux. Anda dapat menjalankan perintah berikut:
 
@@ -506,7 +541,7 @@ sudo restorecon -v '/usr/bin/hbbr'
 ## Firewall
 
 ### Firewall pada Cloud Provider
-Jika Anda berjalan di cloud AWS/Azure/Google/DigitalOcean, buka port masuk UDP (21116) dan TCP (21114-21119) pada dashboard vendor cloud.
+Jika Anda berjalan di cloud AWS/Azure/Google/DigitalOcean, buka port masuk UDP `21116` dan TCP `21115`-`21117` pada dashboard vendor cloud, ditambah TCP `80` dan `443` jika memakai domain. Buka TCP `21114`, serta `21118`-`21119` untuk WebSocket, hanya jika Anda tidak memakai reverse proxy.
 
 - [AWS] https://docs.aws.amazon.com/network-firewall/latest/developerguide/getting-started.html
 - [Azure] https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview
@@ -520,14 +555,19 @@ Jika menggunakan distro dengan `firewalld` (CentOS/RHEL/AlmaLinux):
 sudo firewall-cmd --permanent --add-port=21115/tcp
 sudo firewall-cmd --permanent --add-port=21116/tcp
 sudo firewall-cmd --permanent --add-port=21117/tcp
-sudo firewall-cmd --permanent --add-port=21118/tcp
-sudo firewall-cmd --permanent --add-port=21119/tcp
 sudo firewall-cmd --permanent --add-port=21116/udp
 ```
 
 Jika mengakses langsung via IP (tanpa reverse proxy):
 ```sh
 sudo firewall-cmd --permanent --add-port=21114/tcp
+```
+
+Hanya untuk WebSocket tanpa reverse proxy:
+
+```sh
+sudo firewall-cmd --permanent --add-port=21118/tcp
+sudo firewall-cmd --permanent --add-port=21119/tcp
 ```
 
 Jika menggunakan domain dan SSL:

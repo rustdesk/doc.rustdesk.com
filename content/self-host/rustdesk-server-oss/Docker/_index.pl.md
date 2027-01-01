@@ -30,15 +30,12 @@ Potrzebujesz zainstalowanego Dockera/Podmana aby uruchomić rustdesk-server jako
 
 Upewnij się, że zezwoliłeś na te porty w zaporze:
 - `hbbs`:
-  - `21114` (TCP): używany do konsoli webowej, dostępnej wyłącznie w wersji `Pro`.
   - `21115` (TCP): używany do testowania typu NAT.
   - `21116` (TCP/UDP): **Zwróć uwagę, że `21116` powinien być zezwolony zarówno dla TCP jak i UDP.** `21116/UDP` jest używany do rejestracji ID i usługi heartbeat. `21116/TCP` jest używany do przebijania się przez NAT (TCP) i usługi połączeniowej.
-  - `21118` (TCP): używany do obsługi klientów webowych.
 - `hbbr`:
   - `21117` (TCP): używany do usług serwera przekaźnikowego.
-  - `21119` (TCP): używany do obsługi klientów webowych.
 
-*Jeżeli nie potrzebujesz obsługi klientów webowych, porty `21118` i `21119` mogą zostać zablokowane.*
+*Porty `21118` i `21119` (TCP) służą tylko klientom WebSocket, np. klientowi webowemu. Nie otwieraj ich na Internet, zobacz ostrzeżenie poniżej.*
 
 {{% notice warning %}}
 Gdy WebSocket jest włączony (porty `21118`/`21119` są otwarte dla [klienta webowego](https://rustdesk.com/web/)), `hbbs`/`hbbr` ufają nagłówkom `X-Real-IP` / `X-Forwarded-For` przychodzących połączeń WebSocket, aby ustalić prawdziwy adres IP klienta — dzięki temu adres IP klienta nie jest tracony, gdy ruch WebSocket przechodzi przez reverse proxy ([WSS](/docs/en/self-host/rustdesk-server-pro/faq/#8-add-websocket-secure-wss-support-for-the-id-server-and-relay-server-to-enable-secure-communication-for-all-platforms)). Nagłówki te nie są weryfikowane, więc każdy, kto może bezpośrednio połączyć się z `21118`/`21119`, może sfałszować dowolny adres IP za pomocą spreparowanych nagłówków, omijając ograniczanie liczby żądań i blokady oparte na IP oraz fałszując adresy IP zapisywane w logach.
