@@ -98,7 +98,7 @@ There are two ways to assign Admin Roles to users:
 
 ## Manage multiple departments on one server
 
-Several departments can share one RustDesk Server Pro installation. Central IT keeps full administrator access and delegates day-to-day management to each department. The example below uses a university's Chemistry and Physics departments.
+In a multi-tenant setup, departments share one RustDesk Server Pro installation and independently manage their own users and devices. In this university example, Central IT retains full administrator access and uses group-scoped roles to limit Chemistry and Physics administrators to their respective user and device groups.
 
 ### Set up departmental access
 

@@ -266,6 +266,21 @@ Direct IP access port.
 | :------: | :------: | :------: | :------: |
 | N |  | 21118 | `direct-access-port=21118` |
 
+### ip-blacklist
+
+The controlled client rejects incoming connections from listed IP addresses and subnets, even if `whitelist` allows them.
+
+The controlled device must run RustDesk client 1.5.6 or later. Older clients silently ignore `ip-blacklist` rules from Server Pro strategies.
+
+**Location**
+
+1. **Desktop** Settings → Security → Security → Use IP blacklisting
+2. **Mobile** Settings → Share screen → Use IP blacklisting
+
+| Install required | Values | Default | Example |
+| :------: | :------: | :------: | :------: |
+| N | Comma-separated IPv4/IPv6 addresses or CIDR ranges | Empty or `,` (off) | `ip-blacklist=192.0.2.7,203.0.113.0/24,2001:db8::/64` |
+
 ### whitelist
 
 Use IP Whitelisting.
@@ -510,6 +525,16 @@ Controls whether to show a confirm dialog before closing all remote tabs.
 | Install required | Values | Default | Example |
 | :------: | :------: | :------: | :------: |
 | N | Y, N | Y | `enable-confirm-closing-tabs=Y` |
+
+### allow-close-other-connections-on-remote-desktop-window-close
+
+Set this local option to `Y` in the native Flutter client on the controlling device. When you manually close the last remote desktop tab or window for a peer, the client also closes file transfers, camera sessions, terminals, TCP tunnels and RDP connections to that peer. Connections to other peers stay open.
+
+Closing one of several desktop views for the same peer or temporarily losing the desktop connection does not trigger this option. [PR #17447](https://github.com/rustdesk/rustdesk/pull/17447)
+
+| Install required | Values | Default | Example |
+| :------: | :------: | :------: | :------: |
+| N | Y, N | N | `allow-close-other-connections-on-remote-desktop-window-close=Y` |
 
 ### enable-abr
 
@@ -1355,9 +1380,21 @@ Available since RustDesk 1.5.4
 | :------: | :------: | :------: |
 | Y, N | N | `hide-account-password-login=Y` |
 
+### Outgoing connection menu visibility
+
+Set any of these options to `Y` on the controlling client to hide the corresponding actions in the peer card menu, the menu next to the Remote ID field, the request-approval submenus and the session toolbar, wherever those actions are available. With the default value of `N`, the usual menu and toolbar settings apply.
+
+| Option | Menu entries hidden by `Y` |
+| --- | --- |
+| `hide-view-camera-menu` | View camera |
+| `hide-terminal-menu` | Terminal and Terminal (Run as administrator) |
+| `hide-tcp-tunneling-menu` | TCP tunneling and RDP |
+
+Command-line launches and `rustdesk://` links remain available under the same permissions on the controlled device. [PR #17442](https://github.com/rustdesk/rustdesk/pull/17442)
+
 ### Session toolbar visibility
 
-Set any of these options to `Y` on the controlling client to hide the corresponding session toolbar entry. Each option defaults to `N`, which shows the entry when the platform and peer support it. For example, `hide-toolbar-terminal=Y` hides Terminal in the session toolbar. Users can still launch sessions from the home screen or a peer card.
+Set any of these options to `Y` on the controlling client to hide the corresponding session toolbar entry. Each option defaults to `N`. For example, setting only `hide-toolbar-terminal=Y` hides Terminal in the toolbar and keeps it available from the home screen or a peer card wherever supported.
 
 Available since RustDesk 1.5.4
 

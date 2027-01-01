@@ -1,9 +1,13 @@
 ---
 title: 2FA
 weight: 16
-description: "Aktifkan otentikasi dua faktor (2FA) di RustDesk Server Pro dengan verifikasi email atau aplikasi TOTP seperti Authy, Microsoft Authenticator, atau Google Authenticator."
+description: "Autentikasi dua faktor (2FA) untuk login akun RustDesk Server Pro dan koneksi jarak jauh yang masuk diatur secara terpisah."
 keywords: ["rustdesk 2fa", "rustdesk totp", "verifikasi email rustdesk", "rustdesk authenticator", "rustdesk server pro 2fa"]
 ---
+
+Autentikasi dua faktor (2FA) untuk login akun RustDesk Server Pro dan koneksi jarak jauh yang masuk diatur secara terpisah.
+
+## Mengatur verifikasi akun Anda
 
 Gunakan panduan ini untuk mengaktifkan otentikasi dua faktor (*Two-Factor Authentication* / 2FA) pada RustDesk Server Pro guna meningkatkan keamanan akun admin dan pengguna.
 
@@ -101,3 +105,14 @@ Status 2FA memiliki 3 kondisi:
 {{% notice note %}}
 Status *Expired* hanya menandakan bahwa kunci 2FA sudah lama tidak diperbarui (default 180 hari). 2FA tetap berfungsi normal, namun disarankan untuk menonaktifkan dan mengaktifkannya kembali agar *secret key* baru dibuat demi standar keamanan terbaik.
 {{% /notice %}}
+
+## Mewajibkan 2FA untuk login akun
+
+- Di konsol web, buka **Users**, pilih satu atau beberapa pengguna, lalu pilih **More → Enable 2FA Enforcement** dan konfirmasi.
+- Aktifkan **Settings → Others → Enforce 2FA for new users** dan simpan. Pengaturan ini hanya berlaku untuk akun yang dibuat saat opsi aktif. Menonaktifkannya tidak mengubah persyaratan akun yang sudah ada.
+
+Verifikasi email saja tidak cukup jika 2FA diwajibkan. Pengguna yang belum mengatur TOTP harus masuk ke konsol web terlebih dahulu, memindai kode QR, dan mengonfirmasi kode sebelum login di aplikasi klien.
+
+## 2FA untuk koneksi jarak jauh
+
+Di aplikasi desktop pada komputer penerima koneksi, pilih **Pengaturan → Keamanan → 2FA → Aktifkan autentikasi 2FA**. Pindai kode QR dengan aplikasi autentikator dan masukkan kode enam digit. Saat diminta ketika menghubungkan perangkat, gunakan kode untuk komputer tujuan. Akun Server Pro memiliki kode tersendiri.

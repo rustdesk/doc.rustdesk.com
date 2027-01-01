@@ -1,9 +1,13 @@
 ---
 title: 2FA
 weight: 16
-description: "RustDesk 的2FA文檔，提供安裝、設定、部署與疑難排解指南。"
+description: "RustDesk Server Pro 帳號登入與遠端連線的雙重驗證（2FA）需分別設定。啟用其中一項不會自動啟用另一項。"
 keywords: ["rustdesk 2fa", "rustdesk totp", "rustdesk email verification", "rustdesk authenticator", "rustdesk server pro 2fa"]
 ---
+
+RustDesk Server Pro 帳號登入與遠端連線的雙重驗證（2FA）需分別設定。啟用其中一項不會自動啟用另一項。
+
+## 設定個人帳號的登入驗證
 
 <!-- GEO-LOCALIZED-INTRO:START -->
 
@@ -112,3 +116,14 @@ TOTP 是廣泛使用的 2FA 方法，因此在 RustDesk Server Pro 的網頁控�
 {{% notice note %}}
 2FA 過期後仍可正常使用。這只是表示 2FA 設定很長時間沒有更改（預設 180 天）。出於安全考慮，我們建議重新啟用 2FA，這樣密鑰資料就可以更新。
 {{% /notice %}}
+
+## 強制帳號登入時使用 2FA
+
+- 現有使用者：在網頁主控台的 **Users** 選取一或多位使用者，選擇 **More → Enable 2FA Enforcement** 並確認。
+- 新使用者：啟用 **Settings → Others → Enforce 2FA for new users** 並儲存。此設定只影響啟用期間建立的帳號。停用後，現有帳號的規定維持不變。
+
+強制登入驗證需要驗證器產生的一次性密碼（TOTP），僅使用電子郵件驗證無法符合要求。尚未設定 TOTP 的使用者下次登入時，須先在網頁主控台掃描 QR 碼並輸入驗證碼，才能登入用戶端。
+
+## 遠端連線的 2FA
+
+在接受連線的電腦上開啟 RustDesk，選擇 **設定 → 安全 → 2FA → 啟用二步驟驗證**。使用驗證器應用程式掃描 QR 碼，輸入 6 位數驗證碼完成設定。發起連線時，若系統要求驗證碼，請使用驗證器中該遠端裝置的驗證碼。Server Pro 帳號另有一組驗證碼。

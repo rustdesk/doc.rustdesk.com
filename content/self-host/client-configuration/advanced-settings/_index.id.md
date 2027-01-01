@@ -266,6 +266,21 @@ Nomor port yang digunakan untuk akses langsung via IP.
 | :------: | :------: | :------: | :------: |
 | N |  | 21118 | `direct-access-port=21118` |
 
+### ip-blacklist
+
+Klien yang dikendalikan memblokir koneksi masuk jika IP sumber cocok dengan entri dalam daftar blokir, meskipun `whitelist` mengizinkannya.
+
+Perangkat yang dikendalikan memerlukan klien RustDesk 1.5.6 atau yang lebih baru. Klien lama mengabaikan aturan `ip-blacklist` dari strategi Server Pro tanpa peringatan.
+
+**Lokasi**
+
+1. **Desktop** Pengaturan → Keamanan → Keamanan → Gunakan daftar IP yang diblokir
+2. **Mobile** Pengaturan → Bagikan Layar → Gunakan daftar IP yang diblokir
+
+| Perlu Instalasi | Nilai | Default | Contoh |
+| :------: | :------: | :------: | :------: |
+| N | Alamat IPv4/IPv6 atau rentang CIDR, dipisahkan dengan koma | Kosong atau `,` (nonaktif) | `ip-blacklist=192.0.2.7,203.0.113.0/24,2001:db8::/64` |
+
 ### whitelist
 
 Mengaktifkan daftar putih (whitelist) alamat IP yang diizinkan terhubung.
@@ -510,6 +525,16 @@ Menentukan apakah perlu menampilkan dialog konfirmasi sebelum menutup semua tab 
 | Perlu Instalasi | Nilai | Default | Contoh |
 | :------: | :------: | :------: | :------: |
 | N | Y, N | Y | `enable-confirm-closing-tabs=Y` |
+
+### allow-close-other-connections-on-remote-desktop-window-close
+
+Atur opsi lokal ini ke `Y` di client Flutter native pada perangkat pengendali. Saat Anda menutup tab atau jendela desktop jarak jauh terakhir untuk suatu perangkat secara manual, client juga menutup transfer file, sesi kamera, terminal, terowongan TCP, dan koneksi RDP ke perangkat tersebut. Koneksi ke perangkat lain tetap terbuka.
+
+Opsi ini tidak terpicu jika tampilan desktop lain untuk perangkat yang sama masih terbuka atau jika koneksi desktop terputus sementara. [PR #17447](https://github.com/rustdesk/rustdesk/pull/17447)
+
+| Perlu Instalasi | Nilai | Default | Contoh |
+| :------: | :------: | :------: | :------: |
+| N | Y, N | N | `allow-close-other-connections-on-remote-desktop-window-close=Y` |
 
 ### enable-abr
 
@@ -1355,9 +1380,21 @@ Tersedia mulai RustDesk 1.5.4
 | :------: | :------: | :------: |
 | Y, N | N | `hide-account-password-login=Y` |
 
+### Visibilitas menu koneksi keluar
+
+Di client pengendali, atur opsi ke `Y` untuk menyembunyikan tindakan terkait di menu kartu peer, menu di samping kolom ID jarak jauh, submenu permintaan persetujuan, dan toolbar sesi. Nilai default `N` mempertahankan pengaturan menu dan toolbar yang biasa digunakan.
+
+| Opsi | Entri yang disembunyikan jika nilainya `Y` |
+| --- | --- |
+| `hide-view-camera-menu` | Lihat kamera |
+| `hide-terminal-menu` | Terminal dan Terminal (Jalankan sebagai administrator) |
+| `hide-tcp-tunneling-menu` | Terowongan TCP dan RDP |
+
+Anda tetap dapat memulai koneksi melalui baris perintah atau tautan `rustdesk://` dengan izin yang sama pada perangkat tujuan. [PR #17442](https://github.com/rustdesk/rustdesk/pull/17442)
+
 ### Visibilitas toolbar sesi
 
-Atur salah satu opsi ini ke `Y` pada client pengendali untuk menyembunyikan entri toolbar sesi terkait. Tiap opsi default `N`, yang menampilkan entri saat platform dan peer mendukungnya. Contohnya, `hide-toolbar-terminal=Y` menyembunyikan Terminal di toolbar sesi. Pengguna tetap dapat memulai sesi dari layar utama atau kartu peer.
+Atur salah satu opsi ini ke `Y` pada client pengendali untuk menyembunyikan entri toolbar sesi terkait. Nilai default setiap opsi adalah `N`. Misalnya, jika Anda hanya mengatur `hide-toolbar-terminal=Y`, Terminal akan disembunyikan di toolbar tetapi tetap dapat dibuka dari layar utama atau kartu peer jika didukung.
 
 Tersedia mulai RustDesk 1.5.4
 

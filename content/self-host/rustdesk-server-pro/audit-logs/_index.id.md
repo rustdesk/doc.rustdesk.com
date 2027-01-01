@@ -65,6 +65,8 @@ Setelah koneksi diputus dari web console, sisi pengendali melihat pesan bahwa ko
 
 ![Pesan pemutusan sesi oleh konsol](/docs/en/self-host/rustdesk-server-pro/audit-logs/images/disconnected-by-console.png)
 
+Mulai RustDesk Server Pro 1.8.9, administrator juga dapat memutus koneksi aktif dengan [`audits.py disconnect`](/docs/id/self-host/rustdesk-server-pro/console/#memutus-koneksi-aktif) jika token API memiliki izin baca dan tulis untuk log audit.
+
 ## Log transfer file
 
 Buka **Logs > File** untuk meninjau aktivitas transfer file.
@@ -162,4 +164,4 @@ Pakai **Settings > Other > Log Retention (Days)** untuk mengatur berapa lama aud
 
 Setiap halaman log punya **Export as csv** di toolbar. File ekspor mengikuti filter aktif di halaman dan memakai nilai waktu yang sama seperti di web console. Setiap ekspor mencakup hingga 1000 catatan, tapi Anda dapat memakai filter **Start Time** untuk mengekspor semua log bertahap.
 
-Anda juga dapat memakai [API token](/docs/id/self-host/rustdesk-server-pro/console/#audits-auditspy) dengan `audits.py` untuk query audit log.
+Anda juga dapat memakai [API token](/docs/id/self-host/rustdesk-server-pro/console/#log-audit-auditspy) dengan `audits.py` untuk query audit log.

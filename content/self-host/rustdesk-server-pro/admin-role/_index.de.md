@@ -100,7 +100,7 @@ Es gibt zwei Möglichkeiten, Admin-Rollen Benutzern zuzuweisen:
 
 ## Mehrere Abteilungen auf einem Server verwalten
 
-Mehrere Abteilungen können dieselbe RustDesk Server Pro-Installation nutzen. Die zentrale IT behält die vollen Administratorrechte und überträgt jeder Abteilung die tägliche Verwaltung. Als Beispiel dienen die Fachbereiche Chemie und Physik einer Universität.
+Im Mehrmandantenbetrieb nutzen mehrere Abteilungen eine gemeinsame RustDesk Server Pro-Installation und verwalten ihre Benutzer und Geräte eigenständig. Im Beispiel einer Universität behält die zentrale IT alle Administratorrechte. Sie beschränkt die Rechte der Administratoren für Chemie und Physik über gruppenbezogene Rollen auf die Benutzer- und Gerätegruppen des jeweiligen Fachbereichs.
 
 ### Zugriff für die Fachbereiche einrichten
 

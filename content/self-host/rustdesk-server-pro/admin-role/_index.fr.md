@@ -96,7 +96,7 @@ Il y a deux façons d'attribuer des Rôles Administrateur aux utilisateurs :
 
 ## Gérer plusieurs départements sur un même serveur
 
-Plusieurs départements peuvent partager une installation de RustDesk Server Pro. Le service informatique central conserve tous les droits d’administration et délègue la gestion quotidienne à chaque département. Prenons l’exemple des départements de chimie et de physique d’une université.
+Dans un environnement multilocataire, plusieurs départements partagent une installation de RustDesk Server Pro et gèrent chacun leurs utilisateurs et appareils de façon autonome. Dans cet exemple universitaire, le service informatique central conserve tous les droits d’administration. Grâce aux rôles limités à des groupes, il restreint les droits des administrateurs de chimie et de physique aux groupes d’utilisateurs et d’appareils de leur département respectif.
 
 ### Configurer les accès de chaque département
 

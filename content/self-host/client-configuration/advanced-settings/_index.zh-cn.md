@@ -257,6 +257,21 @@ RustDesk 自定义客户端中的高级设置允许管理员在发布前预定�
 | :------: | :------: | :------: | :------: |
 | 否 |  | 21118 | `direct-access-port=21118` |
 
+### ip-blacklist
+
+如果源 IP 在黑名单中，即使白名单（`whitelist`）也包含该地址，被控端仍会拒绝连接。
+
+被控端需要使用 RustDesk 客户端 1.5.6 或更高版本。旧版客户端会忽略 Server Pro 策略下发的 `ip-blacklist` 规则，且不会提示。
+
+**位置**
+
+1. **桌面** 设置 → 安全 → 安全 → 阻止黑名单上的 IP 访问
+2. **移动端** 设置 → 共享屏幕 → 阻止黑名单上的 IP 访问
+
+| 安装需要 | 值 | 默认值 | 示例 |
+| :------: | :------: | :------: | :------: |
+| 否 | IPv4、IPv6 地址或 CIDR 网段，用英文逗号分隔 | 留空或填 `,`（关闭） | `ip-blacklist=192.0.2.7,203.0.113.0/24,2001:db8::/64` |
+
 ### whitelist
 
 使用IP白名单。
@@ -501,6 +516,16 @@ ar, bg, ca, cs, da, de, el, en, eo, es, et, fa, fr, he, hr, hu, id, it, ja, ko, 
 | 安装需要 | 值 | 默认值 | 示例 |
 | :------: | :------: | :------: | :------: |
 | 否 | Y, N | Y | `enable-confirm-closing-tabs=Y` |
+
+### allow-close-other-connections-on-remote-desktop-window-close
+
+在控制端的原生 Flutter 客户端中将此本地选项设为 `Y`。手动关闭某台设备的最后一个远程桌面标签页或窗口时，客户端也会关闭与该设备之间的文件传输、摄像头会话、终端、TCP 隧道和 RDP 连接。与其他设备的连接不受影响。
+
+如果同一设备还有其他桌面视图打开，或桌面连接只是暂时中断，则不会触发此选项。 [PR #17447](https://github.com/rustdesk/rustdesk/pull/17447)
+
+| 安装需要 | 值 | 默认值 | 示例 |
+| :------: | :------: | :------: | :------: |
+| 否 | Y, N | N | `allow-close-other-connections-on-remote-desktop-window-close=Y` |
 
 ### enable-abr
 
@@ -1335,9 +1360,21 @@ https://github.com/rustdesk/rustdesk-server-pro/issues/276
 | :------: | :------: | :------: |
 | Y, N | N | `hide-account-password-login=Y` |
 
+### 传出连接菜单的可见性
+
+在控制端将任一选项设为 `Y`，即可在设备卡片菜单、远程 ID 输入框旁的菜单、请求批准子菜单和会话工具栏中隐藏对应入口。默认值为 `N`，沿用原有的菜单和工具栏设置。
+
+| 选项 | 设为 `Y` 时隐藏的菜单项 |
+| --- | --- |
+| `hide-view-camera-menu` | 查看摄像头 |
+| `hide-terminal-menu` | 终端、终端（以管理员身份运行） |
+| `hide-tcp-tunneling-menu` | TCP 隧道和 RDP |
+
+仍可通过命令行或 `rustdesk://` 链接发起连接，被控端的权限要求保持不变。 [PR #17442](https://github.com/rustdesk/rustdesk/pull/17442)
+
 ### 会话工具栏显示选项
 
-在控制端将任一选项设为 `Y`，即可隐藏会话工具栏中的对应项。各选项默认为 `N`，当平台和远程设备支持该功能时显示对应项。例如，`hide-toolbar-terminal=Y` 可隐藏工具栏中的终端入口。用户仍可从主界面或设备卡片发起会话。
+在控制端将任一选项设为 `Y`，即可隐藏会话工具栏中的对应项。各选项默认为 `N`。例如，仅设置 `hide-toolbar-terminal=Y` 会隐藏工具栏中的终端入口。在支持终端的环境中，仍可从主界面或设备卡片打开终端。
 
 自 RustDesk 1.5.4 起可用
 

@@ -94,7 +94,7 @@ Ci sono due modi per assegnare Ruoli Amministratore agli utenti:
 
 ## Gestire più reparti su un unico server
 
-Più reparti possono condividere una sola installazione di RustDesk Server Pro. Il servizio IT centrale mantiene tutti i privilegi di amministratore e delega la gestione quotidiana a ciascun reparto. L’esempio riguarda i dipartimenti di chimica e fisica di un’università.
+In un ambiente multi-tenant, più reparti condividono un’installazione di RustDesk Server Pro e ciascuno gestisce autonomamente i propri utenti e dispositivi. Nell’esempio dell’università, il servizio IT centrale mantiene tutti i privilegi amministrativi e usa ruoli con ambito di gruppo per limitare i permessi degli amministratori di chimica e fisica ai gruppi di utenti e dispositivi dei rispettivi dipartimenti.
 
 ### Configurare l’accesso dei dipartimenti
 

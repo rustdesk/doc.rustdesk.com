@@ -37,7 +37,7 @@ Klicken Sie unter **Geräte** neben dem Zielgerät auf **Bearbeiten**. Wählen S
 
 ![Gerätezuweisung mit morgan als Benutzer und Office PCs als Gruppe](/docs/en/self-host/rustdesk-server-pro/permissions/images/device-assignment.png)
 
-Ein Gerät kann einem Benutzer und einer Gerätegruppe zugewiesen sein. Auch durch die Anmeldung am entfernten Client kann das Gerät dem Benutzer zugewiesen werden. Für die Zuweisung per Skript verwenden Sie den Client-Befehl `--assign` mit `--user_name` oder `--device_group_name`. Siehe [Zuweisung über Token in der Befehlszeile](/docs/de/self-host/rustdesk-server-pro/console/#zuweisung-über-token-in-der-befehlszeile).
+Ein Gerät kann einem Benutzer und einer Gerätegruppe zugewiesen sein. Für die Zuweisung per Skript verwenden Sie den Client-Befehl `--assign` mit `--user_name` oder `--device_group_name`. Siehe [Zuweisung über Token in der Befehlszeile](/docs/de/self-host/rustdesk-server-pro/console/#zuweisung-über-token-in-der-befehlszeile).
 
 | Zuweisung des Zielgeräts | Wer darf sich verbinden? |
 | --- | --- |
@@ -49,6 +49,16 @@ Ein Gerät kann einem Benutzer und einer Gerätegruppe zugewiesen sein. Auch dur
 Ein deaktiviertes Gerät lehnt Verbindungen ab. Deaktivierte Benutzer können keine Verbindung herstellen. Ihnen zugewiesene Geräte lehnen Verbindungen auch dann ab, wenn eine Gruppenregel den Zugriff erlauben würde.
 
 Diese Regeln gelten beim Verbindungsaufbau. Während einer Sitzung ermöglicht **Einstellungen → Sonstiges → Seitenwechsel darf Zugriffssteuerung umgehen** den Seitenwechsel auch dann, wenn Anmelde- oder Zugriffsregeln die Verbindung in Gegenrichtung sperren würden. Die Option ist standardmäßig ausgeschaltet. Ein deaktiviertes Gerät lehnt die Verbindung weiterhin ab.
+
+### Benutzerzuweisung bei An- und Abmeldung beibehalten
+
+Erfordert RustDesk Server Pro 1.8.9 oder höher.
+
+Standardmäßig weist der Server das Gerät bei der Anmeldung im RustDesk-Client und bei der Aktualisierung der Sitzung dem angemeldeten Benutzer zu. Beim Abmelden hebt der Server die Zuweisung auf.
+
+Um die Zuweisung beizubehalten, aktivieren Sie als Administrator unter **Einstellungen → Sonstiges** die Option **Automatische Gerätezuweisung an Benutzer bei der Anmeldung und Aufhebung der Zuweisung bei der Abmeldung deaktivieren** und klicken Sie auf **Absenden**.
+
+Bei aktivierter Option bleibt *Office-PC-01* dem Benutzer *morgan* zugewiesen, auch wenn sich ein anderer Benutzer an- und abmeldet. Geräte ohne Benutzerzuweisung behalten das leere Benutzerfeld. Administratoren können Benutzer weiterhin manuell oder über `preset-user-name` in einem benutzerdefinierten Client zuweisen.
 
 ## Zugriff über Benutzergruppen
 

@@ -256,6 +256,21 @@ Port für direkten IP-Zugriff.
 | :------: | :------: | :------: | :------: |
 | N |  | 21118 | `direct-access-port=21118` |
 
+### ip-blacklist
+
+Der gesteuerte Client blockiert eingehende Verbindungen, deren Quell-IP auf der Sperrliste steht, selbst wenn `whitelist` sie zulässt.
+
+Auf dem gesteuerten Gerät muss der RustDesk-Client in Version 1.5.6 oder höher laufen. Ältere Clients ignorieren `ip-blacklist` aus Server-Pro-Strategien ohne Warnung.
+
+**Ort**
+
+1. **Desktop** Einstellungen → Sicherheit → Sicherheit → IP-Sperrliste verwenden
+2. **Mobil** Einstellungen → Bildschirm freigeben → IP-Sperrliste verwenden
+
+| Installation erforderlich | Werte | Standard | Beispiel |
+| :------: | :------: | :------: | :------: |
+| N | IPv4-/IPv6-Adressen oder CIDR-Netze, durch Kommas getrennt | Leer oder `,` (aus) | `ip-blacklist=192.0.2.7,203.0.113.0/24,2001:db8::/64` |
+
 ### whitelist
 
 IP-Whitelist verwenden.
@@ -500,6 +515,16 @@ Steuert, ob ein Bestätigungsdialog vor dem Schließen aller Remote-Tabs angezei
 | Installation erforderlich | Werte | Standard | Beispiel |
 | :------: | :------: | :------: | :------: |
 | N | Y, N | Y | `enable-confirm-closing-tabs=Y` |
+
+### allow-close-other-connections-on-remote-desktop-window-close
+
+Setzen Sie diese lokale Option im nativen Flutter-Client auf dem steuernden Gerät auf `Y`. Wenn Sie den letzten Remotedesktop-Tab oder das letzte Remotedesktopfenster für ein Gerät manuell schließen, beendet der Client auch Dateiübertragungen, Kamerasitzungen, Terminals, TCP-Tunnel und RDP-Verbindungen zu diesem Gerät. Verbindungen zu anderen Geräten bleiben bestehen.
+
+Die Option greift weder bei weiteren offenen Desktopansichten desselben Geräts noch bei einer vorübergehenden Unterbrechung der Desktopverbindung. [PR #17447](https://github.com/rustdesk/rustdesk/pull/17447)
+
+| Installation erforderlich | Werte | Standard | Beispiel |
+| :------: | :------: | :------: | :------: |
+| N | Y, N | N | `allow-close-other-connections-on-remote-desktop-window-close=Y` |
 
 ### enable-abr
 
@@ -1334,9 +1359,21 @@ Verfügbar seit RustDesk 1.5.4
 | :------: | :------: | :------: |
 | Y, N | N | `hide-account-password-login=Y` |
 
+### Menüeinträge für ausgehende Verbindungen
+
+Mit `Y` blenden Sie auf dem steuernden Client die jeweilige Aktion im Menü der Gerätekarte, im Menü neben der Remote-ID, in den Untermenüs für Genehmigungsanfragen und in der Sitzungssymbolleiste aus. Beim Standardwert `N` gelten die üblichen Menü- und Symbolleisteneinstellungen.
+
+| Option | Bei `Y` ausgeblendete Einträge |
+| --- | --- |
+| `hide-view-camera-menu` | Kamera anzeigen |
+| `hide-terminal-menu` | Terminal und Terminal (als Administrator ausführen) |
+| `hide-tcp-tunneling-menu` | TCP-Tunnelung und RDP |
+
+Verbindungen über die Befehlszeile und `rustdesk://`-Links bleiben möglich. Die Berechtigungen auf dem entfernten Gerät gelten unverändert. [PR #17442](https://github.com/rustdesk/rustdesk/pull/17442)
+
 ### Einträge der Sitzungssymbolleiste ausblenden
 
-Setzen Sie eine Option auf dem steuernden Client auf `Y`, um den zugehörigen Eintrag in der Sitzungssymbolleiste auszublenden. Mit dem Standardwert `N` wird der Eintrag angezeigt, wenn die Plattform und die Gegenstelle ihn unterstützen. So blendet `hide-toolbar-terminal=Y` das Terminal in der Symbolleiste aus. Sitzungen lassen sich weiterhin über die Startseite oder die Gerätekarte starten.
+Setzen Sie eine Option auf dem steuernden Client auf `Y`, um den zugehörigen Eintrag in der Sitzungssymbolleiste auszublenden. Der Standardwert ist jeweils `N`. Wenn Sie nur `hide-toolbar-terminal=Y` setzen, verschwindet das Terminal aus der Symbolleiste. Auf unterstützten Systemen können Sie es weiterhin über die Startseite oder die Gerätekarte öffnen.
 
 Verfügbar seit RustDesk 1.5.4
 

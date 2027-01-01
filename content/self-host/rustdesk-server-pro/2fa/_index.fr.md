@@ -1,9 +1,13 @@
 ---
 title: 2FA
 weight: 16
-description: "Documentation RustDesk sur 2FA. Consultez les guides d'installation, de configuration, de déploiement et de dépannage."
+description: "L’authentification à deux facteurs (2FA) pour le compte RustDesk Server Pro et celle des connexions à distance entrantes se configurent séparément."
 keywords: ["rustdesk 2fa", "rustdesk totp", "rustdesk email verification", "rustdesk authenticator", "rustdesk server pro 2fa"]
 ---
+
+L’authentification à deux facteurs (2FA) pour le compte RustDesk Server Pro et celle des connexions à distance entrantes se configurent séparément.
+
+## Configurer la vérification de votre compte
 
 <!-- GEO-LOCALIZED-INTRO:START -->
 
@@ -112,3 +116,14 @@ Lorsque 2FA est activé, modifier les paramètres du compte nécessite une véri
 {{% notice note %}}
 2FA peut toujours être utilisé normalement après expiration. Cela signifie simplement que les paramètres 2FA n'ont pas été modifiés depuis longtemps (par défaut 180 jours). Pour des raisons de sécurité, nous recommandons de réactiver 2FA, afin que les données secrètes puissent être mises à jour.
 {{% /notice %}}
+
+## Imposer la 2FA pour accéder au compte
+
+- Dans la console web, ouvrez **Utilisateurs**, sélectionnez un ou plusieurs utilisateurs, puis choisissez **Plus → Activer l'obligation 2FA** et confirmez.
+- Activez **Paramètres → Autres → Forcer 2FA pour les nouveaux utilisateurs** et enregistrez. Seuls les comptes créés pendant que cette option est active sont concernés. Sa désactivation conserve les obligations des comptes existants.
+
+La vérification par courriel ne suffit pas lorsque la 2FA est obligatoire. Les utilisateurs qui n’ont pas encore configuré le TOTP doivent d’abord ouvrir la console web, scanner le code QR et valider le code avant de se connecter au client.
+
+## 2FA pour les connexions à distance
+
+Sur le poste qui reçoit les connexions, ouvrez le client de bureau et choisissez **Paramètres → Sécurité → 2FA → Activer l’authentification à deux facteurs**. Scannez le code QR avec une application d’authentification et saisissez le code à six chiffres. Lors d’une connexion à distance, utilisez le code associé à ce poste. Le compte Server Pro dispose de son propre code.

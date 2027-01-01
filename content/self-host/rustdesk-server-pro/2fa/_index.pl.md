@@ -1,9 +1,13 @@
 ---
 title: 2FA
 weight: 16
-description: "Dokumentacja RustDesk dotycząca 2FA. Zawiera instrukcje instalacji, konfiguracji, wdrażania i rozwiązywania problemów."
+description: "Uwierzytelnianie dwuskładnikowe (2FA) przy logowaniu do konta RustDesk Server Pro i przy odbieraniu połączeń zdalnych konfiguruje się oddzielnie."
 keywords: ["rustdesk 2fa", "rustdesk totp", "rustdesk email verification", "rustdesk authenticator", "rustdesk server pro 2fa"]
 ---
+
+Uwierzytelnianie dwuskładnikowe (2FA) przy logowaniu do konta RustDesk Server Pro i przy odbieraniu połączeń zdalnych konfiguruje się oddzielnie.
+
+## Konfiguracja weryfikacji własnego konta
 
 <!-- GEO-LOCALIZED-INTRO:START -->
 
@@ -112,3 +116,14 @@ Po włączeniu funkcji 2FA modyfikacja ustawień konta wymaga dodatkowej weryfik
 {{% notice note %}}
 Po wygaśnięciu 2FA nadal można z niego normalnie korzystać. Oznacza to po prostu, że ustawienia 2FA nie były zmieniane przez dłuższy czas (domyślnie 180 dni). Ze względów bezpieczeństwa zalecamy ponowne włączenie 2FA, aby można było zaktualizować tajne dane.
 {{% /notice %}}
+
+## Wymaganie 2FA przy logowaniu do konta
+
+- W konsoli internetowej otwórz **Users**, zaznacz jednego lub kilku użytkowników, wybierz **More → Enable 2FA Enforcement** i potwierdź.
+- Włącz **Settings → Others → Enforce 2FA for new users** i zapisz zmiany. Ustawienie dotyczy tylko kont utworzonych w czasie, gdy opcja jest włączona. Wyłączenie opcji zachowuje wymagania dla istniejących kont.
+
+Gdy 2FA jest obowiązkowe, sama weryfikacja e-mail nie wystarcza. Użytkownicy bez skonfigurowanego TOTP muszą najpierw w konsoli internetowej zeskanować kod QR i potwierdzić kod, zanim zalogują się w kliencie.
+
+## 2FA dla połączeń zdalnych
+
+W kliencie na komputerze docelowym wybierz **Ustawienia → Zabezpieczenia → 2FA → Włącz autoryzację dwuskładnikową (2FA)**. Zeskanuj kod QR aplikacją uwierzytelniającą i wpisz sześciocyfrowy kod. Jeśli podczas łączenia pojawi się prośba o kod, użyj kodu komputera docelowego. Konto Server Pro ma osobny kod.

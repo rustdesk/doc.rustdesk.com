@@ -1,9 +1,13 @@
 ---
 title: 2FA
 weight: 16
-description: "Documentação do RustDesk sobre 2FA. Consulte guias de instalação, configuração, implantação e solução de problemas."
+description: "A autenticação de dois fatores (2FA) para entrar na conta do RustDesk Server Pro e para receber conexões remotas é configurada separadamente."
 keywords: ["rustdesk 2fa", "rustdesk totp", "rustdesk email verification", "rustdesk authenticator", "rustdesk server pro 2fa"]
 ---
+
+A autenticação de dois fatores (2FA) para entrar na conta do RustDesk Server Pro e para receber conexões remotas é configurada separadamente.
+
+## Configurar a verificação da sua conta
 
 <!-- GEO-LOCALIZED-INTRO:START -->
 
@@ -112,3 +116,14 @@ O 2FA tem um total de 3 estados: não habilitado, habilitado e expirado.
 {{% notice note %}}
 O 2FA ainda pode ser usado normalmente após expirar. Apenas significa que as configurações do 2FA não foram alteradas por muito tempo (padrão 180 dias). Por motivos de segurança, recomendamos reabilitar o 2FA, para que os dados secretos possam ser atualizados.
 {{% /notice %}}
+
+## Exigir 2FA para entrar na conta
+
+- No console web, abra **Usuários**, selecione um ou mais usuários, escolha **Mais → Ativar obrigatoriedade de 2FA** e confirme.
+- Ative **Configurações → Outros → Forçar 2FA para novos usuários** e salve. Essa opção se aplica apenas às contas criadas enquanto estiver ativa. Desativá-la mantém as exigências das contas existentes.
+
+Quando a 2FA é obrigatória, a verificação por e-mail não basta. Quem ainda não configurou o TOTP deve primeiro entrar no console web, ler o código QR e confirmar o código antes de entrar pelo cliente.
+
+## 2FA para conexões remotas
+
+No cliente de desktop do computador que recebe a conexão, escolha **Configurações → Segurança → 2FA → Habilitar autenticação em duas etapas**. Leia o código QR com um aplicativo autenticador e digite o código de seis dígitos. Ao se conectar, use o código do computador remoto quando solicitado. A conta do Server Pro tem um código próprio.
