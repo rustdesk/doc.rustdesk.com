@@ -54,6 +54,8 @@ Mit macOS 27.3 wurde `Accessibility` (Bedienungshilfen) aufgeteilt; gewöhnliche
 5. Beenden Sie RustDesk und starten Sie es neu.
 
 Die Eingabeüberwachung (`Input Monitoring`) ist nur nötig, wenn die Tastatur- oder Maussteuerung weiterhin nicht funktioniert.
+### macOS 27.2 und früher
+
 
 Unter macOS 27.0-27.2 heißt dieselbe Einstellung „Gerätesteuerung und Datenzugriff“; unter macOS 26 und älter ist es `Accessibility` (Bedienungshilfen), wie unten beschrieben.
 
