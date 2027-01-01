@@ -13,7 +13,7 @@ RustDesk 在 macOS 上不只是把应用装好即可。要正常远控另一台 
 
 - 从 `.dmg` 安装到 `Applications`。
 - 如果 Gatekeeper 阻止运行，请在系统安全设置中允许该应用。
-- 为远程控制授予 `Accessibility` 和 `Screen Recording`。
+- 为远程控制授予 `Accessibility`（在 macOS 27.3 及更高版本上为“系统与 App 保护覆盖”）和 `Screen Recording`（在 macOS 15 及更高版本上为“录屏与系统录音”）。
 - 如果键盘或鼠标输入仍不工作，再授予 `Input Monitoring`。
 - 如果权限重置后仍无效，请重启。
 
@@ -21,8 +21,8 @@ RustDesk 在 macOS 上不只是把应用装好即可。要正常远控另一台 
 
 | 权限 | 作用 |
 | --- | --- |
-| Accessibility | 允许 RustDesk 控制键盘和鼠标输入 |
-| Screen Recording | 允许 RustDesk 捕获本机屏幕 |
+| Accessibility | 允许 RustDesk 控制键盘和鼠标输入。在 macOS 27.0-27.2 上更名为“设备控制和数据访问”，在 macOS 27.3 及更高版本上由“系统与 App 保护覆盖”取代 |
+| Screen Recording | 允许 RustDesk 捕获本机屏幕。在 macOS 15 及更高版本上称为“录屏与系统录音” |
 | Input Monitoring | 在较新的 macOS 上，当本地输入捕获仍失败时需要 |
 
 ## 安装
@@ -42,6 +42,22 @@ RustDesk 在 macOS 上不只是把应用装好即可。要正常远控另一台 
 |![](/docs/en/client/mac/images/allow2.png)|![](/docs/en/client/mac/images/allow.png)|
 
 ## 启用权限
+
+### macOS 27.3 及更高版本
+
+在 macOS 27.3 上，`Accessibility`（辅助功能）被拆分，普通应用无法再添加到其中。请改用以下步骤授予 RustDesk 控制权限：
+
+1. 打开 系统设置 -> 隐私与安全性 -> 系统与 App 保护覆盖（`System & App Protection Override`）。
+2. 点击 + 并选择 RustDesk。
+3. 当系统询问 RustDesk 可以控制哪些应用时，选择“绕过系统保护”（`Override System Protections`），并在随后的提示中确认（允许）。
+4. 为 RustDesk 启用“录屏与系统录音”。
+5. 退出并重新启动 RustDesk。
+
+仅当键盘/鼠标控制仍不工作时，才需要“输入监控”（`Input Monitoring`）。
+### macOS 27.2 及更早版本
+
+
+在 macOS 27.0-27.2 上，同一设置名为“设备控制和数据访问”；在 macOS 26 及更早版本上则是 `Accessibility`（辅助功能），如下文所述。
 
 {{% notice note %}}
 由于 macOS 安全策略的更改，我们在本地端捕获输入的 API 不再工作。您必须在本地 Mac 端启用"输入监控"权限。

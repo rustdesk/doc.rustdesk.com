@@ -15,7 +15,7 @@ RustDesk di macOS membutuhkan lebih dari sekadar instalasi aplikasi. Untuk menge
 
 - Install RustDesk dari file `.dmg` ke folder `Applications`.
 - Izinkan aplikasi di pengaturan keamanan macOS jika diblokir oleh Gatekeeper.
-- Berikan izin `Accessibility` dan `Screen Recording` untuk remote control.
+- Berikan izin `Accessibility` (disebut "Pengabaian Perlindungan Sistem & App" di macOS 27.3 dan yang lebih baru) dan `Screen Recording` ("Rekaman Layar & Audio Sistem" di macOS 15 dan yang lebih baru) untuk remote control.
 - Berikan izin `Input Monitoring` jika input keyboard atau mouse masih belum berfungsi.
 - Reboot jika reset izin tidak langsung berlaku.
 
@@ -39,11 +39,27 @@ Pastikan Anda sudah menutup semua RustDesk yang sedang berjalan. Pastikan juga A
 
 | Izin | Fungsinya |
 | --- | --- |
-| Accessibility | Mengizinkan RustDesk mengontrol input keyboard dan mouse |
-| Screen Recording | Mengizinkan RustDesk menangkap tampilan layar lokal |
+| Accessibility | Mengizinkan RustDesk mengontrol input keyboard dan mouse. Berganti nama menjadi "Kontrol Perangkat dan Akses Data" di macOS 27.0-27.2 dan digantikan oleh "Pengabaian Perlindungan Sistem & App" di macOS 27.3 dan yang lebih baru |
+| Screen Recording | Mengizinkan RustDesk menangkap tampilan layar lokal. Disebut "Rekaman Layar & Audio Sistem" di macOS 15 dan yang lebih baru |
 | Input Monitoring | Diperlukan pada versi macOS terbaru jika penangkapan input lokal masih gagal |
 
 ## Aktifkan izin
+
+### macOS 27.3 dan yang lebih baru
+
+Di macOS 27.3, `Accessibility` (Aksesibilitas) dipecah dan aplikasi umum tidak dapat lagi ditambahkan di sana. Sebagai gantinya, berikan izin kontrol ke RustDesk seperti ini:
+
+1. Buka Pengaturan Sistem -> Privasi & Keamanan -> Pengabaian Perlindungan Sistem & App (`System & App Protection Override`).
+2. Klik + lalu pilih RustDesk.
+3. Saat ditanya aplikasi mana yang boleh dikontrol RustDesk, pilih "Lewati Perlindungan Sistem" (`Override System Protections`) dan konfirmasi semua permintaan (Izinkan).
+4. Aktifkan "Rekaman Layar & Audio Sistem" untuk RustDesk.
+5. Keluar dari RustDesk, lalu buka kembali.
+
+"Pengawasan Input" (`Input Monitoring`) hanya diperlukan jika kontrol keyboard/mouse masih belum berfungsi.
+### macOS 27.2 dan versi sebelumnya
+
+
+Di macOS 27.0-27.2 pengaturan yang sama disebut "Kontrol Perangkat dan Akses Data"; di macOS 26 dan yang lebih lama namanya `Accessibility` (Aksesibilitas), seperti dijelaskan di bawah.
 
 {{% notice note %}}
 Karena perubahan kebijakan keamanan macOS, API kami yang menangkap input di sisi lokal tidak lagi berfungsi. Anda harus mengaktifkan izin "Input Monitoring" di sisi Mac lokal.

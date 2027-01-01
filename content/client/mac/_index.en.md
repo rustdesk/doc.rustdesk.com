@@ -15,7 +15,7 @@ RustDesk on macOS needs more than the app installation itself. To control anothe
 
 - Install RustDesk from the `.dmg` into `Applications`.
 - Allow the app under macOS security settings if Gatekeeper blocks it.
-- Grant `Accessibility` and `Screen Recording` for remote control.
+- Grant `Accessibility` (called "Device Control & Data Access" on macOS 27.0-27.2 and "System & App Protection Override" on macOS 27.3 and later) and `Screen Recording` ("Screen & System Audio Recording" on macOS 15 and later) for remote control.
 - Grant `Input Monitoring` if keyboard or mouse input still does not work.
 - Reboot if permission resets do not take effect immediately.
 
@@ -39,11 +39,27 @@ Make sure you have quit all running RustDesk. Also make sure you quit the RustDe
 
 | Permission | Why it matters |
 | --- | --- |
-| Accessibility | Lets RustDesk control keyboard and mouse input |
-| Screen Recording | Lets RustDesk capture the local display |
+| Accessibility | Lets RustDesk control keyboard and mouse input. Renamed "Device Control & Data Access" on macOS 27.0-27.2 and replaced by "System & App Protection Override" on macOS 27.3 and later |
+| Screen Recording | Lets RustDesk capture the local display. Called "Screen & System Audio Recording" on macOS 15 and later |
 | Input Monitoring | Needed on newer macOS versions when local input capture still fails |
 
 ## Enable permissions
+
+### macOS 27.3 and later
+
+On macOS 27.3, Accessibility was split and general apps can no longer be added there. Grant RustDesk control permission like this instead:
+
+1. Open System Settings -> Privacy & Security -> System & App Protection Override.
+2. Click + and select RustDesk.
+3. When asked which apps RustDesk may control, choose Override System Protections and confirm the prompts (Allow).
+4. Enable Screen & System Audio Recording for RustDesk.
+5. Quit and relaunch RustDesk.
+
+Input Monitoring is only needed if keyboard/mouse control still does not work.
+
+### macOS 27.2 and earlier
+
+On macOS 27.0-27.2 the same setting is called Device Control & Data Access; on macOS 26 and earlier it is Accessibility, as described below.
 
 {{% notice note %}}
 Due to macOS security policy change, our api which captures input on local side does not work any
