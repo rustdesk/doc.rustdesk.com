@@ -15,7 +15,7 @@ RustDesk on macOS needs more than the app installation itself. To control anothe
 
 - Install RustDesk from the `.dmg` into `Applications`.
 - Allow the app under macOS security settings if Gatekeeper blocks it.
-- Grant `Accessibility` (called "System & App Protection Override" on macOS 27.3 and later) and `Screen Recording` ("Screen & System Audio Recording" on macOS 15 and later) for remote control.
+- Grant `Accessibility` (called "Device Control & Data Access" on macOS 27.0-27.2 and "System & App Protection Override" on macOS 27.3 and later) and `Screen Recording` ("Screen & System Audio Recording" on macOS 15 and later) for remote control.
 - Grant `Input Monitoring` if keyboard or mouse input still does not work.
 - Reboot if permission resets do not take effect immediately.
 
@@ -56,6 +56,8 @@ On macOS 27.3, Accessibility was split and general apps can no longer be added t
 5. Quit and relaunch RustDesk.
 
 Input Monitoring is only needed if keyboard/mouse control still does not work.
+
+### macOS 27.2 and earlier
 
 On macOS 27.0-27.2 the same setting is called Device Control & Data Access; on macOS 26 and earlier it is Accessibility, as described below.
 
