@@ -13,7 +13,7 @@ No macOS, instalar o app não basta. Para controlar corretamente outro Mac, norm
 
 - Instale o RustDesk do `.dmg` em `Applications`.
 - Se o Gatekeeper bloquear o app, autorize-o nas configurações de segurança do macOS.
-- Conceda `Accessibility` e `Screen Recording` para o controle remoto.
+- Conceda `Accessibility` (chamada de "Ignorar a Proteção do Sistema e dos Apps" no macOS 27.3 e posteriores) e `Screen Recording` ("Gravação do Áudio do Sistema e da Tela" no macOS 15 e posteriores) para o controle remoto.
 - Se teclado ou mouse continuarem sem funcionar, conceda também `Input Monitoring`.
 - Se redefinir permissões não resolver, reinicie o Mac.
 
@@ -21,8 +21,8 @@ No macOS, instalar o app não basta. Para controlar corretamente outro Mac, norm
 
 | Permissão | Para que serve |
 | --- | --- |
-| Accessibility | Permite que o RustDesk controle teclado e mouse |
-| Screen Recording | Permite que o RustDesk capture a tela local |
+| Accessibility | Permite que o RustDesk controle teclado e mouse. Chama-se "Controle do Dispositivo e Acesso a Dados" no macOS 27.0-27.2 e foi substituída por "Ignorar a Proteção do Sistema e dos Apps" no macOS 27.3 e posteriores |
+| Screen Recording | Permite que o RustDesk capture a tela local. Chama-se "Gravação do Áudio do Sistema e da Tela" no macOS 15 e posteriores |
 | Input Monitoring | Necessária em versões recentes do macOS quando a captura de entrada local continua falhando |
 
 ## Instalação
@@ -42,6 +42,20 @@ Certifique-se de ter fechado todos os RustDesk em execução. Também certifique
 | ![](/docs/en/client/mac/images/allow2.png) | ![](/docs/en/client/mac/images/allow.png) |
 
 ## Habilitar permissões
+
+### macOS 27.3 e posteriores
+
+No macOS 27.3, a permissão `Accessibility` (Acessibilidade) foi dividida e não é mais possível adicionar apps comuns a ela. Em vez disso, conceda ao RustDesk a permissão de controle desta forma:
+
+1. Abra Ajustes do Sistema -> Privacidade e Segurança -> Ignorar a Proteção do Sistema e dos Apps (`System & App Protection Override`).
+2. Clique em + e selecione o RustDesk.
+3. Quando for perguntado quais apps o RustDesk pode controlar, escolha "Ignorar Proteções do Sistema" (`Override System Protections`) e confirme os avisos (Permitir).
+4. Ative "Gravação do Áudio do Sistema e da Tela" para o RustDesk.
+5. Encerre o RustDesk e abra-o novamente.
+
+"Monitoração de Entrada" (`Input Monitoring`) só é necessária se o controle do teclado ou do mouse continuar sem funcionar.
+
+No macOS 27.0-27.2, o mesmo ajuste se chama "Controle do Dispositivo e Acesso a Dados"; no macOS 26 e anteriores, é `Accessibility` (Acessibilidade), como descrito abaixo.
 
 {{% notice note %}}
 Devido à mudança na política de segurança do macOS, nossa API que captura entrada no lado local não funciona mais. Você deve habilitar a permissão "Input Monitoring" no lado local do Mac.

@@ -13,7 +13,7 @@ macOS では、アプリをインストールするだけでは不十分です�
 
 - `.dmg` から RustDesk を `Applications` にインストールします。
 - Gatekeeper にブロックされた場合は、macOS のセキュリティ設定で許可します。
-- 遠隔操作のために `Accessibility` と `Screen Recording` を付与します。
+- 遠隔操作のために `Accessibility`（macOS 27.3 以降では「システムとアプリの保護の上書き」）と `Screen Recording`（macOS 15 以降では「画面収録とシステムオーディオ録音」）を付与します。
 - キーボードやマウス入力がまだ動かない場合は、`Input Monitoring` も付与します。
 - 権限をリセットしても反映されない場合は再起動してください。
 
@@ -21,8 +21,8 @@ macOS では、アプリをインストールするだけでは不十分です�
 
 | 権限 | 役割 |
 | --- | --- |
-| Accessibility | RustDesk がキーボードとマウス入力を操作できるようにする |
-| Screen Recording | RustDesk がローカル画面を取得できるようにする |
+| Accessibility | RustDesk がキーボードとマウス入力を操作できるようにする。macOS 27.0-27.2 では「デバイスの制御とデータへのアクセス」に名称変更され、macOS 27.3 以降では「システムとアプリの保護の上書き」に置き換えられた |
+| Screen Recording | RustDesk がローカル画面を取得できるようにする。macOS 15 以降では「画面収録とシステムオーディオ録音」という名称 |
 | Input Monitoring | 新しい macOS でローカル入力取得がまだ失敗する場合に必要 |
 
 ## インストール
@@ -42,6 +42,20 @@ macOS では、アプリをインストールするだけでは不十分です�
 | ![](/docs/en/client/mac/images/allow2.png) | ![](/docs/en/client/mac/images/allow.png) |
 
 ## 権限を有効にする
+
+### macOS 27.3 以降
+
+macOS 27.3 では `Accessibility`（アクセシビリティ）が分割され、一般のアプリをそこに追加できなくなりました。代わりに、次の手順で RustDesk に操作の権限を付与してください。
+
+1. システム設定 -> プライバシーとセキュリティ -> システムとアプリの保護の上書き（`System & App Protection Override`）を開きます。
+2. 「+」をクリックし、RustDesk を選択します。
+3. RustDesk が制御できるアプリを尋ねられたら、「システムの保護を回避」（`Override System Protections`）を選択し、確認画面で許可します。
+4. RustDesk の「画面収録とシステムオーディオ録音」を有効にします。
+5. RustDesk を終了し、再度起動します。
+
+「入力監視」（`Input Monitoring`）は、キーボードやマウスの操作がまだ動作しない場合にのみ必要です。
+
+同じ設定は、macOS 27.0-27.2 では「デバイスの制御とデータへのアクセス」、macOS 26 以前では以下で説明する `Accessibility`（アクセシビリティ）という名称です。
 
 {{% notice note %}}
 macOSのセキュリティポリシーの変更により、ローカル側で入力をキャプチャする私たちのAPIが機能しなくなりました。ローカルMac側で「入力監視」権限を有効にする必要があります。
