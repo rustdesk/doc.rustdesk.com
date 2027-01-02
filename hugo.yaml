@@ -208,12 +208,14 @@ languages:
   #  params:
   #    landingPageName: "🏠 Startpagina"
 
-  # tr:
-  #  title: "RustDesk için Belgeler"
-  #  weight: 2
-  #  languageName: "Türkçe"
-  #  params:
-  #    landingPageName: "🏠 Ana sayfa"
+  tr:
+    title: "RustDesk Belgeleri"
+    weight: 2
+    languageName: "Türkçe"
+    params:
+      landingPageName: "🏠 Ana sayfa"
+      description: "RustDesk ile uzak masaüstü bağlantısı kurun, istemcileri yapılandırın ve kendi sunucunuzu çalıştırın."
+      keywords: ["RustDesk", "uzak masaüstü", "açık kaynak", "uzaktan erişim", "sunucu kurulumu"]
 
   ja:
     title: "RustDeskのドキュメント"
